@@ -33,13 +33,11 @@ struct ToastView: View {
 
     var body: some View {
         Text(message)
-            .font(.subheadline)
+            .font(OS.Font.bodyMedium)
             .foregroundColor(.white)
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
-            .background(Color.black.opacity(0.8))
-            .cornerRadius(8)
-            .shadow(radius: 4)
+            .background(OS.Color.ink, in: RoundedRectangle(cornerRadius: 10))
             .accessibilityIdentifier("snackbar_toast")
     }
 }

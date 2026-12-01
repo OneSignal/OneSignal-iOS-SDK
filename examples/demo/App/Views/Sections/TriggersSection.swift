@@ -35,7 +35,7 @@ struct TriggersSection: View {
 
     var body: some View {
         SectionCard(
-            title: "TRIGGERS",
+            title: "Triggers",
             sectionKey: "triggers",
             onInfoTap: { viewModel.showTooltip(for: "triggers") }
         ) {
@@ -51,23 +51,23 @@ struct TriggersSection: View {
             )
 
             ButtonGrid {
-                ActionButton("ADD TRIGGER", accessibilityID: "add_trigger_button") {
+                ActionButton("Add Trigger", accessibilityID: "add_trigger_button") {
                     addOpen = true
                 }
-                ActionButton("ADD TRIGGERS", accessibilityID: "add_multiple_triggers_button") {
+                ActionButton("Add Triggers", style: .secondary, accessibilityID: "add_multiple_triggers_button") {
                     addMultipleOpen = true
                 }
                 if !viewModel.triggers.isEmpty {
                     ActionButton(
-                        "REMOVE TRIGGERS",
-                        style: .outline,
+                        "Remove Triggers",
+                        style: .secondary,
                         accessibilityID: "remove_triggers_button"
                     ) {
                         removeOpen = true
                     }
                     ActionButton(
-                        "CLEAR ALL",
-                        style: .outline,
+                        "Clear All",
+                        style: .secondary,
                         accessibilityID: "clear_triggers_button"
                     ) {
                         viewModel.clearTriggers()

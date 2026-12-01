@@ -27,9 +27,8 @@
 
 import SwiftUI
 
-/// Section container. Renders a section header (12pt bold uppercase, osGrey700,
-/// letter spacing 0.5) above a vertical stack of children. Per the design spec
-/// children supply their own card chrome — this view only owns the header.
+/// Section container: a 15 semibold Title Case header above the section's cards and buttons.
+/// Children supply their own card chrome.
 struct SectionCard<Content: View>: View {
     let title: String
     let sectionKey: String
@@ -49,29 +48,30 @@ struct SectionCard<Content: View>: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: OS.Spacing.cardGap) {
+        VStack(alignment: .leading, spacing: OS.Spacing.gap) {
             HStack(alignment: .center, spacing: 0) {
-                Text(title.uppercased())
-                    .font(OS.Font.bodySmall.weight(.bold))
-                    .tracking(0.5)
-                    .foregroundColor(OS.Color.grey700)
+                Text(title)
+                    .font(OS.Font.sectionHeader)
+                    .foregroundColor(OS.Color.ink)
                 Spacer(minLength: 0)
                 if let onInfoTap = onInfoTap {
                     Button(action: onInfoTap) {
                         Image(systemName: "info.circle")
                             .font(.system(size: OS.Layout.infoIconSize))
-                            .foregroundColor(OS.Color.grey500)
+                            .foregroundColor(OS.Color.grey600)
                             .frame(width: 32, height: 32)
+                            .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    .padding(.trailing, -6)
+                    // Lines the glyph up with the card's right edge.
+                    .padding(.trailing, -(32 - OS.Layout.infoIconSize) / 2)
+                    .frame(height: 24)
                     .accessibilityIdentifier("\(sectionKey)_info_icon")
                 }
             }
+            .frame(height: 24)
 
-            VStack(alignment: .leading, spacing: OS.Spacing.cardGap) {
-                content()
-            }
+            content()
         }
         // SwiftUI does not promote a bare VStack to an accessibility element,
         // so a plain `.accessibilityIdentifier` here is invisible to XCUITest /
@@ -80,54 +80,5 @@ struct SectionCard<Content: View>: View {
         // keeping every child (Texts, Buttons, toggles) individually accessible.
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("\(sectionKey)_section")
-    }
-}
-
-/// Generic value card used at the top of sections (App ID, Push ID, Status, etc.).
-/// Renders rows with a 14pt label and a 12pt value (monospace by default for IDs).
-struct ValueCard: View {
-    struct Row {
-        let label: String
-        let value: String
-        let valueAccessibilityID: String?
-        let monospaced: Bool
-
-        init(label: String, value: String, valueAccessibilityID: String? = nil, monospaced: Bool = false) {
-            self.label = label
-            self.value = value
-            self.valueAccessibilityID = valueAccessibilityID
-            self.monospaced = monospaced
-        }
-    }
-
-    let rows: [Row]
-
-    var body: some View {
-        VStack(spacing: 0) {
-            ForEach(rows.indices, id: \.self) { index in
-                let row = rows[index]
-                HStack(alignment: .center, spacing: 12) {
-                    Text(row.label)
-                        .font(OS.Font.bodyMedium)
-                        .foregroundColor(OS.Color.bodyText)
-                    Spacer(minLength: 0)
-                    Text(row.value)
-                        .font(row.monospaced ? OS.Font.mono12 : OS.Font.bodySmall)
-                        .foregroundColor(OS.Color.bodyText)
-                        .lineLimit(1)
-                        .truncationMode(.middle)
-                        .accessibilityIdentifier(row.valueAccessibilityID ?? "")
-                }
-                .padding(.vertical, 4)
-
-                if index < rows.count - 1 {
-                    Rectangle()
-                        .fill(OS.Color.divider)
-                        .frame(height: OS.Layout.dividerHeight)
-                        .padding(.vertical, 4)
-                }
-            }
-        }
-        .osCard()
     }
 }

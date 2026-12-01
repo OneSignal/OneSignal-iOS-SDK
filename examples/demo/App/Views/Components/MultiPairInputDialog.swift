@@ -109,8 +109,8 @@ struct MultiPairInputDialog: View {
                                 rows.remove(at: index)
                             } label: {
                                 Image(systemName: "xmark")
-                                    .font(.system(size: OS.Layout.infoIconSize, weight: .semibold))
-                                    .foregroundColor(OS.Color.primary)
+                                    .font(.system(size: OS.Layout.infoIconSize, weight: .medium))
+                                    .foregroundColor(OS.Color.grey600)
                                     .frame(width: 28, height: 28)
                             }
                             .buttonStyle(.plain)
@@ -128,11 +128,11 @@ struct MultiPairInputDialog: View {
             Button {
                 rows.append(Row())
             } label: {
-                Text("+ Add")
-                    .font(OS.Font.bodyMedium.weight(.bold))
+                Label("Add Row", systemImage: "plus")
+                    .font(OS.Font.sans(14, .semibold))
                     .foregroundColor(OS.Color.primary)
                     .frame(maxWidth: .infinity, alignment: .center)
-                    .padding(.vertical, 4)
+                    .padding(.vertical, 8)
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("multipair_add_row_button")

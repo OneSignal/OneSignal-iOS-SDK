@@ -44,7 +44,7 @@ struct SmsSection: View {
                 onRemove: { viewModel.removeSms($0) }
             )
 
-            ActionButton("ADD SMS", accessibilityID: "add_sms_button") {
+            ActionButton("Add SMS", accessibilityID: "add_sms_button") {
                 addOpen = true
             }
         }

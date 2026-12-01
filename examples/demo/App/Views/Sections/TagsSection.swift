@@ -35,7 +35,7 @@ struct TagsSection: View {
 
     var body: some View {
         SectionCard(
-            title: "TAGS",
+            title: "Tags",
             sectionKey: "tags",
             onInfoTap: { viewModel.showTooltip(for: "tags") }
         ) {
@@ -51,16 +51,16 @@ struct TagsSection: View {
             )
 
             ButtonGrid {
-                ActionButton("ADD TAG", accessibilityID: "add_tag_button") {
+                ActionButton("Add Tag", accessibilityID: "add_tag_button") {
                     addOpen = true
                 }
-                ActionButton("ADD TAGS", accessibilityID: "add_multiple_tags_button") {
+                ActionButton("Add Tags", style: .secondary, accessibilityID: "add_multiple_tags_button") {
                     addMultipleOpen = true
                 }
                 if !viewModel.tags.isEmpty {
                     ActionButton(
-                        "REMOVE TAGS",
-                        style: .outline,
+                        "Remove Tags",
+                        style: .secondary,
                         accessibilityID: "remove_tags_button"
                     ) {
                         removeOpen = true

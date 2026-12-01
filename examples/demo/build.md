@@ -40,6 +40,7 @@ Per-developer build settings and OneSignal credentials are split across two laye
 - `Build.xcconfig` -- root xcconfig referenced by every target's `configFiles: { Debug, Release }`. It sets `DEMO_BUNDLE_ID` (`com.onesignal.example`) and `DEMO_TEAM_ID` (`99SW8E36CT`), uses the team as the Debug `DEVELOPMENT_TEAM`, and then does `#include? "Local.xcconfig"`, so a fresh clone builds with no extra setup. Every target derives its bundle ID from `DEMO_BUNDLE_ID` (`.NSE` and `.LA` suffixes for the extensions), and the App Group is `group.$(DEMO_BUNDLE_ID).onesignal`. E2E passes `DEMO_BUNDLE_ID=com.onesignal.sdkdemo DEMO_TEAM_ID=DL8TF3X4K3` to `xcodebuild`.
 - `Local.xcconfig` (gitignored) -- per-developer overrides such as `DEMO_BUNDLE_ID`, `DEMO_TEAM_ID`, `CODE_SIGN_STYLE`, and `PROVISIONING_PROFILE_SPECIFIER`. Anything set here survives `xcodegen generate`. See `Local.xcconfig.example` for the template.
 - `App/Secrets.plist` (gitignored, `optional: true` in `project.yml`) -- `<dict>` with `ONESIGNAL_APP_ID` and `ONESIGNAL_API_KEY` strings. Parsed at runtime by `App/Services/SecretsConfig.swift`. Bundled via an explicit `buildPhase: resources` source entry because XcodeGen otherwise treats `.plist` files as Info.plist-like and skips Copy Bundle Resources.
+- `App/Fonts/` -- Google Sans Flex static instances (`GoogleSansFlex-{Regular,Medium,SemiBold,Bold}.ttf`) and their OFL license. XcodeGen bundles them from the `App/` source path and `App/Info.plist` registers them under `UIAppFonts`. `OS.Font` in `Theme.swift` maps weights to their PostScript names (`GoogleSansFlex-14pt`, `-14ptMedium`, `-14ptSemiBold`, `-14ptBold`).
 - `App/vine_boom.wav` (gitignored optional) -- bundled custom notification sound; XcodeGen picks it up automatically from the `App/` source path.
 
 ### Build & run
@@ -102,7 +103,7 @@ Push subscription id, opt-in, notification permission, and the live `OneSignal.U
 
 - `OneSignalViewModel` exposes `promptPushPermission()` (no `isReady` gate, no separate `promptPush()` method)
 - `ContentView` auto-prompts on first appear via an unconditional `.task { viewModel.promptPushPermission() }` modifier on the root view -- this races the OneSignal iOS-params response so the standard alert shows before the SDK can register provisional auth
-- `PushSection` renders a conditional `PROMPT PUSH` button that calls `viewModel.promptPushPermission()`. The button is hidden once `hasNotificationPermission == true`
+- `PushSection` renders a conditional `Prompt Push` button that calls `viewModel.promptPushPermission()`. The button is hidden once `hasNotificationPermission == true`
 - `PushSection` rows, in order: `Push ID`, a read-only `Status` (`Subscribed` when `isPushSubscribed`, i.e. opted in AND permission granted AND a push token is present; otherwise `Unsubscribed`), and the `Opted In` toggle
 
 ### Loading State
@@ -113,7 +114,7 @@ Push subscription id, opt-in, notification permission, and the live `OneSignal.U
 ### Toast
 
 - `ToastPresenter` (`App/ViewModels/ToastPresenter.swift`) is a `@MainActor` `ObservableObject` with `@Published var message: String?` and a `show(_:)` method. It is created as a `@StateObject` in `App.swift` and injected into `ContentView` via `.environmentObject(toastPresenter)`.
-- Section views declare `@EnvironmentObject var toast: ToastPresenter` and call `toast.show(...)` from action handlers. Only Outcomes, Custom Events, and Location check trigger the toast; everything else uses `print()` only.
+- Section views declare `@EnvironmentObject var toast: ToastPresenter` and call `toast.show(...)` from action handlers. Only Outcomes, Custom Events, Location check, and the copy buttons (`Copied {label}`; iOS shows no clipboard confirmation of its own) trigger the toast; everything else uses `print()` only.
 - `ContentView` attaches the host `.toast(message: $toast.message)` modifier (defined in `App/Views/Components/ToastView.swift`) so a single host renders the current message regardless of which section emitted it.
 - Replace-on-show: `show(_:)` cancels the previous `dismissTask`, sets `self.message`, and starts a new `Task` that sleeps `ToastPresenter.toastDurationMs` (milliseconds) and clears `message` only if it still matches the captured target string.
 - Duration is the static constant `static let toastDurationMs: UInt64 = 3_000` (milliseconds).
@@ -125,7 +126,7 @@ Push subscription id, opt-in, notification permission, and the live `OneSignal.U
 - Sections declare `@State` booleans for their action dialogs (`@State private var addOpen = false`, `@State private var loginOpen = false`, ...) and attach `.osDialog(isPresented: $addOpen) { AddItemDialog(...) }` on the section view. Dialog confirm handlers call ViewModel SDK methods and (where applicable) `toast.show(...)`.
 - `OneSignalViewModel` must not hold any action dialog visibility flags or dialog input drafts.
 - `osDialog` (in `App/Views/Components/OSDialog.swift`) is implemented on top of `.fullScreenCover` with a `ClearBackgroundView` (`UIViewRepresentable`) so the dialog presents at the window level instead of being clipped to the section's frame inside `ScrollView`. The card is top-anchored and ignores the keyboard so it never moves while open (XCUITest otherwise reports stale frames). Dialog content must have a bounded height (fixed-height `OSTextEditor`, `ScrollView` + `maxHeight` for lists) so the action row stays on screen. The default slide-up animation is suppressed via `.transaction { $0.disablesAnimations = true }` so the dialog's own fade-in is preserved.
-- Shared dialog primitives live in `App/Views/Components/`: `AddItemDialog` (typed via `AddItemType` -- single-field and pair layouts both flow through it), `MultiPairInputDialog`, `RemoveMultiDialog`, `OutcomeDialog`, `CustomNotificationDialog`, `TrackEventDialog`, `TooltipDialog`. Sections import and compose them locally.
+- Shared dialog primitives live in `App/Views/Components/`: `AddItemDialog` (typed via `AddItemType` -- single-field and pair layouts both flow through it), `LoginUserDialog`, `UpdateUserJwtDialog`, `MultiPairInputDialog`, `RemoveMultiDialog`, `OutcomeDialog`, `CustomNotificationDialog`, `TrackEventDialog`, `TooltipDialog`. Sections import and compose them locally.
 
 ### Accessibility (Appium)
 
@@ -326,10 +327,12 @@ examples/demo/
 │           ├── ListWidgets.swift                  # PairList + SingleList; private helpers
 │           │                                      # ListCardEmpty, ItemDivider, DeleteButton,
 │           │                                      # MoreLink. No LoadingState / CollapsibleList
-│           ├── KeyValueRow.swift                  # Filename vs type name differ -- type is
-│           │                                      # `InfoRow` (currently unused in demo)
+│           ├── CardKvRow.swift                    # CardRow + CardKvRow (value, "—" when unset,
+│           │                                      # optional copy button with "Copied {label}" toast)
 │           ├── OSDialog.swift                    # osDialog modifier + ClearBackgroundView
 │           ├── AddItemDialog.swift                # Single + Pair input dialogs (typed via AddItemType)
+│           ├── LoginUserDialog.swift              # External id + multi-line JWT
+│           ├── UpdateUserJwtDialog.swift          # External id (prefilled) + multi-line JWT
 │           ├── MultiPairInputDialog.swift        # Bulk add (aliases / tags / triggers)
 │           ├── RemoveMultiDialog.swift           # Bulk remove (tags / triggers)
 │           ├── OutcomeDialog.swift               # Normal / Unique / With Value

@@ -44,11 +44,6 @@ final class OneSignalViewModel: ObservableObject {
     @Published var externalUserId: String?
     @Published var language: String
     @Published var aliases: [KeyValueItem] = []
-    @Published var useIdentityVerification: Bool = false
-    /// External id the SDK is waiting on a JWT for. Drives the banner in `UserSection`.
-    @Published var jwtAskExternalId: String?
-    /// Outcome of the last demo /users fetch, "OK" or the failure reason.
-    @Published var userFetchStatus: String?
 
     // MARK: - Push
 
@@ -85,7 +80,7 @@ final class OneSignalViewModel: ObservableObject {
         return !id.isEmpty
     }
 
-    var loginButtonTitle: String { isLoggedIn ? "SWITCH USER" : "LOGIN USER" }
+    var loginButtonTitle: String { isLoggedIn ? "Switch User" : "Login User" }
 
     var isPushSubscribed: Bool {
         isPushEnabled && hasNotificationPermission && !(pushSubscriptionToken ?? "").isEmpty
@@ -95,7 +90,7 @@ final class OneSignalViewModel: ObservableObject {
 
     private let service: OneSignalService
     private let prefs: PreferencesService
-    private var observers = Observers()
+    private let observers = Observers()
 
     /// Monotonically incremented on every `fetchUserDataFromApi` call. The
     /// value captured at entry guards the post-await write so a slow fetch
@@ -110,7 +105,6 @@ final class OneSignalViewModel: ObservableObject {
         self.appId = service.appId
         self.consentRequired = service.consentRequired
         self.consentGiven = service.consentGiven
-        self.useIdentityVerification = service.useIdentityVerification
         self.externalUserId = service.externalId ?? prefs.getExternalUserId()
         self.language = prefs.getLanguage()
         self.hasNotificationPermission = service.hasNotificationPermission
@@ -120,13 +114,13 @@ final class OneSignalViewModel: ObservableObject {
         TooltipService.shared.loadIfNeeded()
 
         // Demo REST hydrate only — does not call login / updateUserJwt with a cached JWT.
-        if useIdentityVerification {
-            if externalUserId != nil || service.externalId != nil {
-                Task { await fetchUserDataFromApi() }
-            }
-        } else if service.onesignalId != nil {
+        if signedLookupExternalId != nil || service.onesignalId != nil {
             Task { await fetchUserDataFromApi() }
         }
+    }
+
+    deinit {
+        OneSignal.removeUserJwtInvalidatedListener(observers)
     }
 
     // MARK: - State sync
@@ -144,15 +138,21 @@ final class OneSignalViewModel: ObservableObject {
         tags = sdkTags.map { KeyValueItem(key: $0.key, value: $0.value) }
     }
 
+    /// Apps with identity verification reject unauthenticated lookups, and a logged-in user
+    /// there always has a JWT, so a cached token selects the signed `external_id` lookup.
+    private var signedLookupExternalId: String? {
+        guard service.sessionJwtToken != nil,
+              let externalId = externalUserId ?? service.externalId,
+              !externalId.isEmpty else { return nil }
+        return externalId
+    }
+
     func fetchUserDataFromApi() async {
         let aliasLabel: String
         let aliasValue: String
         let jwt: String?
 
-        if useIdentityVerification {
-            guard let externalId = externalUserId ?? service.externalId, !externalId.isEmpty else {
-                return
-            }
+        if let externalId = signedLookupExternalId {
             aliasLabel = "external_id"
             aliasValue = externalId
             jwt = service.sessionJwtToken
@@ -188,9 +188,7 @@ final class OneSignalViewModel: ObservableObject {
             if let extId = userData.externalId, !extId.isEmpty {
                 externalUserId = extId
             }
-            userFetchStatus = "OK"
         case .failure(let error):
-            userFetchStatus = "\(aliasLabel) fetch failed: \(error)"
             LogService.info("/users fetch by \(aliasLabel) failed: \(error)")
         }
         isLoading = false
@@ -222,9 +220,6 @@ final class OneSignalViewModel: ObservableObject {
         service.login(externalId: trimmed, jwtToken: jwtToken)
         externalUserId = trimmed
         resetLanguagePicker()
-        if jwtToken != nil, jwtAskExternalId == trimmed {
-            jwtAskExternalId = nil
-        }
         if sameUser {
             // No user-state event fires for the same user, so refetch here instead.
             Task { await fetchUserDataFromApi() }
@@ -240,9 +235,6 @@ final class OneSignalViewModel: ObservableObject {
         // Same condition the service uses to decide whether to store the bearer.
         let currentUser = trimmedId == service.externalId
         service.updateUserJwt(externalId: trimmedId, token: trimmedToken)
-        if jwtAskExternalId == trimmedId {
-            jwtAskExternalId = nil
-        }
         LogService.info("Updated JWT for: \(trimmedId)")
         if currentUser {
             // The demo now holds a fresh bearer for this user, and no user-state
@@ -251,17 +243,9 @@ final class OneSignalViewModel: ObservableObject {
         }
     }
 
-    /// The SDK parked this user's requests for want of a token. Drop the demo's stale copy and show the ask.
-    func handleJwtInvalidated(externalId: String) {
-        service.clearSessionJwtToken()
-        jwtAskExternalId = externalId
-        LogService.info("JWT invalidated for externalId: \(externalId)")
-    }
-
     func logout() {
         service.logout()
         externalUserId = nil
-        jwtAskExternalId = nil
         resetLanguagePicker()
         clearUserData()
     }
@@ -276,13 +260,6 @@ final class OneSignalViewModel: ObservableObject {
     private func resetLanguagePicker() {
         prefs.setLanguage("")
         language = ""
-    }
-
-    func setUseIdentityVerification(_ enabled: Bool) {
-        useIdentityVerification = enabled
-        service.useIdentityVerification = enabled
-        LogService.info("Fetch by external_id \(enabled ? "enabled" : "disabled")")
-        Task { await fetchUserDataFromApi() }
     }
 
     private func clearUserData() {
@@ -603,10 +580,9 @@ private final class Observers: NSObject,
         }
     }
 
+    // Only logged: the tester recovers with Update User JWT.
     func onUserJwtInvalidated(event: OSUserJwtInvalidatedEvent) {
-        Task { @MainActor in
-            viewModel?.handleJwtInvalidated(externalId: event.externalId)
-        }
+        LogService.show("JWT invalidated: \(event.externalId)")
     }
 
     private static func truncatedToken(_ token: String?) -> String {

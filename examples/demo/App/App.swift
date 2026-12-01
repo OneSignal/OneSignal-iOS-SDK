@@ -95,7 +95,7 @@ class NotificationLifecycleHandler: NSObject, OSNotificationLifecycleListener {
     func onWillDisplay(event: OSNotificationWillDisplayEvent) {
         let notification = event.notification
         LogService.show(
-            "Notification foregroundWillDisplay: \(notification.notificationId ?? "null") \(notification.title ?? "")"
+            "Notif willDisplay: \(notification.notificationId ?? "null") \(notification.title ?? "")"
         )
         // Optionally modify display behavior
         // event.preventDefault() // Prevent automatic display
@@ -109,7 +109,7 @@ class NotificationClickHandler: NSObject, OSNotificationClickListener {
     func onClick(event: OSNotificationClickEvent) {
         let notification = event.notification
         LogService.show(
-            "Notification click: \(notification.notificationId ?? "null") \(notification.title ?? "")"
+            "Notif click: \(notification.notificationId ?? "null") \(notification.title ?? "")"
         )
     }
 }

@@ -33,7 +33,7 @@ struct LocationSection: View {
 
     var body: some View {
         SectionCard(
-            title: "LOCATION",
+            title: "Location",
             sectionKey: "location",
             onInfoTap: { viewModel.showTooltip(for: "location") }
         ) {
@@ -46,13 +46,14 @@ struct LocationSection: View {
                 ),
                 accessibilityID: "location_shared_toggle"
             )
+            .osCard()
 
             ButtonGrid {
-                ActionButton("PROMPT LOCATION", accessibilityID: "prompt_location_button") {
+                ActionButton("Prompt Location", accessibilityID: "prompt_location_button") {
                     viewModel.promptLocation()
                 }
 
-                ActionButton("CHECK LOCATION", accessibilityID: "check_location_button") {
+                ActionButton("Check Location", style: .secondary, accessibilityID: "check_location_button") {
                     let shared = viewModel.checkLocationShared()
                     toast.show("Location shared: \(shared)")
                 }

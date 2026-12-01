@@ -35,20 +35,26 @@ private struct ListCardEmpty: View {
 
     var body: some View {
         Text(text)
-            .font(OS.Font.bodyMedium)
-            .foregroundColor(OS.Color.grey600)
-            .frame(maxWidth: .infinity, alignment: .center)
-            .padding(.vertical, OS.Spacing.cardPadding)
+            .font(OS.Font.bodySmall)
+            .foregroundColor(OS.Color.grey500)
+            .frame(maxWidth: .infinity, minHeight: 20, alignment: .center)
             .accessibilityIdentifier(accessibilityID)
             .osCard()
     }
 }
 
+/// Rows carry no vertical padding, so the card's padding alone sets the list's top and bottom edge.
+/// The divider sits lower than center: the row above ends in descender space and the row below
+/// starts with ascender space, so equal padding reads as closer to the row above.
 private struct ItemDivider: View {
+    var bottom: CGFloat = 1
+
     var body: some View {
         Rectangle()
             .fill(OS.Color.divider)
             .frame(height: OS.Layout.dividerHeight)
+            .padding(.top, 5)
+            .padding(.bottom, bottom)
     }
 }
 
@@ -56,14 +62,20 @@ private struct DeleteButton: View {
     let accessibilityID: String
     let action: () -> Void
 
+    private static let boxSize: CGFloat = 28
+    private static let iconSize: CGFloat = 16
+
     var body: some View {
         Button(action: action) {
             Image(systemName: "xmark")
-                .font(.system(size: OS.Layout.infoIconSize, weight: .semibold))
-                .foregroundColor(OS.Color.primary)
-                .frame(width: 28, height: 28)
+                .font(.system(size: Self.iconSize, weight: .medium))
+                .foregroundColor(OS.Color.grey600)
+                .frame(width: Self.boxSize, height: Self.boxSize)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        // Lines the glyph up with the card edge.
+        .offset(x: (Self.boxSize - Self.iconSize) / 2)
         .accessibilityIdentifier(accessibilityID)
     }
 }
@@ -76,7 +88,7 @@ private struct MoreLink: View {
     var body: some View {
         Button(action: onExpand) {
             Text("\(hidden) more")
-                .font(OS.Font.bodyMedium.weight(.medium))
+                .font(OS.Font.sans(14, .medium))
                 .foregroundColor(OS.Color.primary)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 4)
@@ -88,7 +100,7 @@ private struct MoreLink: View {
 
 // MARK: - Stacked (key-value) list
 
-/// List of paired items. Each row shows a 14pt key on top and a 12pt grey value below,
+/// List of paired items. Each row shows a 13 medium key on top and a 12 grey value below,
 /// with an optional close button to remove. Lists longer than `maxVisible` collapse
 /// into a "N more" link.
 struct PairList: View {
@@ -130,8 +142,8 @@ struct PairList: View {
                     HStack(alignment: .center, spacing: 8) {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(item.key)
-                                .font(OS.Font.bodyMedium)
-                                .foregroundColor(OS.Color.bodyText)
+                                .font(OS.Font.rowLabel)
+                                .foregroundColor(OS.Color.ink)
                                 .accessibilityIdentifier("\(sectionKey)_pair_key_\(item.key)")
                             Text(item.value)
                                 .font(OS.Font.bodySmall)
@@ -146,15 +158,13 @@ struct PairList: View {
                             )
                         }
                     }
-                    .padding(.vertical, 4)
-                    .padding(.horizontal, 4)
 
                     if index < visibleItems.count - 1 {
                         ItemDivider()
                     }
                 }
                 if !expanded && hiddenCount > 0 {
-                    ItemDivider()
+                    ItemDivider(bottom: 0)
                     MoreLink(
                         hidden: hiddenCount,
                         onExpand: { expanded = true },
@@ -169,7 +179,7 @@ struct PairList: View {
 
 // MARK: - Unstacked (single-string) list
 
-/// List of plain string items (emails, sms numbers). Single 14pt line per row.
+/// List of plain string items (emails, sms numbers). Single 14 line per row.
 struct SingleList: View {
     let items: [String]
     let emptyText: String
@@ -209,7 +219,7 @@ struct SingleList: View {
                     HStack(alignment: .center, spacing: 8) {
                         Text(item)
                             .font(OS.Font.bodyMedium)
-                            .foregroundColor(OS.Color.bodyText)
+                            .foregroundColor(OS.Color.ink)
                             .accessibilityIdentifier("\(sectionKey)_value_\(item)")
                         Spacer(minLength: 0)
                         if let onRemove = onRemove {
@@ -219,15 +229,13 @@ struct SingleList: View {
                             )
                         }
                     }
-                    .padding(.vertical, 4)
-                    .padding(.horizontal, 4)
 
                     if index < visibleItems.count - 1 {
                         ItemDivider()
                     }
                 }
                 if !expanded && hiddenCount > 0 {
-                    ItemDivider()
+                    ItemDivider(bottom: 0)
                     MoreLink(
                         hidden: hiddenCount,
                         onExpand: { expanded = true },

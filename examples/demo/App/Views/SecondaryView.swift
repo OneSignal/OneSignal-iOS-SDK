@@ -35,13 +35,13 @@ struct SecondaryView: View {
             Spacer()
 
             Text("Secondary Screen")
-                .font(.system(size: 28))
-                .foregroundColor(OS.Color.bodyText)
+                .font(OS.Font.headline)
+                .foregroundColor(OS.Color.ink)
                 .accessibilityIdentifier("secondary_screen_title")
 
             ActionButton(
-                "CRASH",
-                style: .outline,
+                "Crash",
+                style: .secondary,
                 accessibilityID: "crash_button"
             ) {
                 triggerCrash()

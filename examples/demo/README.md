@@ -7,7 +7,7 @@ A SwiftUI demo app that exercises every public surface of the OneSignal iOS SDK 
 The demo covers all major OneSignal SDK capabilities:
 
 - **App / Consent**: App ID display, `consent_required` and `privacy_consent` toggles
-- **User**: Login / logout with external user ID
+- **User**: Login / logout with external user ID, Update User JWT
 - **Push Subscription**: Push subscription ID, subscription status, opt-in toggle, prompt for permission
 - **Send Push Notification**: Simple / image / sound / custom notifications via the OneSignal REST API
 - **In-App Messaging**: Pause / resume IAM display, send IAM trigger to surface dashboard messages
@@ -18,7 +18,7 @@ The demo covers all major OneSignal SDK capabilities:
 - **Location**: Location sharing toggle, request permission
 - **Live Activities** (iOS 16.1+): Start / update / end an activity, status cycler
 
-Section headers use ALL CAPS and an info icon (where Capacitor has one) that opens a tooltip sheet with descriptions sourced from `https://github.com/OneSignal/sdk-shared` (with a bundled fallback).
+Section headers use Title Case and an info icon (where Capacitor has one) that opens a tooltip sheet with descriptions sourced from `https://github.com/OneSignal/sdk-shared` (with a bundled fallback).
 
 Every interactive element exposes an `accessibilityIdentifier` matching the Capacitor demo's `data-testid` so the shared E2E tests can target it.
 
@@ -35,10 +35,10 @@ examples/demo/
 │   ├── Views/
 │   │   ├── ContentView.swift                         # Composes sections + sheets in Capacitor order
 │   │   ├── Sections/                                 # AppSection, UserSection, PushSection, ...
-│   │   └── Components/                               # SectionCard, ActionButton, ToggleRow,
+│   │   └── Components/                               # SectionCard, ActionButton, ToggleRow, CardKvRow,
 │   │                                                 # AddItemSheet, MultiPairInputSheet, RemoveMultiSheet,
 │   │                                                 # OutcomeSheet, CustomNotificationSheet, TrackEventSheet,
-│   │                                                 # TooltipSheet, ToastView, ListWidgets, KeyValueRow
+│   │                                                 # TooltipSheet, ToastView, ListWidgets
 │   ├── ViewModels/
 │   │   └── OneSignalViewModel.swift                  # Single ObservableObject backing every section
 │   ├── Models/

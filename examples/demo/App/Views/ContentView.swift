@@ -36,6 +36,7 @@ struct ContentView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
+                header
                 LogView()
                 ScrollView {
                     VStack(alignment: .leading, spacing: OS.Spacing.sectionGap) {
@@ -57,7 +58,8 @@ struct ContentView: View {
                         LiveActivitySection()
                         #endif
                         ActionButton(
-                            "NEXT SCREEN",
+                            "Next Screen",
+                            style: .secondary,
                             accessibilityID: "next_screen_button"
                         ) {
                             showSecondary = true
@@ -65,7 +67,8 @@ struct ContentView: View {
                     }
                     .padding(.horizontal, OS.Spacing.pagePadding)
                     .padding(.top, OS.Spacing.pagePadding)
-                    .padding(.bottom, OS.Spacing.sectionGap)
+                    // The list scrolls behind the home indicator; SwiftUI adds the bottom safe area to this.
+                    .padding(.bottom, OS.Spacing.pagePadding)
                 }
                 // `main_scroll_view` is anchored to the SwiftUI `ScrollView` (not
                 // the inner `VStack`) so XCUITest exposes it as
@@ -80,12 +83,8 @@ struct ContentView: View {
                 .accessibilityIdentifier("main_scroll_view")
             }
             .background(OS.Color.lightBackground.ignoresSafeArea(edges: [.horizontal, .bottom]))
-            .background(OS.Color.primary.ignoresSafeArea())
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(OS.Color.primary, for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
-            .toolbarColorScheme(.dark, for: .navigationBar)
-            .toolbar { toolbarContent }
+            // The system bar is 44 tall; the spec's header is 48.
+            .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(isPresented: $showSecondary) {
                 SecondaryView()
             }
@@ -112,22 +111,23 @@ struct ContentView: View {
         }
     }
 
-    @ToolbarContentBuilder
-    private var toolbarContent: some ToolbarContent {
-        ToolbarItem(placement: .principal) {
-            HStack(spacing: 6) {
-                Image("onesignal_logo")
-                    .renderingMode(.template)
-                    .resizable()
-                    .aspectRatio(contentMode: .fit)
-                    .frame(height: 22)
-                    .foregroundColor(.white)
-                Text("iOS")
-                    .font(OS.Font.bodyMedium)
-                    .foregroundColor(.white)
-            }
-            .accessibilityIdentifier("brand_title")
+    private var header: some View {
+        HStack(spacing: 8) {
+            Image("onesignal_logo")
+                .renderingMode(.template)
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                .frame(height: 22)
+                .foregroundColor(.white)
+            Text("iOS")
+                .font(OS.Font.bodyLarge)
+                .foregroundColor(.white)
         }
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("brand_title")
+        .frame(maxWidth: .infinity)
+        .frame(height: 48)
+        .background(OS.Color.primary.ignoresSafeArea(edges: [.top, .horizontal]))
     }
 }
 

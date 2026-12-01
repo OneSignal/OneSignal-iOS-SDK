@@ -33,84 +33,44 @@ struct PushSection: View {
 
     var body: some View {
         SectionCard(
-            title: "PUSH",
+            title: "Push",
             sectionKey: "push",
             onInfoTap: { viewModel.showTooltip(for: "push") }
         ) {
             VStack(spacing: 0) {
-                pushIdRow
-                Rectangle()
-                    .fill(OS.Color.divider)
-                    .frame(height: OS.Layout.dividerHeight)
-                    .padding(.vertical, 4)
-                pushStatusRow
-                Rectangle()
-                    .fill(OS.Color.divider)
-                    .frame(height: OS.Layout.dividerHeight)
-                    .padding(.vertical, 4)
-                pushEnabledRow
+                CardKvRow(
+                    label: "Push ID",
+                    value: viewModel.pushSubscriptionId,
+                    valueAccessibilityID: "push_id_value",
+                    copyable: true
+                )
+                CardDivider()
+                CardKvRow(
+                    label: "Status",
+                    value: viewModel.isPushSubscribed ? "Subscribed" : "Unsubscribed",
+                    valueAccessibilityID: "push_subscription_status"
+                )
+                CardDivider()
+                ToggleRow(
+                    label: "Opted In",
+                    isOn: Binding(
+                        get: { viewModel.isPushEnabled },
+                        set: { viewModel.setPushEnabled($0) }
+                    ),
+                    isDisabled: !viewModel.hasNotificationPermission,
+                    accessibilityID: "push_enabled_toggle"
+                )
             }
             .osCard()
 
             if !viewModel.hasNotificationPermission {
                 ActionButton(
-                    "PROMPT PUSH",
+                    "Prompt Push",
                     accessibilityID: "prompt_push_button"
                 ) {
                     viewModel.promptPushPermission()
                 }
             }
         }
-    }
-
-    private var pushIdRow: some View {
-        HStack(alignment: .center, spacing: 12) {
-            Text("Push ID")
-                .font(OS.Font.bodyMedium)
-                .foregroundColor(OS.Color.bodyText)
-            Spacer(minLength: 0)
-            Text(viewModel.pushSubscriptionId ?? "—")
-                .font(OS.Font.mono12)
-                .foregroundColor(OS.Color.bodyText)
-                .lineLimit(1)
-                .truncationMode(.middle)
-                .accessibilityIdentifier("push_id_value")
-        }
-        .padding(.vertical, 4)
-    }
-
-    private var pushStatusRow: some View {
-        HStack(alignment: .center, spacing: 12) {
-            Text("Status")
-                .font(OS.Font.bodyMedium)
-                .foregroundColor(OS.Color.bodyText)
-            Spacer(minLength: 0)
-            Text(viewModel.isPushSubscribed ? "Subscribed" : "Unsubscribed")
-                .font(OS.Font.bodyMedium)
-                .foregroundColor(OS.Color.bodyText)
-                .accessibilityIdentifier("push_subscription_status")
-        }
-        .padding(.vertical, 4)
-    }
-
-    private var pushEnabledRow: some View {
-        HStack(alignment: .center, spacing: 12) {
-            Text("Opted In")
-                .font(OS.Font.bodyMedium)
-                .foregroundColor(OS.Color.bodyText)
-            Spacer(minLength: 0)
-            Toggle(
-                "",
-                isOn: Binding(
-                    get: { viewModel.isPushEnabled },
-                    set: { viewModel.setPushEnabled($0) }
-                )
-            )
-            .labelsHidden()
-            .tint(OS.Color.primary)
-            .disabled(!viewModel.hasNotificationPermission)
-            .accessibilityIdentifier("push_enabled_toggle")
-        }
-        .padding(.vertical, 4)
     }
 }
