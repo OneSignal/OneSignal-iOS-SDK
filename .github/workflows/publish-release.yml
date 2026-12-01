@@ -1,7 +1,7 @@
 name: Publish Release to SPM
 
 # Creates the tagged release in the OneSignal-XCFramework repository for SPM.
-# CocoaPods trunk is read-only since Dec 2, 2026, so podspecs are no longer pushed.
+# CocoaPods trunk became read-only on Dec 2, 2026 (noon ET), so podspecs are no longer pushed.
 # Run this AFTER the release PR has been merged and the GitHub release has been created.
 
 on:
@@ -99,11 +99,19 @@ jobs:
           git config --local user.email "noreply@onesignal.com"
           git config --local user.name "github-actions[bot]"
 
-          # Create and push tag
-          git tag -a "$VERSION" -m "Release $VERSION"
-          git push origin "$VERSION"
+          # Skip steps a previous run already completed so the job can be re-run.
+          if git ls-remote --exit-code --tags origin "refs/tags/$VERSION" >/dev/null; then
+            echo "Tag $VERSION already exists on OneSignal-XCFramework, skipped"
+          else
+            git tag -a "$VERSION" -m "Release $VERSION"
+            git push origin "$VERSION"
+            echo "✅ Created and pushed tag: $VERSION to OneSignal-XCFramework"
+          fi
 
-          echo "✅ Created and pushed tag: $VERSION to OneSignal-XCFramework"
+          if gh release view "$VERSION" --repo OneSignal/OneSignal-XCFramework >/dev/null 2>&1; then
+            echo "Release $VERSION already exists on OneSignal-XCFramework, skipped"
+            exit 0
+          fi
 
           # Use iOS SDK release body if available, otherwise create default release notes
           if [[ "${{ steps.get_ios_release.outputs.found }}" == "true" ]] && [[ -s ../ios_release_body.md ]]; then
