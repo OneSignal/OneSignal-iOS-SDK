@@ -156,6 +156,8 @@ static OneSignalReceiveReceiptsController* _receiveReceiptsController;
     launchOptions = false;
     appSettings = nil;
     initDone = false;
+    delayedInitializationForPrivacyConsent = false;
+    _delayedInitParameters = nil;
     
     [OSNotificationsManager clearStatics];
     registeredWithApple = false;
@@ -815,6 +817,11 @@ static BOOL ComputeInitialStorageReadable(void) {
 }
 
 + (void)downloadIOSParamsWithAppId:(NSString *)appId {
+    // Returns before the download is marked as called, so the init that follows a consent grant still makes it.
+    if ([OSPrivacyConsentController requiresUserPrivacyConsent]) {
+        [OneSignalLog onesignalLog:ONE_S_LL_DEBUG message:@"Not downloading iOS parameters until privacy consent is given"];
+        return;
+    }
     [OneSignalLog onesignalLog:ONE_S_LL_DEBUG message:@"Downloading iOS parameters for this application"];
     _didCallDownloadParameters = true;
     _downloadParametersAttempts++;
