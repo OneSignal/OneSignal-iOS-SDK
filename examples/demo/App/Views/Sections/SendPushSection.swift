@@ -34,26 +34,26 @@ struct SendPushSection: View {
 
     var body: some View {
         SectionCard(
-            title: "SEND PUSH NOTIFICATION",
+            title: "Send Push Notification",
             sectionKey: "send_push",
             onInfoTap: { viewModel.showTooltip(for: "sendPushNotification") }
         ) {
             ButtonGrid {
-                ActionButton("SIMPLE", accessibilityID: "send_simple_button") {
+                ActionButton("Simple", accessibilityID: "send_simple_button") {
                     viewModel.sendNotification(.simple)
                 }
-                ActionButton("WITH IMAGE", accessibilityID: "send_image_button") {
+                ActionButton("With Image", accessibilityID: "send_image_button") {
                     viewModel.sendNotification(.withImage)
                 }
-                ActionButton("WITH SOUND", accessibilityID: "send_sound_button") {
+                ActionButton("With Sound", style: .secondary, accessibilityID: "send_sound_button") {
                     viewModel.sendNotification(.withSound)
                 }
-                ActionButton("CUSTOM", accessibilityID: "send_custom_button") {
+                ActionButton("Custom", style: .secondary, accessibilityID: "send_custom_button") {
                     customOpen = true
                 }
                 ActionButton(
-                    "CLEAR ALL",
-                    style: .outline,
+                    "Clear All",
+                    style: .secondary,
                     accessibilityID: "clear_all_button"
                 ) {
                     viewModel.clearAllNotifications()

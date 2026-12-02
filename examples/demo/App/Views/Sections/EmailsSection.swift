@@ -33,7 +33,7 @@ struct EmailsSection: View {
 
     var body: some View {
         SectionCard(
-            title: "EMAILS",
+            title: "Emails",
             sectionKey: "emails",
             onInfoTap: { viewModel.showTooltip(for: "emails") }
         ) {
@@ -44,7 +44,7 @@ struct EmailsSection: View {
                 onRemove: { viewModel.removeEmail($0) }
             )
 
-            ActionButton("ADD EMAIL", accessibilityID: "add_email_button") {
+            ActionButton("Add Email", accessibilityID: "add_email_button") {
                 addOpen = true
             }
         }

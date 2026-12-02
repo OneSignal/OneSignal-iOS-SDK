@@ -53,10 +53,9 @@ struct RemoveMultiDialog: View {
         ) {
             if items.isEmpty {
                 Text("Nothing to remove")
-                    .font(OS.Font.bodyMedium)
-                    .foregroundColor(OS.Color.grey600)
-                    .frame(maxWidth: .infinity, alignment: .center)
-                    .padding(.vertical, OS.Spacing.cardPadding)
+                    .font(OS.Font.bodySmall)
+                    .foregroundColor(OS.Color.grey500)
+                    .frame(maxWidth: .infinity, minHeight: 20, alignment: .center)
                     .accessibilityIdentifier("remove_multi_empty")
             } else {
                 // Always wrap in a ScrollView (single stable view tree), and
@@ -94,11 +93,6 @@ struct RemoveMultiDialog: View {
                         }
                     }
                 )
-                if index < items.count - 1 {
-                    Rectangle()
-                        .fill(OS.Color.divider)
-                        .frame(height: OS.Layout.dividerHeight)
-                }
             }
         }
     }
@@ -111,6 +105,7 @@ private struct RowsHeightPreferenceKey: PreferenceKey {
     }
 }
 
+/// Compact row: the control sits on the content edge and the whole row toggles it.
 private struct CheckboxRow: View {
     let item: KeyValueItem
     let isChecked: Bool
@@ -120,21 +115,17 @@ private struct CheckboxRow: View {
         Button {
             onToggle(!isChecked)
         } label: {
-            HStack(alignment: .center, spacing: 14) {
+            HStack(alignment: .center, spacing: 12) {
                 Image(systemName: isChecked ? "checkmark.square.fill" : "square")
-                    .font(.system(size: 24))
-                    .foregroundColor(isChecked ? OS.Color.primary : OS.Color.grey700)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(item.key)
-                        .font(OS.Font.bodyLarge)
-                        .foregroundColor(OS.Color.bodyText)
-                    Text(item.value)
-                        .font(OS.Font.bodySmall)
-                        .foregroundColor(OS.Color.grey600)
-                }
+                    .font(.system(size: 20))
+                    .foregroundColor(isChecked ? OS.Color.primary : OS.Color.grey600)
+                Text(item.key)
+                    .font(OS.Font.bodyLarge)
+                    .foregroundColor(OS.Color.ink)
                 Spacer(minLength: 0)
             }
-            .padding(.vertical, 10)
+            .padding(.vertical, 6)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("remove_checkbox_\(item.key)")

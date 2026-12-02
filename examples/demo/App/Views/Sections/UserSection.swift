@@ -81,83 +81,25 @@ private let languageOptions = [
     LanguageOption(name: "Vietnamese", code: "vi")
 ]
 
-/// Login/logout + JWT / Identity Verification controls for manual testing.
+/// External ID and language, plus login, logout and JWT controls.
 struct UserSection: View {
     @EnvironmentObject var viewModel: OneSignalViewModel
-    @EnvironmentObject var toast: ToastPresenter
     @State private var loginOpen = false
     @State private var updateJwtOpen = false
 
     var body: some View {
-        SectionCard(title: "USER", sectionKey: "user") {
-            ToggleRow(
-                label: "Fetch by external_id (JWT)",
-                description: "Demo REST fetch only. Signs with the stored JWT.",
-                isOn: Binding(
-                    get: { viewModel.useIdentityVerification },
-                    set: { viewModel.setUseIdentityVerification($0) }
-                ),
-                accessibilityID: "identity_verification_toggle"
-            )
-
+        SectionCard(title: "User", sectionKey: "user") {
             VStack(spacing: 0) {
-                InfoRow(
-                    label: "Status",
-                    value: viewModel.isLoggedIn ? "Logged In" : "Anonymous",
-                    valueAccessibilityID: "user_status_value"
-                )
-                .padding(.vertical, 4)
-
-                divider
-
-                InfoRow(
+                CardKvRow(
                     label: "External ID",
-                    value: viewModel.externalUserId ?? "—",
+                    value: viewModel.externalUserId,
                     valueAccessibilityID: "user_external_id_value",
-                    isMonospaced: true
+                    copyable: true
                 )
-                .padding(.vertical, 4)
-
-                divider
-
-                InfoRow(
-                    label: "REST fetch",
-                    value: viewModel.userFetchStatus ?? "—",
-                    valueAccessibilityID: "user_fetch_status_value"
-                )
-                .padding(.vertical, 4)
-
-                divider
-
-                languageMenu
-                    .padding(.vertical, 4)
+                CardDivider()
+                languageRow
             }
             .osCard()
-
-            // Shown instead of auto-feeding the stored token, so the SDK's ask is visible.
-            if let askedId = viewModel.jwtAskExternalId {
-                VStack(alignment: .leading, spacing: OS.Spacing.cardGap) {
-                    Text("The SDK is waiting for a JWT. Requests for this user are parked until one is supplied.")
-                        .font(OS.Font.bodySmall)
-                        .foregroundColor(OS.Color.bodyText)
-                    Text(askedId)
-                        .font(OS.Font.mono12)
-                        .foregroundColor(OS.Color.bodyText)
-                        .lineLimit(1)
-                        .truncationMode(.middle)
-                        .accessibilityIdentifier("jwt_ask_external_id_value")
-                    ActionButton(
-                        "PROVIDE JWT",
-                        style: .outline,
-                        accessibilityID: "jwt_ask_provide_button"
-                    ) {
-                        updateJwtOpen = true
-                    }
-                }
-                .osCard(background: OS.Color.warningBackground)
-                .accessibilityElement(children: .contain)
-                .accessibilityIdentifier("jwt_ask_banner")
-            }
 
             ButtonGrid {
                 ActionButton(
@@ -169,20 +111,21 @@ struct UserSection: View {
 
                 if viewModel.isLoggedIn {
                     ActionButton(
-                        "LOGOUT USER",
-                        style: .outline,
+                        "Logout User",
+                        style: .secondary,
                         accessibilityID: "logout_user_button"
                     ) {
                         viewModel.logout()
                     }
-                }
 
-                ActionButton(
-                    "UPDATE USER JWT",
-                    style: .outline,
-                    accessibilityID: "update_user_jwt_button"
-                ) {
-                    updateJwtOpen = true
+                    // There is no identified user to refresh a token for until login.
+                    ActionButton(
+                        "Update User JWT",
+                        style: .secondary,
+                        accessibilityID: "update_user_jwt_button"
+                    ) {
+                        updateJwtOpen = true
+                    }
                 }
             }
         }
@@ -196,38 +139,19 @@ struct UserSection: View {
             )
         }
         .osDialog(isPresented: $updateJwtOpen) {
-            AddItemDialog(
-                itemType: .updateUserJwt,
-                initialKey: viewModel.jwtAskExternalId ?? viewModel.externalUserId ?? "",
-                onAdd: { externalId, token in
+            UpdateUserJwtDialog(
+                initialExternalId: viewModel.externalUserId ?? "",
+                onUpdate: { externalId, token in
                     viewModel.updateUserJwt(externalId: externalId, token: token)
                     updateJwtOpen = false
                 },
                 onCancel: { updateJwtOpen = false }
             )
         }
-        .onChange(of: viewModel.jwtAskExternalId) { askedId in
-            if let askedId = askedId {
-                toast.show("SDK asked for a JWT for \(askedId)")
-            }
-        }
     }
 
-    private var divider: some View {
-        Rectangle()
-            .fill(OS.Color.divider)
-            .frame(height: OS.Layout.dividerHeight)
-            .padding(.vertical, 4)
-    }
-
-    private var languageMenu: some View {
-        HStack(alignment: .center, spacing: 12) {
-            Text("Language")
-                .font(OS.Font.bodyMedium)
-                .foregroundColor(OS.Color.bodyText)
-
-            Spacer(minLength: 0)
-
+    private var languageRow: some View {
+        CardRow(label: "Language") {
             Menu {
                 ForEach(languageOptions) { option in
                     Button {
@@ -244,7 +168,7 @@ struct UserSection: View {
                 HStack(spacing: 4) {
                     Text(selectedLanguageName)
                         .font(OS.Font.bodySmall)
-                        .foregroundColor(OS.Color.bodyText)
+                        .foregroundColor(OS.Color.grey700)
                     Image(systemName: "chevron.down")
                         .font(.system(size: 10, weight: .semibold))
                         .foregroundColor(OS.Color.grey600)

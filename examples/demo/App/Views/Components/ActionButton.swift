@@ -27,17 +27,12 @@
 
 import SwiftUI
 
-/// Visual treatment of an action button. The spec defines exactly two variants:
-/// the filled primary, and the outlined ("destructive" / secondary) button.
 enum ActionButtonStyle {
-    case filled
-    case outline
+    case primary
+    case secondary
 }
 
-/// Standard wide button used by sections.
-///
-/// Matches the spec: full width, 48 tall, 8 corner radius, semibold label,
-/// optional 18pt leading icon with 8pt gap before the label.
+/// Full-width section button: 40 tall, radius 10, 13 medium label.
 struct ActionButton: View {
     let title: String
     let style: ActionButtonStyle
@@ -48,7 +43,7 @@ struct ActionButton: View {
 
     init(
         _ title: String,
-        style: ActionButtonStyle = .filled,
+        style: ActionButtonStyle = .primary,
         icon: Image? = nil,
         isDisabled: Bool = false,
         accessibilityID: String,
@@ -66,55 +61,67 @@ struct ActionButton: View {
         Button(action: action) {
             HStack(spacing: 8) {
                 if let icon = icon {
-                    icon
-                        .font(.system(size: OS.Layout.infoIconSize, weight: .semibold))
+                    icon.font(.system(size: OS.Layout.infoIconSize, weight: .semibold))
                 }
                 Text(title)
-                    .font(OS.Font.bodyMedium.weight(.semibold))
+                    .font(OS.Font.button)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
             }
-            .padding(.horizontal, 8)
+            .padding(.horizontal, 12)
             .frame(maxWidth: .infinity)
             .frame(height: OS.Layout.buttonHeight)
             .foregroundColor(foregroundColor)
-            .background(backgroundColor)
-            .clipShape(RoundedRectangle(cornerRadius: OS.Radius.button))
-            .overlay(border)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(ActionButtonChrome(background: backgroundColor, border: borderColor))
         .disabled(isDisabled)
-        .opacity(isDisabled ? 0.5 : 1)
         .accessibilityIdentifier(accessibilityID)
     }
 
     private var backgroundColor: Color {
         switch style {
-        case .filled:  return OS.Color.primary
-        case .outline: return .clear
+        case .primary:   return isDisabled ? OS.Color.neutralBackground : OS.Color.primary
+        case .secondary: return .clear
         }
     }
 
     private var foregroundColor: Color {
+        if isDisabled { return OS.Color.grey500 }
         switch style {
-        case .filled:  return .white
-        case .outline: return OS.Color.primary
+        case .primary:   return .white
+        case .secondary: return OS.Color.ink
         }
     }
 
-    @ViewBuilder
-    private var border: some View {
-        if case .outline = style {
-            RoundedRectangle(cornerRadius: OS.Radius.button)
-                .strokeBorder(OS.Color.primary, lineWidth: 1)
-        }
+    private var borderColor: Color? {
+        style == .secondary ? OS.Color.controlBorder : nil
+    }
+}
+
+/// Pressed buttons darken under a 12% black overlay.
+private struct ActionButtonChrome: ButtonStyle {
+    let background: Color
+    let border: Color?
+
+    func makeBody(configuration: Configuration) -> some View {
+        let shape = RoundedRectangle(cornerRadius: OS.Radius.button)
+        configuration.label
+            .background(background)
+            .overlay(Color.black.opacity(configuration.isPressed ? 0.12 : 0))
+            .clipShape(shape)
+            .overlay {
+                if let border {
+                    shape.strokeBorder(border, lineWidth: OS.Layout.buttonBorderWidth)
+                }
+            }
+            .contentShape(shape)
     }
 }
 
 /// Lays out section buttons two per row. An odd last button spans both
 /// columns. Conditionally hidden buttons drop out, so the grid reflows.
 struct ButtonGrid: Layout {
-    var spacing: CGFloat = OS.Spacing.cardGap
+    var spacing: CGFloat = OS.Spacing.gap
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         let width = proposal.replacingUnspecifiedDimensions().width

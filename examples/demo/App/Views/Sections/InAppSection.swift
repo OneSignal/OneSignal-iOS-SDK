@@ -33,7 +33,7 @@ struct InAppSection: View {
 
     var body: some View {
         SectionCard(
-            title: "IN-APP MESSAGING",
+            title: "In-App Messaging",
             sectionKey: "iam",
             onInfoTap: { viewModel.showTooltip(for: "inAppMessaging") }
         ) {
@@ -46,6 +46,7 @@ struct InAppSection: View {
                 ),
                 accessibilityID: "pause_iam_toggle"
             )
+            .osCard()
         }
     }
 }

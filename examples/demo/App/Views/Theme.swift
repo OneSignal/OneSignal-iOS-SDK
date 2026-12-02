@@ -26,96 +26,143 @@
  */
 
 import SwiftUI
+import UIKit
 
-/// Design tokens shared across the demo. Mirrors the CSS variables and tables in
-/// `sdk-shared/demo/styles.md`.
+/// Design tokens shared across the demo. Mirrors `sdk-shared/demo/styles.md`.
 enum OS {
 
     // MARK: Colors
 
     enum Color {
-        static let primary           = SwiftUI.Color(red: 0xE5/255, green: 0x4B/255, blue: 0x4D/255)
-        static let primaryPressed    = SwiftUI.Color(red: 0xC3/255, green: 0x3F/255, blue: 0x41/255)
-        static let success           = SwiftUI.Color(red: 0x34/255, green: 0xA8/255, blue: 0x53/255)
-        static let grey700           = SwiftUI.Color(red: 0x61/255, green: 0x61/255, blue: 0x61/255)
-        static let grey600           = SwiftUI.Color(red: 0x75/255, green: 0x75/255, blue: 0x75/255)
-        static let grey500           = SwiftUI.Color(red: 0x9E/255, green: 0x9E/255, blue: 0x9E/255)
-        static let lightBackground   = SwiftUI.Color(red: 0xF8/255, green: 0xF9/255, blue: 0xFA/255)
-        static let cardBackground    = SwiftUI.Color.white
-        static let cardBorder        = SwiftUI.Color.black.opacity(0.1)
-        static let divider           = SwiftUI.Color(red: 0xE8/255, green: 0xEA/255, blue: 0xED/255)
-        static let warningBackground = SwiftUI.Color(red: 0xFF/255, green: 0xF8/255, blue: 0xE1/255)
-        static let backdrop          = SwiftUI.Color.black.opacity(0.54)
-        static let bodyText          = SwiftUI.Color(red: 0x21/255, green: 0x21/255, blue: 0x21/255)
-        static let logBackground     = SwiftUI.Color(red: 0x1E/255, green: 0x1E/255, blue: 0x1E/255)
-        static let logText           = SwiftUI.Color(red: 0xD4/255, green: 0xD4/255, blue: 0xD4/255)
+        static let primary             = hex(0xE54B4D)
+        static let ink                 = hex(0x1F2328)
+        static let grey700             = hex(0x57606A)
+        static let grey600             = hex(0x6E7781)
+        static let grey500             = hex(0x9AA2AC)
+        static let lightBackground     = hex(0xF7F7F7)
+        static let cardBackground      = SwiftUI.Color.white
+        static let cardBorder          = hex(0xE5E7EB)
+        static let controlBorder       = hex(0xD5DAE1)
+        static let divider             = hex(0xECEEF2)
+        static let switchTrack         = hex(0xD0D5DD)
+        static let neutralBackground   = hex(0xEEF0F3)
+        static let warningBackground   = hex(0xFFF9E6)
+        static let warningBorder       = hex(0xF2D68A)
+        static let warningIcon         = hex(0xB7791F)
+        static let warningText         = hex(0x6B4A12)
+        static let backdrop            = SwiftUI.Color.black.opacity(0.54)
+        static let logBackground       = hex(0x16181D)
+        static let logHeader           = hex(0x1E2128)
+        static let logBorder           = SwiftUI.Color.white.opacity(0.08)
+        static let logBadge            = hex(0x2B303B)
+        static let logMuted            = hex(0x7E8594)
+        static let logText             = hex(0xD8DEE9)
+
+        private static func hex(_ rgb: UInt32) -> SwiftUI.Color {
+            SwiftUI.Color(
+                red: Double((rgb >> 16) & 0xFF) / 255,
+                green: Double((rgb >> 8) & 0xFF) / 255,
+                blue: Double(rgb & 0xFF) / 255
+            )
+        }
     }
 
     // MARK: Spacing
 
     enum Spacing {
-        static let cardGap: CGFloat        = 8
-        static let sectionGap: CGFloat     = 24
-        static let pagePadding: CGFloat    = 16
-        static let cardPadding: CGFloat    = 12
+        static let gap: CGFloat                = 8
+        static let sectionGap: CGFloat         = 20
+        static let pagePadding: CGFloat        = 16
+        static let cardPaddingHorizontal: CGFloat = 16
+        static let cardPaddingVertical: CGFloat   = 12
     }
 
     // MARK: Radii
 
     enum Radius {
         static let card: CGFloat   = 12
-        static let button: CGFloat = 8
-        static let input: CGFloat  = 8
-        static let modal: CGFloat  = 28
+        static let button: CGFloat = 10
+        static let input: CGFloat  = 10
+        static let modal: CGFloat  = 24
     }
 
     // MARK: Typography
 
+    /// Google Sans Flex, bundled under `App/Fonts` and registered through `UIAppFonts`.
     enum Font {
-        static let bodyLarge  = SwiftUI.Font.system(size: 16, weight: .regular)
-        static let bodyMedium = SwiftUI.Font.system(size: 14, weight: .regular)
-        static let bodySmall  = SwiftUI.Font.system(size: 12, weight: .regular)
-        static let mono12     = SwiftUI.Font.system(size: 12, weight: .regular, design: .monospaced)
-        static let mono14     = SwiftUI.Font.system(size: 14, weight: .regular, design: .monospaced)
+        static let headline      = sans(20, .semibold)
+        static let bodyLarge     = sans(16)
+        static let bodyMedium    = sans(14)
+        static let sectionHeader = sans(15, .semibold)
+        static let rowLabel      = sans(13, .medium)
+        static let button        = sans(13, .medium)
+        static let bodySmall     = sans(12)
+
+        static func sans(_ size: CGFloat, _ weight: SwiftUI.Font.Weight = .regular) -> SwiftUI.Font {
+            .custom(postScriptName(weight), size: size)
+        }
+
+        static func uiSans(_ size: CGFloat, _ weight: SwiftUI.Font.Weight = .regular) -> UIFont {
+            UIFont(name: postScriptName(weight), size: size) ?? .systemFont(ofSize: size)
+        }
+
+        private static func postScriptName(_ weight: SwiftUI.Font.Weight) -> String {
+            switch weight {
+            case .medium:   return "GoogleSansFlex-14ptMedium"
+            case .semibold: return "GoogleSansFlex-14ptSemiBold"
+            case .bold, .heavy, .black: return "GoogleSansFlex-14ptBold"
+            default:        return "GoogleSansFlex-14pt"
+            }
+        }
     }
 
     // MARK: Layout constants
 
     enum Layout {
-        static let buttonHeight: CGFloat       = 48
-        static let cardBorderWidth: CGFloat    = 2
-        static let inputBorderWidth: CGFloat   = 1
-        static let dividerHeight: CGFloat      = 1
-        static let infoIconSize: CGFloat       = 18
+        static let buttonHeight: CGFloat        = 40
+        static let buttonBorderWidth: CGFloat   = 1.5
+        static let cardBorderWidth: CGFloat     = 1
+        static let dividerHeight: CGFloat       = 1
+        static let infoIconSize: CGFloat        = 18
+        static let rowMinHeight: CGFloat        = 24
         static let inlineLabelMinWidth: CGFloat = 80
-        static let listMaxVisible: Int         = 5
+        static let listMaxVisible: Int          = 5
     }
 }
 
 // MARK: - Card chrome modifier
 
-/// Applies the standard demo card visual: white background, 12 corner radius,
-/// 2px border, no shadow, 12 px inner padding.
+/// White card with a 12 radius, a 1 border, no shadow, and 16 x 12 padding.
 struct CardChrome: ViewModifier {
-    var padding: CGFloat = OS.Spacing.cardPadding
     var background: Color = OS.Color.cardBackground
+    var border: Color = OS.Color.cardBorder
 
     func body(content: Content) -> some View {
         content
-            .padding(padding)
+            .padding(.horizontal, OS.Spacing.cardPaddingHorizontal)
+            .padding(.vertical, OS.Spacing.cardPaddingVertical)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(background)
             .clipShape(RoundedRectangle(cornerRadius: OS.Radius.card))
             .overlay(
                 RoundedRectangle(cornerRadius: OS.Radius.card)
-                    .strokeBorder(OS.Color.cardBorder, lineWidth: OS.Layout.cardBorderWidth)
+                    .strokeBorder(border, lineWidth: OS.Layout.cardBorderWidth)
             )
     }
 }
 
 extension View {
-    /// Wraps the receiver in the demo's standard card chrome.
-    func osCard(padding: CGFloat = OS.Spacing.cardPadding, background: Color = OS.Color.cardBackground) -> some View {
-        modifier(CardChrome(padding: padding, background: background))
+    func osCard() -> some View {
+        modifier(CardChrome())
+    }
+}
+
+/// Divider between rows inside a card, with the gap above and below.
+struct CardDivider: View {
+    var body: some View {
+        Rectangle()
+            .fill(OS.Color.divider)
+            .frame(height: OS.Layout.dividerHeight)
+            .padding(.vertical, OS.Spacing.gap)
     }
 }

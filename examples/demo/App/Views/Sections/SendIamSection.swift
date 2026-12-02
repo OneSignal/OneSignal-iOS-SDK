@@ -33,14 +33,15 @@ struct SendIamSection: View {
 
     var body: some View {
         SectionCard(
-            title: "SEND IN-APP MESSAGE",
+            title: "Send In-App Message",
             sectionKey: "send_iam",
             onInfoTap: { viewModel.showTooltip(for: "sendInAppMessage") }
         ) {
             ButtonGrid {
                 ForEach(InAppMessageType.allCases) { type in
                     ActionButton(
-                        type.rawValue.uppercased(),
+                        type.rawValue,
+                        style: type.isPrimary ? .primary : .secondary,
                         accessibilityID: "send_iam_\(type.triggerValue)_button"
                     ) {
                         viewModel.sendIamTrigger(type)

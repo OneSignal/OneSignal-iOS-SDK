@@ -27,8 +27,8 @@
 
 import SwiftUI
 
-/// Toggle row inside a card. Label (14) + optional supporting subtitle (12 osGrey600)
-/// on the left, native switch on the right.
+/// Toggle row: 13 medium label and optional 12 description on the left, native switch on the right.
+/// Place it inside a card; it carries no card chrome of its own.
 struct ToggleRow: View {
     let label: String
     let description: String?
@@ -54,22 +54,36 @@ struct ToggleRow: View {
         HStack(alignment: .center, spacing: 12) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(label)
-                    .font(OS.Font.bodyMedium)
-                    .foregroundColor(OS.Color.bodyText)
+                    .font(OS.Font.rowLabel)
+                    .foregroundColor(OS.Color.ink)
+                    .opacity(isDisabled ? 0.45 : 1)
                 if let description = description {
                     Text(description)
                         .font(OS.Font.bodySmall)
                         .foregroundColor(OS.Color.grey600)
+                        .opacity(isDisabled ? 0.55 : 1)
                 }
             }
             Spacer(minLength: 0)
-            Toggle("", isOn: isOn)
-                .labelsHidden()
-                .tint(OS.Color.primary)
-                .background(OS.Color.grey500.opacity(0.35), in: Capsule())
-                .disabled(isDisabled)
-                .accessibilityIdentifier(accessibilityID)
+            OSSwitch(isOn: isOn, isDisabled: isDisabled, accessibilityID: accessibilityID)
         }
-        .osCard()
+        .padding(.vertical, 4)
+    }
+}
+
+/// Native switch with the demo's colors: osPrimary when on, osSwitchTrack when off.
+struct OSSwitch: View {
+    let isOn: Binding<Bool>
+    var isDisabled: Bool = false
+    let accessibilityID: String
+
+    var body: some View {
+        Toggle("", isOn: isOn)
+            .labelsHidden()
+            .tint(OS.Color.primary)
+            // UISwitch has no off-track color; the capsule shows through its translucent off fill.
+            .background(OS.Color.switchTrack, in: Capsule())
+            .disabled(isDisabled)
+            .accessibilityIdentifier(accessibilityID)
     }
 }

@@ -35,31 +35,18 @@ struct TooltipDialog: View {
     let onClose: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Text(tooltip.title)
-                .font(.system(size: 24, weight: .regular))
-                .foregroundColor(OS.Color.bodyText)
-                .accessibilityIdentifier("tooltip_title")
-
+        OSDialogChrome(title: tooltip.title, titleAccessibilityID: "tooltip_title") {
             ViewThatFits(in: .vertical) {
                 bodyContent
                 ScrollView { bodyContent }
             }
-
-            HStack {
-                Spacer()
-                OSDialogActionButton(
-                    title: "OK",
-                    accessibilityID: "tooltip_ok_button",
-                    isEnabled: true,
-                    action: onClose
-                )
-            }
-            .padding(.top, 8)
+        } actions: {
+            OSDialogActionButton(
+                title: "OK",
+                accessibilityID: "tooltip_ok_button",
+                action: onClose
+            )
         }
-        .padding(24)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(OS.Color.cardBackground)
         // `.contain` mirrors `SectionCard`: without it, the outer
         // `.accessibilityIdentifier` would propagate down and overwrite each
         // child's identifier (`tooltip_title`, `tooltip_description`,
@@ -72,22 +59,19 @@ struct TooltipDialog: View {
         VStack(alignment: .leading, spacing: 12) {
             Text(tooltip.description)
                 .font(OS.Font.bodyMedium)
-                .foregroundColor(OS.Color.bodyText)
+                .foregroundColor(OS.Color.ink)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("tooltip_description")
 
             if let options = tooltip.options, !options.isEmpty {
-                Rectangle()
-                    .fill(OS.Color.divider)
-                    .frame(height: OS.Layout.dividerHeight)
-                    .padding(.vertical, 4)
+                CardDivider()
 
                 VStack(alignment: .leading, spacing: 12) {
                     ForEach(options, id: \.name) { option in
                         VStack(alignment: .leading, spacing: 4) {
                             Text(option.name)
-                                .font(OS.Font.bodyMedium.weight(.semibold))
-                                .foregroundColor(OS.Color.bodyText)
+                                .font(OS.Font.sans(14, .semibold))
+                                .foregroundColor(OS.Color.ink)
                             Text(option.description)
                                 .font(OS.Font.bodyMedium)
                                 .foregroundColor(OS.Color.grey600)

@@ -43,7 +43,7 @@ enum LiveActivityStatus: String, CaseIterable, Identifiable {
     var displayName: String {
         switch self {
         case .preparing: return "Preparing"
-        case .onTheWay: return "On The Way"
+        case .onTheWay: return "On the Way"
         case .delivered: return "Delivered"
         }
     }
