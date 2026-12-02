@@ -239,7 +239,7 @@ The iOS demo does NOT use a `.env` file. Instead, `App/Services/SecretsConfig.sw
 ```
 
 - `ONESIGNAL_APP_ID` — optional. Falls back to `SecretsConfig.defaultAppId` (the placeholder defined in `sdk-shared/demo/build.md`) when missing or empty. `OneSignalService.shared.appId` is captured from `SecretsConfig.appId` once during `init`, so the value is stable for the running session.
-- `ONESIGNAL_API_KEY` — optional, only needed for Live Activity **update** / **end**. `LiveActivityController.hasApiKey` is `true` when set; otherwise the UPDATE / END buttons disable themselves and show a hint in the Live Activity section.
+- `ONESIGNAL_API_KEY` — optional, only needed for Live Activity **update** / **end**. `LiveActivityController.hasApiKey` is `true` when set; otherwise the UPDATE / END buttons disable themselves and show a hint in the Live Activity section. `NotificationSender` also sends it as `Authorization: Key …` when set, which the sample push buttons need on any app that requires authentication to send push notifications through the API; a failed send is logged to the Logs panel.
 
 `Secrets.plist` is gitignored.
 

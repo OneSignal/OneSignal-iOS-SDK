@@ -130,6 +130,9 @@ final class NotificationSender {
         request.httpBody = body
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.setValue("application/vnd.onesignal.v1+json", forHTTPHeaderField: "Accept")
+        if let key = SecretsConfig.apiKey {
+            request.setValue("Key \(key)", forHTTPHeaderField: "Authorization")
+        }
 
         URLSession.shared.dataTask(with: request) { [weak self] data, response, error in
             guard let self = self else { return }

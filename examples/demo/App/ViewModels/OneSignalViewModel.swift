@@ -513,12 +513,16 @@ extension OneSignalViewModel {
 
     func sendNotification(_ type: NotificationType) {
         guard let subscriptionId = service.pushSubscriptionId, !subscriptionId.isEmpty else { return }
-        NotificationSender.shared.sendNotification(type, appId: appId, subscriptionId: subscriptionId) { _ in }
+        NotificationSender.shared.sendNotification(
+            type, appId: appId, subscriptionId: subscriptionId, completion: logSendFailure
+        )
     }
 
     func sendCustomNotification(title: String, body: String) {
         guard let subscriptionId = service.pushSubscriptionId, !subscriptionId.isEmpty else { return }
-        NotificationSender.shared.sendCustomNotification(title: title, body: body, appId: appId, subscriptionId: subscriptionId) { _ in }
+        NotificationSender.shared.sendCustomNotification(
+            title: title, body: body, appId: appId, subscriptionId: subscriptionId, completion: logSendFailure
+        )
     }
 
     // MARK: - Live Activities
@@ -612,5 +616,11 @@ private final class Observers: NSObject,
     private static func truncatedToken(_ token: String?) -> String {
         guard let token, !token.isEmpty else { return "null" }
         return "\(token.prefix(8))…"
+    }
+}
+
+private func logSendFailure(_ result: Result<Void, Error>) {
+    if case .failure(let error) = result {
+        LogService.error("Send notification failed: \(error.localizedDescription)")
     }
 }
