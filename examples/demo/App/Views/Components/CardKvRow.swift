@@ -67,7 +67,7 @@ struct CardKvRow: View {
                 .accessibilityIdentifier(valueAccessibilityID ?? "")
             if copyable, isSet, let value {
                 CopyButton(label: label, value: value)
-                    .padding(.leading, 4)
+                    .padding(.leading, 8)
             }
         }
     }
@@ -79,7 +79,7 @@ private struct CopyButton: View {
     let label: String
     let value: String
 
-    private static let boxSize: CGFloat = 24
+    private static let boxHeight: CGFloat = 24
     private static let iconSize: CGFloat = 14
 
     var body: some View {
@@ -91,13 +91,11 @@ private struct CopyButton: View {
             Image(systemName: "doc.on.doc")
                 .font(.system(size: Self.iconSize))
                 .foregroundColor(OS.Color.grey600)
-                .frame(width: Self.boxSize, height: Self.boxSize)
-                // Kept at row height so the row doesn't grow; the hit area still reaches 48.
-                .contentShape(Rectangle().inset(by: -(48 - Self.boxSize) / 2))
+                // Hugs the glyph so the gap and right padding are exact; the hit area still reaches 48.
+                .frame(width: Self.iconSize, height: Self.boxHeight)
+                .contentShape(Rectangle().inset(by: -(48 - Self.iconSize) / 2))
         }
         .buttonStyle(.plain)
-        // Lines the glyph up with the card's right padding.
-        .offset(x: (Self.boxSize - Self.iconSize) / 2)
         .accessibilityLabel("Copy \(label)")
     }
 }
