@@ -64,7 +64,9 @@
     [OneSignalExtensionBadgeHandler handleBadgeCountWithNotificationRequest:request withNotification:notification withMutableNotificationContent:replacementContent];
     
     // Track receieved
-    [OneSignalTrackFirebaseAnalytics trackReceivedEvent:notification];
+    if (![OSPrivacyConsentController requiresUserPrivacyConsent]) {
+        [OneSignalTrackFirebaseAnalytics trackReceivedEvent:notification];
+    }
 
     // Action Buttons
     [self addActionButtonsToExtentionRequest:request

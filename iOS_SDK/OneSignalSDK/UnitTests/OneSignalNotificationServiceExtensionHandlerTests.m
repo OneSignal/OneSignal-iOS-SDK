@@ -78,7 +78,12 @@
              OSUD_PUSH_SUBSCRIPTION_ID,
              OSUD_RECEIVE_RECEIPTS_ENABLED,
              OSUD_NSE_PROCESSED_NOTIFICATION_IDS,
-             OSUD_CACHED_RECEIVED_NOTIFICATION_IDS];
+             OSUD_CACHED_RECEIVED_NOTIFICATION_IDS,
+             OSUD_REQUIRES_USER_PRIVACY_CONSENT,
+             GDPR_CONSENT_GRANTED,
+             ONESIGNAL_FB_LAST_NOTIFICATION_ID_RECEIVED,
+             ONESIGNAL_FB_LAST_GAF_CAMPAIGN_RECEIVED,
+             ONESIGNAL_FB_LAST_TIME_RECEIVED];
 }
 
 - (void)setUp {
@@ -223,6 +228,26 @@
     NSString *evictedNotificationId = notificationIds.firstObject;
     [self receiveNotificationWithId:evictedNotificationId];
     XCTAssertEqual([_client receiveReceiptCountForNotificationId:evictedNotificationId], 2);
+}
+
+- (void)testRecordsTheReceivedNotificationForFirebaseAnalytics {
+    NSString *notificationId = NSUUID.UUID.UUIDString;
+
+    [self receiveNotificationWithId:notificationId];
+
+    NSString *recordedId = [OneSignalUserDefaults.initShared getSavedStringForKey:ONESIGNAL_FB_LAST_NOTIFICATION_ID_RECEIVED defaultValue:nil];
+    XCTAssertEqualObjects(recordedId, notificationId);
+}
+
+- (void)testDoesNotRecordTheReceivedNotificationWhilePrivacyConsentIsMissing {
+    [OSPrivacyConsentController setRequiresPrivacyConsent:YES];
+
+    [self receiveNotificationWithId:NSUUID.UUID.UUIDString];
+
+    OneSignalUserDefaults *sharedUserDefaults = OneSignalUserDefaults.initShared;
+    XCTAssertFalse([sharedUserDefaults keyExists:ONESIGNAL_FB_LAST_NOTIFICATION_ID_RECEIVED]);
+    XCTAssertFalse([sharedUserDefaults keyExists:ONESIGNAL_FB_LAST_GAF_CAMPAIGN_RECEIVED]);
+    XCTAssertFalse([sharedUserDefaults keyExists:ONESIGNAL_FB_LAST_TIME_RECEIVED]);
 }
 
 @end
