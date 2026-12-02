@@ -162,11 +162,7 @@ final class IAMIntegrationTests: XCTestCase {
         XCTAssertEqual(OSMessagingController.sharedInstance().messageDisplayQueue.count, 0)
     }
 
-    /**
-     A message that comes up while privacy consent is missing is held, and shown once consent is given.
-     */
     func testMessageHeldWithoutPrivacyConsentIsDisplayedOnceConsentIsGiven() throws {
-        /* Setup */
         let client = MockOneSignalClient()
         OneSignalCoreImpl.setSharedClient(client)
         OneSignalIdentifiers.currentAppId = "test-app-id"
@@ -174,31 +170,23 @@ final class IAMIntegrationTests: XCTestCase {
         let controller = OSMessagingController.sharedInstance()
         let message = try XCTUnwrap(OSInAppMessageInternal.instance(withJson: IAMTestHelpers.testDefaultMessageJson()))
 
-        // 1. Present a message while consent is required and not given
         OSPrivacyConsentController.setRequiresPrivacyConsent(true)
         controller.present(inAppMessage: message)
         drainMainQueue()
 
-        // 2. It waits in the queue, and its content is not requested
         XCTAssertFalse(controller.isInAppMessageShowing)
         XCTAssertEqual(controller.messageDisplayQueue.count, 1)
         XCTAssertEqual(client.startedRequestCount(ofType: OSRequestLoadInAppMessageContent.self), 0)
 
-        // 3. Give consent
         OSPrivacyConsentController.consentGranted(true)
         OneSignalInAppMessages.onPrivacyConsentGiven()
         drainMainQueue()
 
-        // 4. The held message is now showing
         XCTAssertTrue(controller.isInAppMessageShowing)
         XCTAssertEqual(controller.messageDisplayQueue.count, 1)
     }
 
-    /**
-     Messages held while privacy consent is missing show in the order they were queued, whatever order the server listed them in.
-     */
     func testMessagesHeldWithoutPrivacyConsentShowInTheOrderTheyWereQueued() throws {
-        /* Setup */
         let client = MockOneSignalClient()
         OneSignalCoreImpl.setSharedClient(client)
         OneSignalIdentifiers.currentAppId = "test-app-id"
@@ -208,24 +196,20 @@ final class IAMIntegrationTests: XCTestCase {
         let queuedSecond = try XCTUnwrap(OSInAppMessageInternal.instance(withJson: IAMTestHelpers.testDefaultMessageJson()))
         controller.messages = NSMutableArray(array: [queuedSecond, queuedFirst])
 
-        // 1. Two messages come up while consent is required and not given
         OSPrivacyConsentController.setRequiresPrivacyConsent(true)
         controller.present(inAppMessage: queuedFirst)
         controller.present(inAppMessage: queuedSecond)
 
-        // 2. Give consent
         OSPrivacyConsentController.consentGranted(true)
         OneSignalInAppMessages.onPrivacyConsentGiven()
         drainMainQueue()
 
-        // 3. The message on screen is the one at the front of the queue, which a dismissal removes
         let contentRequests = client.startedRequests.compactMap { $0 as? OSRequestLoadInAppMessageContent }
         XCTAssertEqual(contentRequests.count, 1)
         XCTAssertTrue(contentRequests.first?.path.contains(queuedFirst.messageId) == true)
         XCTAssertEqual(controller.messageDisplayQueue.firstObject as? OSInAppMessageInternal, queuedFirst)
     }
 
-    /// Lets work the controller queued on the main queue run.
     private func drainMainQueue() {
         let drained = expectation(description: "main queue drained")
         DispatchQueue.main.async { drained.fulfill() }

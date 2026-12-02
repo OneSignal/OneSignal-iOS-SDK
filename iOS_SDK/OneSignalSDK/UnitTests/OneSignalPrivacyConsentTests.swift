@@ -32,7 +32,6 @@ import OneSignalUserMocks
 @testable import OneSignalOSCore
 @testable import OneSignalUser
 
-/// Drives the SDK's own `initialize` and consent setters against a mock client.
 final class OneSignalPrivacyConsentTests: XCTestCase {
     private let appId = "0ba9c8a0-5d1c-4f2e-9a3b-7c1d2e3f4a5b"
     private var client = MockOneSignalClient()
@@ -69,7 +68,6 @@ final class OneSignalPrivacyConsentTests: XCTestCase {
         client.startedRequestCount(ofType: OSRequestGetIosParams.self)
     }
 
-    /// Lets the work that `initialize` and the consent setters queue on the main queue run.
     private func drainMainQueue() {
         let drained = expectation(description: "main queue drained")
         DispatchQueue.main.async { drained.fulfill() }

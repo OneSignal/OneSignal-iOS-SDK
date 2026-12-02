@@ -73,7 +73,6 @@
 
 @end
 
-/// `NSURLSessionOverrider` stands in for the media download and records each URL it is asked for.
 @interface OneSignalAttachmentPrivacyConsentTests : XCTestCase
 @end
 

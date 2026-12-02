@@ -821,7 +821,6 @@ static BOOL ComputeInitialStorageReadable(void) {
     _delayedInitParameters = nil;
 }
 
-/// A delayed `initialize` starts everything itself, so only an initialized SDK is updated here.
 + (void)onConsentChangedFromMissing:(BOOL)wasMissing {
     if (!initDone)
         return;
@@ -831,7 +830,8 @@ static BOOL ComputeInitialStorageReadable(void) {
         if (isMissing == wasMissing || !appId)
             return;
 
-        // Shuts remote logging down while consent is missing, and otherwise starts it from the cached configuration.
+        // OSRemoteLoggingController treats absent consent as disabled and stops
+        // the active logger, so keep this call before the isMissing return.
         [OSRemoteLoggingController configureFromCacheForAppId:appId];
         if (isMissing)
             return;
@@ -839,7 +839,8 @@ static BOOL ComputeInitialStorageReadable(void) {
         _downloadParametersAttempts = 0;
         [self downloadIOSParamsWithAppId:appId];
 
-        // As in init, these two wait for the protected data observer while device storage is not readable.
+        // OneSignalConfig also checks isProtectedDataAvailableProvider, so skip
+        // feature flags and IAMs until the device unlocks.
         if ([OneSignalConfig shouldAwaitAppIdAndLogMissingPrivacyConsentForMethod:nil])
             return;
         StartFeatureFlagsRefresh();
@@ -851,7 +852,6 @@ static BOOL ComputeInitialStorageReadable(void) {
 }
 
 + (void)downloadIOSParamsWithAppId:(NSString *)appId {
-    // Returns before the download is marked as called, so the init that follows a consent grant still makes it.
     if ([OSPrivacyConsentController requiresUserPrivacyConsent]) {
         [OneSignalLog onesignalLog:ONE_S_LL_DEBUG message:@"Not downloading iOS parameters until privacy consent is given"];
         return;

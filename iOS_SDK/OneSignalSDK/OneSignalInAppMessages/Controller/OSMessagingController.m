@@ -805,7 +805,9 @@ static BOOL _isInAppMessagingPaused = false;
         [OneSignalLog onesignalLog:ONE_S_LL_VERBOSE message:@"In app messages will not show while paused"];
         return;
     }
-    // Returns before the message counts as showing, since its refused content request would leave that flag set.
+    // Return before we set isInAppMessageShowing. OSInAppMessageViewController
+    // notifies its delegate only on 404 or 410, so we never clear
+    // isInAppMessageShowing after OneSignalClient refuses the load with code 0.
     if ([OSPrivacyConsentController requiresUserPrivacyConsent]) {
         [self cleanUpInAppWindow];
         [OneSignalLog onesignalLog:ONE_S_LL_VERBOSE message:@"In app messages will not show while privacy consent is missing"];
@@ -815,11 +817,11 @@ static BOOL _isInAppMessagingPaused = false;
     [self showMessage:message];
 }
 
-/// Resumes the display queue that `displayMessage:` holds while privacy consent is missing.
 - (void)onPrivacyConsentGiven {
     [self runOnMainQueue:^{
         @synchronized (self.messageDisplayQueue) {
-            // A dismissal takes the front of the queue to be the message on screen, so that one shows first.
+            // messageViewControllerWasDismissed: removes index 0, not its
+            // message argument, so we must show firstObject first.
             if (!self.isInAppMessageShowing && self.messageDisplayQueue.count > 0 && [UIApplication applicationIsActive]) {
                 [self displayMessage:self.messageDisplayQueue.firstObject];
                 return;

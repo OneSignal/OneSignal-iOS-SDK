@@ -95,7 +95,6 @@ final class OneSignalLogHttpSender: ILogHttpSender {
         request: LogHttpRequest,
         completionHandler: @escaping (LogHttpResponse?, Error?) -> Void
     ) {
-        // This sender has its own URL session, so no shared client checks privacy consent for it.
         guard !OSPrivacyConsentController.requiresUserPrivacyConsent() else {
             completionHandler(
                 LogHttpResponse(

@@ -54,7 +54,6 @@
 
 @end
 
-/// Stands in for the client's URL sessions and records the requests the client starts on them.
 @interface OSRecordingURLSession : NSObject
 @property (nonatomic, readonly) NSMutableArray<NSURLRequest *> *startedRequests;
 @end
@@ -102,7 +101,6 @@
     [OneSignalUserDefaults.initShared removeValueForKey:GDPR_CONSENT_GRANTED];
 }
 
-/// The error the client failed a GET with before returning, or nil when it started the request.
 - (OneSignalClientError *)failureOfGetRequest {
     __block OneSignalClientError *failure;
     OSRequestGetIosParams *request = [OSRequestGetIosParams withUserId:nil appId:@"test-app-id"];

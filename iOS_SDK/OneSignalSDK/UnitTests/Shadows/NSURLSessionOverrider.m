@@ -65,7 +65,8 @@ static NSMutableArray<NSURL *> *downloadedItemURLs;
 
 // Override downloading of media attachment
 + (NSString *)overrideDownloadItemAtURL:(NSURL*)url toFile:(NSString*)localPath error:(NSError**)error {
-    // Swizzled onto NSURLSession, so `self` is not this class here.
+    // injectStaticSelector attaches this IMP to NSURLSession, so self is
+    // NSURLSession rather than NSURLSessionOverrider.
     @synchronized ([NSURLSessionOverrider class]) {
         [downloadedItemURLs addObject:url];
     }

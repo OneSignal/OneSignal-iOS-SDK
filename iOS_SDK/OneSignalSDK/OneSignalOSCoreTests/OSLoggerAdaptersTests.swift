@@ -434,8 +434,8 @@ final class OSLoggerAdaptersTests: XCTestCase {
     }
 }
 
-/// The sender's privacy consent check, kept separate from the adapter tests above so
-/// neither class outgrows the lint limit.
+// Keep these tests in a separate class so we do not add to the SwiftLint
+// type_body_length warning on OSLoggerAdaptersTests.
 final class OSLogHttpSenderPrivacyConsentTests: XCTestCase {
     override func setUp() {
         super.setUp()
@@ -460,7 +460,7 @@ final class OSLogHttpSenderPrivacyConsentTests: XCTestCase {
             completion(nil, nil, nil)
         })
 
-        // The shared retry policy treats -2 as permanent and drops the batch.
+        // KMP LogExportRetry classifies -2 as permanent and drops the batch.
         XCTAssertEqual(sendStatusCode(sender), -2)
         XCTAssertEqual(requestsStarted, 0)
     }
