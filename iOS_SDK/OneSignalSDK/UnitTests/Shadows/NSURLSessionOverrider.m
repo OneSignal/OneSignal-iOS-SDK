@@ -34,7 +34,22 @@
 
 @implementation NSURLSessionOverrider
 
+static NSMutableArray<NSURL *> *downloadedItemURLs;
+
++ (NSArray<NSURL *> *)downloadedItemURLs {
+    @synchronized ([NSURLSessionOverrider class]) {
+        return [downloadedItemURLs copy] ?: @[];
+    }
+}
+
++ (void)resetDownloadedItemURLs {
+    @synchronized ([NSURLSessionOverrider class]) {
+        downloadedItemURLs = [NSMutableArray new];
+    }
+}
+
 + (void)load {
+    [self resetDownloadedItemURLs];
     #pragma clang diagnostic push
     #pragma clang diagnostic ignored "-Wundeclared-selector"
     // Swizzle an injected method defined in OneSignalHelper
@@ -50,6 +65,10 @@
 
 // Override downloading of media attachment
 + (NSString *)overrideDownloadItemAtURL:(NSURL*)url toFile:(NSString*)localPath error:(NSError**)error {
+    // Swizzled onto NSURLSession, so `self` is not this class here.
+    @synchronized ([NSURLSessionOverrider class]) {
+        [downloadedItemURLs addObject:url];
+    }
     NSString *content = @"File Contents";
     NSData *fileContents = [content dataUsingEncoding:NSUTF8StringEncoding];
     [[NSFileManager defaultManager] createFileAtPath:localPath

@@ -255,6 +255,10 @@
  On success returns bundle resource name, otherwise returns nil
 */
 + (NSString *)downloadMediaAndSaveInBundle:(NSString *)urlString {
+    if ([OSPrivacyConsentController requiresUserPrivacyConsent]) {
+        [OneSignalLog onesignalLog:ONE_S_LL_DEBUG message:@"Not downloading notification media while privacy consent is missing"];
+        return nil;
+    }
     
     let url = [NSURL URLWithString:urlString];
 

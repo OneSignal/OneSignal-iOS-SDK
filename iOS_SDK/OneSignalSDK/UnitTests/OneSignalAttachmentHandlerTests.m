@@ -28,6 +28,7 @@
 #import <XCTest/XCTest.h>
 #import <UserNotifications/UserNotifications.h>
 #import <OneSignalExtension/OneSignalAttachmentHandler.h>
+#import "NSURLSessionOverrider.h"
 
 @interface OneSignalAttachmentHandlerTests : XCTestCase
 @end
@@ -68,6 +69,68 @@
     XCTAssertEqualObjects(action.title, @"text1");
     XCTAssertEqual(action.options, UNNotificationActionOptionForeground);
     XCTAssertNil(action.icon);
+}
+
+@end
+
+/// `NSURLSessionOverrider` stands in for the media download and records each URL it is asked for.
+@interface OneSignalAttachmentPrivacyConsentTests : XCTestCase
+@end
+
+@implementation OneSignalAttachmentPrivacyConsentTests
+
+static NSString * const OSTestRemoteMediaURL = @"https://media.example/image.jpg";
+
+- (void)setUp {
+    [super setUp];
+    [self clearPrivacyConsent];
+    [NSURLSessionOverrider resetDownloadedItemURLs];
+}
+
+- (void)tearDown {
+    [self clearPrivacyConsent];
+    [self removeDownloadedMedia];
+    [super tearDown];
+}
+
+- (void)clearPrivacyConsent {
+    [OneSignalUserDefaults.initShared removeValueForKey:OSUD_REQUIRES_USER_PRIVACY_CONSENT];
+    [OneSignalUserDefaults.initShared removeValueForKey:GDPR_CONSENT_GRANTED];
+}
+
+- (void)removeDownloadedMedia {
+    NSString *cachesPath = NSSearchPathForDirectoriesInDomains(NSCachesDirectory, NSUserDomainMask, YES).firstObject;
+    NSArray<NSString *> *names = [OneSignalUserDefaults.initStandard getSavedObjectForKey:OSUD_TEMP_CACHED_NOTIFICATION_MEDIA defaultValue:nil];
+    for (NSString *name in names) {
+        [NSFileManager.defaultManager removeItemAtPath:[cachesPath stringByAppendingPathComponent:name] error:nil];
+    }
+    [OneSignalUserDefaults.initStandard removeValueForKey:OSUD_TEMP_CACHED_NOTIFICATION_MEDIA];
+}
+
+- (void)addAttachmentsOfANotificationWithRemoteMedia {
+    OSNotification *notification = [OSNotification parseWithApns:@{
+        @"aps": @{@"alert": @"body", @"mutable-content": @1},
+        @"custom": @{@"i": NSUUID.UUID.UUIDString},
+        @"att": @{@"id": OSTestRemoteMediaURL}
+    }];
+    [OneSignalAttachmentHandler addAttachments:notification toNotificationContent:[UNMutableNotificationContent new]];
+}
+
+- (void)testRemoteMediaIsNotDownloadedWhilePrivacyConsentIsMissing {
+    [OSPrivacyConsentController setRequiresPrivacyConsent:YES];
+
+    [self addAttachmentsOfANotificationWithRemoteMedia];
+
+    XCTAssertEqualObjects(NSURLSessionOverrider.downloadedItemURLs, @[]);
+}
+
+- (void)testRemoteMediaIsDownloadedOncePrivacyConsentIsGiven {
+    [OSPrivacyConsentController setRequiresPrivacyConsent:YES];
+    [OSPrivacyConsentController consentGranted:YES];
+
+    [self addAttachmentsOfANotificationWithRemoteMedia];
+
+    XCTAssertEqualObjects(NSURLSessionOverrider.downloadedItemURLs, @[[NSURL URLWithString:OSTestRemoteMediaURL]]);
 }
 
 @end

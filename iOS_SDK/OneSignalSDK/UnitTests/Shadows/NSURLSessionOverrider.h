@@ -29,6 +29,10 @@
 
 @interface NSURLSessionOverrider : NSObject
 
+/// The notification media URLs the SDK asked to download since the last reset.
++ (NSArray<NSURL *> *)downloadedItemURLs;
++ (void)resetDownloadedItemURLs;
+
 @end
 
 
