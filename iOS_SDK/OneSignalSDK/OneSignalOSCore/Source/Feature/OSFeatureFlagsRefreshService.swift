@@ -270,7 +270,7 @@ public final class OSFeatureFlagsRefreshService: NSObject {
         // Bailing out has to release the dedupe key as well, otherwise
         // `restartForegroundPolling` keeps matching `pollingAppId` and no later focus
         // event can ever restart the loop for this app id.
-        guard inForeground() else {
+        guard inForeground(), !OSPrivacyConsentController.requiresUserPrivacyConsent() else {
             releasePollingKey(for: generation)
             return
         }

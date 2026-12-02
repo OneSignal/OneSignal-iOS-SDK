@@ -39,13 +39,20 @@ final class OSFeatureFlagsRefreshServiceTests: XCTestCase {
         super.setUp()
         OneSignalUserDefaults.initShared().removeValue(forKey: OSUD_SDK_REMOTE_FEATURE_FLAGS)
         OneSignalUserDefaults.initShared().removeValue(forKey: OSUD_SDK_REMOTE_FEATURE_FLAG_METADATA)
+        clearPrivacyConsent()
         store = OSFeatureFlagsStore()
     }
 
     override func tearDown() {
         OneSignalUserDefaults.initShared().removeValue(forKey: OSUD_SDK_REMOTE_FEATURE_FLAGS)
         OneSignalUserDefaults.initShared().removeValue(forKey: OSUD_SDK_REMOTE_FEATURE_FLAG_METADATA)
+        clearPrivacyConsent()
         super.tearDown()
+    }
+
+    private func clearPrivacyConsent() {
+        OneSignalUserDefaults.initShared().removeValue(forKey: OSUD_REQUIRES_USER_PRIVACY_CONSENT)
+        OneSignalUserDefaults.initShared().removeValue(forKey: GDPR_CONSENT_GRANTED)
     }
 
     private func makeService(
@@ -209,6 +216,39 @@ final class OSFeatureFlagsRefreshServiceTests: XCTestCase {
         service.onFocus()
 
         XCTAssertEqual(fetches, 1, "a later focus must be able to restart polling")
+    }
+
+    func testDoesNotPollUntilPrivacyConsentIsGiven() {
+        OSPrivacyConsentController.setRequiresPrivacyConsent(true)
+        var fetches = 0
+        let service = makeService(http: countingHttp { fetches += 1 }, queue: ControllableDispatchQueue())
+
+        service.startPolling()
+        XCTAssertEqual(fetches, 0)
+
+        OSPrivacyConsentController.consentGranted(true)
+        service.startPolling()
+
+        XCTAssertEqual(fetches, 1, "a start after the grant must not dedupe against the refused one")
+    }
+
+    func testWithdrawingPrivacyConsentEndsTheLoopUntilItIsGivenAgain() {
+        OSPrivacyConsentController.setRequiresPrivacyConsent(true)
+        OSPrivacyConsentController.consentGranted(true)
+        var fetches = 0
+        let queue = ControllableDispatchQueue()
+        let service = makeService(http: countingHttp { fetches += 1 }, queue: queue)
+        service.startPolling()
+        XCTAssertEqual(fetches, 1)
+
+        OSPrivacyConsentController.consentGranted(false)
+        queue.runPendingDeferredWork()
+        XCTAssertEqual(fetches, 1, "the scheduled poll must not fetch without consent")
+
+        OSPrivacyConsentController.consentGranted(true)
+        service.startPolling()
+
+        XCTAssertEqual(fetches, 2)
     }
 
     func testBecomingActiveStartsPollingAndBackgroundingStopsIt() {
