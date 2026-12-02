@@ -168,7 +168,11 @@ final class OSRemoteLoggingController: NSObject, OSInternalLogSink {
         }
     }
 
-    private func configure(with newConfiguration: OSRemoteLoggingConfiguration) {
+    private func configure(with requestedConfiguration: OSRemoteLoggingConfiguration) {
+        // Applied as disabled while privacy consent is missing, which also stops a logger that is running.
+        let newConfiguration = OSPrivacyConsentController.requiresUserPrivacyConsent()
+            ? OSRemoteLoggingConfiguration.disabled
+            : requestedConfiguration
         updateAppState(Self.currentApplicationState())
         guard let startGeneration = applyConfiguration(newConfiguration) else {
             return
