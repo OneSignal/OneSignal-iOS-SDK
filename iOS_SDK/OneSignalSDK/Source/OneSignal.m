@@ -802,18 +802,52 @@ static BOOL ComputeInitialStorageReadable(void) {
 }
 
 + (void)setConsentRequired:(BOOL)required {
+    BOOL wasMissing = [OSPrivacyConsentController requiresUserPrivacyConsent];
     [OSPrivacyConsentController setRequiresPrivacyConsent:required];
+    [self onConsentChangedFromMissing:wasMissing];
 }
 
 + (void)setConsentGiven:(BOOL)granted {
+    BOOL wasMissing = [OSPrivacyConsentController requiresUserPrivacyConsent];
     [OSPrivacyConsentController consentGranted:granted];
     
-    if (!granted || !delayedInitializationForPrivacyConsent || _delayedInitParameters == nil)
+    if (!granted || !delayedInitializationForPrivacyConsent || _delayedInitParameters == nil) {
+        [self onConsentChangedFromMissing:wasMissing];
         return;
+    }
     // Try to init again using delayed params
     [self initialize:_delayedInitParameters.appId withLaunchOptions:_delayedInitParameters.launchOptions];
     delayedInitializationForPrivacyConsent = false;
     _delayedInitParameters = nil;
+}
+
+/// A delayed `initialize` starts everything itself, so only an initialized SDK is updated here.
++ (void)onConsentChangedFromMissing:(BOOL)wasMissing {
+    if (!initDone)
+        return;
+    [OneSignalHelper dispatch_async_on_main_queue:^{
+        BOOL isMissing = [OSPrivacyConsentController requiresUserPrivacyConsent];
+        NSString *appId = OneSignalIdentifiers.currentAppId;
+        if (isMissing == wasMissing || !appId)
+            return;
+
+        // Shuts remote logging down while consent is missing, and otherwise starts it from the cached configuration.
+        [OSRemoteLoggingController configureFromCacheForAppId:appId];
+        if (isMissing)
+            return;
+
+        _downloadParametersAttempts = 0;
+        [self downloadIOSParamsWithAppId:appId];
+
+        // As in init, these two wait for the protected data observer while device storage is not readable.
+        if ([OneSignalConfig shouldAwaitAppIdAndLogMissingPrivacyConsentForMethod:nil])
+            return;
+        StartFeatureFlagsRefresh();
+        let oneSignalInAppMessages = NSClassFromString(ONE_SIGNAL_IN_APP_MESSAGES_CLASS_NAME);
+        if (oneSignalInAppMessages != nil && [oneSignalInAppMessages respondsToSelector:@selector(onPrivacyConsentGiven)]) {
+            [oneSignalInAppMessages performSelector:@selector(onPrivacyConsentGiven)];
+        }
+    }];
 }
 
 + (void)downloadIOSParamsWithAppId:(NSString *)appId {

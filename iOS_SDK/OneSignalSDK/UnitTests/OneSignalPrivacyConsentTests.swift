@@ -69,7 +69,7 @@ final class OneSignalPrivacyConsentTests: XCTestCase {
         client.startedRequestCount(ofType: OSRequestGetIosParams.self)
     }
 
-    /// Lets the session start that `initialize` queues on the main queue run.
+    /// Lets the work that `initialize` and the consent setters queue on the main queue run.
     private func drainMainQueue() {
         let drained = expectation(description: "main queue drained")
         DispatchQueue.main.async { drained.fulfill() }
@@ -97,5 +97,35 @@ final class OneSignalPrivacyConsentTests: XCTestCase {
 
         XCTAssertEqual(paramsRequestCount, 0)
         XCTAssertTrue(client.startedRequests.isEmpty)
+    }
+
+    func testGivingConsentAgainAfterAWithdrawalRefetchesParams() {
+        OneSignal.setConsentRequired(true)
+        OneSignal.setConsentGiven(true)
+        OneSignal.initialize(appId, withLaunchOptions: nil)
+        drainMainQueue()
+        XCTAssertEqual(paramsRequestCount, 1)
+
+        OneSignal.setConsentGiven(false)
+        drainMainQueue()
+        XCTAssertEqual(paramsRequestCount, 1)
+
+        OneSignal.setConsentGiven(true)
+        drainMainQueue()
+
+        XCTAssertEqual(paramsRequestCount, 2)
+    }
+
+    func testRepeatingTheConsentAlreadyGivenDoesNotRefetchParams() {
+        OneSignal.setConsentRequired(true)
+        OneSignal.setConsentGiven(true)
+        OneSignal.initialize(appId, withLaunchOptions: nil)
+        drainMainQueue()
+
+        OneSignal.setConsentGiven(true)
+        OneSignal.setConsentRequired(true)
+        drainMainQueue()
+
+        XCTAssertEqual(paramsRequestCount, 1)
     }
 }
