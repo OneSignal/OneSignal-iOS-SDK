@@ -805,8 +805,28 @@ static BOOL _isInAppMessagingPaused = false;
         [OneSignalLog onesignalLog:ONE_S_LL_VERBOSE message:@"In app messages will not show while paused"];
         return;
     }
+    // Returns before the message counts as showing, since its refused content request would leave that flag set.
+    if ([OSPrivacyConsentController requiresUserPrivacyConsent]) {
+        [self cleanUpInAppWindow];
+        [OneSignalLog onesignalLog:ONE_S_LL_VERBOSE message:@"In app messages will not show while privacy consent is missing"];
+        return;
+    }
     self.isInAppMessageShowing = true;
     [self showMessage:message];
+}
+
+/// Resumes the display queue that `displayMessage:` holds while privacy consent is missing.
+- (void)onPrivacyConsentGiven {
+    [self runOnMainQueue:^{
+        @synchronized (self.messageDisplayQueue) {
+            // A dismissal takes the front of the queue to be the message on screen, so that one shows first.
+            if (!self.isInAppMessageShowing && self.messageDisplayQueue.count > 0 && [UIApplication applicationIsActive]) {
+                [self displayMessage:self.messageDisplayQueue.firstObject];
+                return;
+            }
+        }
+        [self evaluateMessages];
+    }];
 }
 
 - (void)showMessage:(OSInAppMessageInternal *)message {
@@ -1472,6 +1492,7 @@ static BOOL _isInAppMessagingPaused = false;
 - (instancetype)init { self = [super init]; return self; }
 - (BOOL)isInAppMessagingPaused { return false; }
 - (void)setInAppMessagingPaused:(BOOL)pause {}
+- (void)onPrivacyConsentGiven {}
 - (void)getInAppMessagesFromServer {}
 - (void)addInAppMessageClickListener:(NSObject<OSInAppMessageClickListener> *)listener {}
 - (void)removeInAppMessageClickListener:(NSObject<OSInAppMessageClickListener> *)listener {}
