@@ -102,6 +102,8 @@
     [sharedUserDefaults saveStringForKey:OSUD_PUSH_SUBSCRIPTION_ID withValue:@"test-subscription-id"];
     [sharedUserDefaults saveBoolForKey:OSUD_RECEIVE_RECEIPTS_ENABLED withValue:YES];
 
+    [self clearMirroredPrivacyConsent];
+
     _originalClient = OneSignalCoreImpl.sharedClient;
     _client = [OSReceiveReceiptRecordingClient new];
     [OneSignalCoreImpl setSharedClient:_client];
@@ -109,6 +111,7 @@
 
 - (void)tearDown {
     [OneSignalCoreImpl setSharedClient:_originalClient];
+    [self clearMirroredPrivacyConsent];
 
     OneSignalUserDefaults *sharedUserDefaults = OneSignalUserDefaults.initShared;
     for (NSString *key in OneSignalNotificationServiceExtensionHandlerTests.sharedKeysUnderTest) {
@@ -121,6 +124,11 @@
     }
 
     [super tearDown];
+}
+
+- (void)clearMirroredPrivacyConsent {
+    [OSPrivacyConsentController.stateProvider mirrorConsentRequired:nil];
+    [OSPrivacyConsentController.stateProvider mirrorConsentGiven:nil];
 }
 
 - (UNNotificationRequest *)requestForNotificationId:(NSString *)notificationId {
@@ -267,6 +275,40 @@
     [self receiveNotificationWithId:NSUUID.UUID.UUIDString];
 
     XCTAssertFalse([OneSignalUserDefaults.initShared keyExists:OSUD_CACHED_RECEIVED_NOTIFICATION_IDS]);
+}
+
+/// The extension cannot see a requirement that comes from the app's Info.plist, so the app's copy is its only source.
+- (void)testRecordsNothingForARequirementThatOnlyTheMirrorHolds {
+    [OSPrivacyConsentController.stateProvider mirrorConsentRequired:@YES];
+    NSString *notificationId = NSUUID.UUID.UUIDString;
+
+    [self receiveNotificationWithId:notificationId];
+
+    OneSignalUserDefaults *sharedUserDefaults = OneSignalUserDefaults.initShared;
+    XCTAssertFalse([sharedUserDefaults keyExists:ONESIGNAL_FB_LAST_NOTIFICATION_ID_RECEIVED]);
+    XCTAssertFalse([sharedUserDefaults keyExists:OSUD_CACHED_RECEIVED_NOTIFICATION_IDS]);
+}
+
+- (void)testAGrantInTheMirrorLiftsARequirementInTheMirror {
+    [OSPrivacyConsentController.stateProvider mirrorConsentRequired:@YES];
+    [OSPrivacyConsentController.stateProvider mirrorConsentGiven:@YES];
+    NSString *notificationId = NSUUID.UUID.UUIDString;
+
+    [self receiveNotificationWithId:notificationId];
+
+    NSString *recordedId = [OneSignalUserDefaults.initShared getSavedStringForKey:ONESIGNAL_FB_LAST_NOTIFICATION_ID_RECEIVED defaultValue:nil];
+    XCTAssertEqualObjects(recordedId, notificationId);
+    XCTAssertTrue([OneSignalUserDefaults.initShared keyExists:OSUD_CACHED_RECEIVED_NOTIFICATION_IDS]);
+}
+
+- (void)testInstallsTheMirrorProviderWhenTheExtensionRuns {
+    id<OSPrivacyConsentStateProvider> installedProvider = OSPrivacyConsentController.stateProvider;
+    OSPrivacyConsentController.stateProvider = nil;
+
+    [self receiveNotificationWithId:NSUUID.UUID.UUIDString];
+
+    XCTAssertNotNil(OSPrivacyConsentController.stateProvider);
+    OSPrivacyConsentController.stateProvider = installedProvider;
 }
 
 @end

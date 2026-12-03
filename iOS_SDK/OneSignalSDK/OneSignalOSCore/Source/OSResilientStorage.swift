@@ -48,6 +48,11 @@ public final class OSResilientStorage: NSObject {
     /// install; cleared on app-id change. Read at startup to distinguish a true fresh install from
     /// a prior session whose UserDefaults isn't readable yet (ie: during iOS prewarm before first unlock).
     @objc public static let keyHasPriorSession = "has_prior_session"
+    /// Whether privacy consent is required, from `setConsentRequired` or the app's Info.plist key.
+    /// Stored as "1" / "0". Read and written through `OSPrivacyConsentMirror`.
+    @objc public static let keyConsentRequired = "consent_required"
+    /// The last value passed to `setConsentGiven`, stored as "1" / "0". Absent until the app sets one.
+    @objc public static let keyConsentGiven = "consent_given"
 
     // MARK: - Internal
 

@@ -47,6 +47,7 @@
 + (UNMutableNotificationContent*)didReceiveNotificationExtensionRequest:(UNNotificationRequest*)request             withMutableNotificationContent:(UNMutableNotificationContent*)replacementContent
                 withContentHandler:(void (^)(UNNotificationContent * _Nonnull))contentHandler {
     [OneSignalLog onesignalLog:ONE_S_LL_VERBOSE message:@"NSE request received"];
+    [OSPrivacyConsentMirror install];
     
     if (!replacementContent)
         replacementContent = [request.content mutableCopy];
