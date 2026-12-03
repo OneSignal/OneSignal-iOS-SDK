@@ -316,6 +316,8 @@ final class OSRemoteLoggingPrivacyConsentTests: XCTestCase {
     private func clearPrivacyConsent() {
         OneSignalUserDefaults.initShared().removeValue(forKey: OSUD_REQUIRES_USER_PRIVACY_CONSENT)
         OneSignalUserDefaults.initShared().removeValue(forKey: GDPR_CONSENT_GRANTED)
+        OSPrivacyConsentController.stateProvider?.mirrorConsentRequired(nil)
+        OSPrivacyConsentController.stateProvider?.mirrorConsentGiven(nil)
     }
 
     private func makeController(

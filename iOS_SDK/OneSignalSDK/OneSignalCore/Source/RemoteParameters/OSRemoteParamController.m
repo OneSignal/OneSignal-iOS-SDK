@@ -65,7 +65,7 @@ static OSRemoteParamController *_sharedController;
 }
 
 - (void)savePrivacyConsentRequired:(BOOL)required {
-    [OneSignalUserDefaults.initShared saveBoolForKey:OSUD_REQUIRES_USER_PRIVACY_CONSENT withValue:required];
+    [OSPrivacyConsentController saveRequiresPrivacyConsent:required];
 }
 
 @end
