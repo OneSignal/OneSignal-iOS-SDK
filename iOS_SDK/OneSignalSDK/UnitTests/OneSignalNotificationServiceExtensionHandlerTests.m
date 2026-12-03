@@ -29,6 +29,7 @@
 #import <UserNotifications/UserNotifications.h>
 #import <OneSignalCore/OneSignalCore.h>
 #import <OneSignalExtension/OneSignalExtension.h>
+#import <OneSignalOutcomes/OneSignalOutcomes.h>
 
 @interface OSReceiveReceiptRecordingClient : NSObject <IOneSignalClient>
 - (NSUInteger)receiveReceiptCountForNotificationId:(NSString *)notificationId;
@@ -248,6 +249,24 @@
     XCTAssertFalse([sharedUserDefaults keyExists:ONESIGNAL_FB_LAST_NOTIFICATION_ID_RECEIVED]);
     XCTAssertFalse([sharedUserDefaults keyExists:ONESIGNAL_FB_LAST_GAF_CAMPAIGN_RECEIVED]);
     XCTAssertFalse([sharedUserDefaults keyExists:ONESIGNAL_FB_LAST_TIME_RECEIVED]);
+}
+
+- (void)testSavesTheReceivedNotificationIdForInfluence {
+    NSString *notificationId = NSUUID.UUID.UUIDString;
+
+    [self receiveNotificationWithId:notificationId];
+
+    NSArray<OSIndirectInfluence *> *savedInfluences = [OneSignalUserDefaults.initShared getSavedCodeableDataForKey:OSUD_CACHED_RECEIVED_NOTIFICATION_IDS defaultValue:nil];
+    XCTAssertEqual(savedInfluences.count, 1);
+    XCTAssertEqualObjects(savedInfluences.firstObject.influenceId, notificationId);
+}
+
+- (void)testDoesNotSaveTheReceivedNotificationIdForInfluenceWhilePrivacyConsentIsMissing {
+    [OSPrivacyConsentController setRequiresPrivacyConsent:YES];
+
+    [self receiveNotificationWithId:NSUUID.UUID.UUIDString];
+
+    XCTAssertFalse([OneSignalUserDefaults.initShared keyExists:OSUD_CACHED_RECEIVED_NOTIFICATION_IDS]);
 }
 
 @end
