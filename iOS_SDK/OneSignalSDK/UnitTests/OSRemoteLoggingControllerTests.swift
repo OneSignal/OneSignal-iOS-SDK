@@ -297,8 +297,6 @@ final class OSRemoteLoggingControllerTests: XCTestCase {
 
 }
 
-// Keep these tests in a separate class so OSRemoteLoggingControllerTests stays
-// under SwiftLint's 250-line type_body_length limit.
 final class OSRemoteLoggingPrivacyConsentTests: XCTestCase {
     private var controllers: [OSRemoteLoggingController] = []
 

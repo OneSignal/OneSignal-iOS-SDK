@@ -434,8 +434,6 @@ final class OSLoggerAdaptersTests: XCTestCase {
     }
 }
 
-// Keep these tests in a separate class so we do not add to the SwiftLint
-// type_body_length warning on OSLoggerAdaptersTests.
 final class OSLogHttpSenderPrivacyConsentTests: XCTestCase {
     override func setUp() {
         super.setUp()
