@@ -43,6 +43,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)messageViewControllerWasDismissed:(OSInAppMessageInternal *)message displayed:(BOOL)displayed;
 - (void)webViewContentFinishedLoading:(OSInAppMessageInternal *)message;
 - (void)messageIsNotActive:(OSInAppMessageInternal *)message;
+- (void)messageWasRefusedWithoutPrivacyConsent:(OSInAppMessageInternal *)message;
 - (void)messageWillDisplay:(OSInAppMessageInternal *)message;
 
 @end
