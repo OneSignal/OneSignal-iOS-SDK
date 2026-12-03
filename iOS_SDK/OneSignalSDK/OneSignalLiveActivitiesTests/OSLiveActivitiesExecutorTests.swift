@@ -601,3 +601,134 @@ extension OSLiveActivitiesExecutorTests {
         XCTAssertTrue(executor.receiveReceipts.items["my-notification-id"]?.requestSuccessful ?? false)
     }
 }
+
+/// A serial queue the test steps by hand. `async` work runs in order on `drain()`, and delayed work waits
+/// in `scheduled` until `fireScheduled()` queues it, as if the poll interval had passed.
+private final class ManualDispatchQueue: OSDispatchQueue {
+    private var queued: [() -> Void] = []
+    private(set) var scheduled: [() -> Void] = []
+
+    func async(execute work: @escaping @convention(block) () -> Void) {
+        queued.append(work)
+    }
+
+    func asyncAfterTime(deadline: DispatchTime, execute work: @escaping @Sendable @convention(block) () -> Void) {
+        scheduled.append(work)
+    }
+
+    func drain() {
+        while !queued.isEmpty {
+            let work = queued.removeFirst()
+            work()
+        }
+    }
+
+    func fireScheduled() {
+        queued.append(contentsOf: scheduled)
+        scheduled.removeAll()
+        drain()
+    }
+}
+
+// Requests blocked on privacy consent wait behind one poll and are sent once consent is given.
+extension OSLiveActivitiesExecutorTests {
+    private func requirePrivacyConsent() {
+        OSPrivacyConsentController.setRequiresPrivacyConsent(true)
+        // The requirement is stored in user defaults, which outlive this test class.
+        addTeardownBlock { OneSignalCoreMocks.clearUserDefaults() }
+    }
+
+    /**
+     Each blocked request asks for a retry poll, and each poll that runs without consent asks again.
+     The number of scheduled polls must stay at one however many requests wait and however long.
+     */
+    func testRequestsBlockedOnConsentShareOnePoll() throws {
+        /* Setup */
+        let queue = ManualDispatchQueue()
+        let mockClient = setUpSubscribedUser()
+        requirePrivacyConsent()
+
+        let startToken = OSRequestSetStartToken(key: "my-activity-type", token: "my-token")
+        let updateToken = OSRequestSetUpdateToken(key: "my-activity-id", token: "my-token")
+        let executor = OSLiveActivitiesExecutor(requestDispatch: queue)
+
+        /* When */
+        executor.append(startToken)
+        executor.append(updateToken)
+        queue.drain()
+
+        /* Then */
+        XCTAssertEqual(queue.scheduled.count, 1, "Both requests should wait on the same poll")
+        for round in 1...4 {
+            queue.fireScheduled()
+            XCTAssertEqual(queue.scheduled.count, 1, "Poll round \(round) should schedule one poll")
+        }
+
+        // A poll scheduled for another reason joins the waiting poll instead of adding one.
+        executor.pollPendingRequests()
+        queue.fireScheduled()
+        XCTAssertEqual(queue.scheduled.count, 1)
+
+        // Nothing is sent, and both requests are still cached for later.
+        XCTAssertEqual(mockClient.executedRequests.count, 0)
+        XCTAssert(executor.startTokens.items["my-activity-type"] == startToken)
+        XCTAssert(executor.updateTokens.items["my-activity-id"] == updateToken)
+        XCTAssertFalse(startToken.requestSuccessful)
+        XCTAssertFalse(updateToken.requestSuccessful)
+    }
+
+    /**
+     Once consent is given, the waiting poll sends each cached request a single time.
+     */
+    func testRequestsBlockedOnConsentAreSentOnceAfterConsentIsGiven() throws {
+        /* Setup */
+        let queue = ManualDispatchQueue()
+        let mockClient = setUpSubscribedUser()
+        requirePrivacyConsent()
+
+        let startToken = OSRequestSetStartToken(key: "my-activity-type", token: "my-token")
+        let updateToken = OSRequestSetUpdateToken(key: "my-activity-id", token: "my-token")
+        mockClient.setMockResponseForRequest(request: String(describing: startToken), response: [String: Any]())
+        mockClient.setMockResponseForRequest(request: String(describing: updateToken), response: [String: Any]())
+
+        let executor = OSLiveActivitiesExecutor(requestDispatch: queue)
+        executor.append(startToken)
+        executor.append(updateToken)
+        queue.drain()
+        queue.fireScheduled()
+        queue.fireScheduled()
+
+        /* When */
+        OSPrivacyConsentController.consentGranted(true)
+        queue.fireScheduled()
+
+        /* Then */
+        XCTAssertEqual(mockClient.executedRequests.filter { $0 == startToken }.count, 1)
+        XCTAssertEqual(mockClient.executedRequests.filter { $0 == updateToken }.count, 1)
+        XCTAssertTrue(startToken.requestSuccessful)
+        XCTAssertTrue(updateToken.requestSuccessful)
+        XCTAssertEqual(queue.scheduled.count, 0, "Polling should stop once the requests are sent")
+    }
+
+    /**
+     A poll that runs without consent only needs a retry when a request is waiting to be sent.
+     */
+    func testPollEndsWhenNoRequestIsBlockedOnConsent() throws {
+        /* Setup */
+        let queue = ManualDispatchQueue()
+        _ = setUpSubscribedUser()
+        requirePrivacyConsent()
+
+        let executor = OSLiveActivitiesExecutor(requestDispatch: queue)
+        let sentToken = OSRequestSetStartToken(key: "my-activity-type", token: "my-token")
+        sentToken.requestSuccessful = true
+        executor.startTokens.add(sentToken)
+
+        /* When */
+        executor.pollPendingRequests()
+        queue.fireScheduled()
+
+        /* Then */
+        XCTAssertEqual(queue.scheduled.count, 0)
+    }
+}

@@ -144,6 +144,9 @@ class OSLiveActivitiesExecutor: OSPushSubscriptionObserver {
     private var requestDispatch: OSDispatchQueue
     private var pollIntervalSeconds: Int
 
+    // Requests blocked on privacy consent all wait on one scheduled poll. Synchronized by `requestDispatch`.
+    private var consentPollScheduled = false
+
     init(requestDispatch: OSDispatchQueue, pollIntervalSeconds: Int = 30) {
         self.requestDispatch = requestDispatch
         self.pollIntervalSeconds = pollIntervalSeconds
@@ -198,14 +201,46 @@ class OSLiveActivitiesExecutor: OSPushSubscriptionObserver {
         OneSignalLog.onesignalLog(.LL_VERBOSE, message: "OneSignal.LiveActivities pollPendingRequests")
 
         self.requestDispatch.asyncAfterTime(deadline: .now() + .seconds(pollIntervalSeconds)) { [weak self] in
-            OneSignalLog.onesignalLog(.LL_VERBOSE, message: "OneSignal.LiveActivities executing outstanding requests")
+            self?.executePendingRequests()
+        }
+    }
 
-            // execute any request that hasn't been successfully executed.
-            self?.caches { cache in
-                for request in cache.items.values.filter({ !$0.requestSuccessful }) {
-                    self?.executeRequest(cache, request: request)
-                }
-            }
+    private func executePendingRequests() {
+        OneSignalLog.onesignalLog(.LL_VERBOSE, message: "OneSignal.LiveActivities executing outstanding requests")
+
+        // execute any request that hasn't been successfully executed.
+        var pending = [(RequestCache, OSLiveActivityRequest)]()
+        self.caches { cache in
+            pending += cache.items.values.filter({ !$0.requestSuccessful }).map { (cache, $0) }
+        }
+
+        // Checked before consent so the poll for consent ends once nothing is left to send.
+        if pending.isEmpty {
+            return
+        }
+
+        // One check covers the whole pass, so a blocked pass logs a single warning.
+        if OSPrivacyConsentController.requiresUserPrivacyConsent() {
+            self.pollUntilPrivacyConsent()
+            return
+        }
+
+        for (cache, request) in pending {
+            self.executeRequest(cache, request: request)
+        }
+    }
+
+    private func pollUntilPrivacyConsent() {
+        OneSignalLog.onesignalLog(.LL_WARN, message: "Cannot send live activity request when the user has not granted privacy permission")
+
+        if self.consentPollScheduled {
+            return
+        }
+
+        self.consentPollScheduled = true
+        self.requestDispatch.asyncAfterTime(deadline: .now() + .seconds(pollIntervalSeconds)) { [weak self] in
+            self?.consentPollScheduled = false
+            self?.executePendingRequests()
         }
     }
 
@@ -230,8 +265,7 @@ class OSLiveActivitiesExecutor: OSPushSubscriptionObserver {
 
     private func executeRequest(_ cache: RequestCache, request: OSLiveActivityRequest) {
         if OSPrivacyConsentController.requiresUserPrivacyConsent() {
-            OneSignalLog.onesignalLog(.LL_WARN, message: "Cannot send live activity request when the user has not granted privacy permission")
-            self.pollPendingRequests()
+            self.pollUntilPrivacyConsent()
             return
         }
 
