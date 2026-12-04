@@ -74,8 +74,7 @@
 }
 
 - (void)executeRequest:(OneSignalRequest *)request onSuccess:(OSResultSuccessBlock)successBlock onFailure:(OSClientFailureBlock)failureBlock {
-    // If privacy consent is required but not yet given, any non-GET request should be blocked.
-    if (request.method != GET && [OSPrivacyConsentController shouldLogMissingPrivacyConsentErrorWithMethodName:nil]) {
+    if ([OSPrivacyConsentController shouldLogMissingPrivacyConsentErrorWithMethodName:nil]) {
         OneSignalClientError *consentError = [self privacyConsentErrorWithRequestType:NSStringFromClass(request.class)];
         [OneSignalLog onesignalLog:ONE_S_LL_WARN message:consentError.message];
         if (failureBlock) {

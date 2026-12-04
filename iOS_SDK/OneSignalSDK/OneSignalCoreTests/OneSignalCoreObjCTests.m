@@ -53,3 +53,81 @@
 }
 
 @end
+
+@interface OSRecordingURLSession : NSObject
+@property (nonatomic, readonly) NSMutableArray<NSURLRequest *> *startedRequests;
+@end
+
+@implementation OSRecordingURLSession
+
+- (instancetype)init {
+    if (self = [super init]) {
+        _startedRequests = [NSMutableArray new];
+    }
+    return self;
+}
+
+- (NSURLSessionDataTask *)dataTaskWithRequest:(NSURLRequest *)request completionHandler:(void (^)(NSData *, NSURLResponse *, NSError *))completionHandler {
+    [self.startedRequests addObject:request];
+    return nil;
+}
+
+@end
+
+@interface OneSignalClientPrivacyConsentTests : XCTestCase
+@end
+
+@implementation OneSignalClientPrivacyConsentTests {
+    OneSignalClient *_client;
+    OSRecordingURLSession *_session;
+}
+
+- (void)setUp {
+    [super setUp];
+    [self clearPrivacyConsent];
+    _session = [OSRecordingURLSession new];
+    _client = [OneSignalClient new];
+    [_client setValue:_session forKey:@"sharedSession"];
+    [_client setValue:_session forKey:@"noCacheSession"];
+}
+
+- (void)tearDown {
+    [self clearPrivacyConsent];
+    [super tearDown];
+}
+
+- (void)clearPrivacyConsent {
+    [OneSignalUserDefaults.initShared removeValueForKey:OSUD_REQUIRES_USER_PRIVACY_CONSENT];
+    [OneSignalUserDefaults.initShared removeValueForKey:GDPR_CONSENT_GRANTED];
+}
+
+- (OneSignalClientError *)failureOfGetRequest {
+    __block OneSignalClientError *failure;
+    OSRequestGetIosParams *request = [OSRequestGetIosParams withUserId:nil appId:@"test-app-id"];
+    [_client executeRequest:request onSuccess:^(NSDictionary *result) {} onFailure:^(OneSignalClientError *error) {
+        failure = error;
+    }];
+    return failure;
+}
+
+- (void)testGetIsRefusedWhilePrivacyConsentIsMissing {
+    [OSPrivacyConsentController setRequiresPrivacyConsent:YES];
+
+    OneSignalClientError *failure = [self failureOfGetRequest];
+
+    XCTAssertEqual(_session.startedRequests.count, 0);
+    XCTAssertNotNil(failure);
+    XCTAssertEqual(failure.code, 0);
+}
+
+- (void)testGetIsSentOncePrivacyConsentIsGiven {
+    [OSPrivacyConsentController setRequiresPrivacyConsent:YES];
+    [OSPrivacyConsentController consentGranted:YES];
+
+    OneSignalClientError *failure = [self failureOfGetRequest];
+
+    XCTAssertEqual(_session.startedRequests.count, 1);
+    XCTAssertNil(failure);
+}
+
+@end

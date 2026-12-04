@@ -434,6 +434,72 @@ final class OSLoggerAdaptersTests: XCTestCase {
     }
 }
 
+final class OSLogHttpSenderPrivacyConsentTests: XCTestCase {
+    override func setUp() {
+        super.setUp()
+        clearPrivacyConsent()
+        OSPrivacyConsentController.setRequiresPrivacyConsent(true)
+    }
+
+    override func tearDown() {
+        clearPrivacyConsent()
+        super.tearDown()
+    }
+
+    private func clearPrivacyConsent() {
+        OneSignalUserDefaults.initShared().removeValue(forKey: OSUD_REQUIRES_USER_PRIVACY_CONSENT)
+        OneSignalUserDefaults.initShared().removeValue(forKey: GDPR_CONSENT_GRANTED)
+    }
+
+    func testHttpSenderDoesNotStartRequestWhilePrivacyConsentIsMissing() {
+        var requestsStarted = 0
+        let sender = OneSignalLogHttpSender(requestSender: { _, completion in
+            requestsStarted += 1
+            completion(nil, nil, nil)
+        })
+
+        // KMP LogExportRetry classifies -2 as permanent and drops the batch.
+        XCTAssertEqual(sendStatusCode(sender), -2)
+        XCTAssertEqual(requestsStarted, 0)
+    }
+
+    func testHttpSenderFollowsPrivacyConsentAsItChanges() {
+        var requestsStarted = 0
+        let sender = OneSignalLogHttpSender(requestSender: { request, completion in
+            requestsStarted += 1
+            completion(nil, HTTPURLResponse(url: request.url!, statusCode: 202, httpVersion: nil, headerFields: nil), nil)
+        })
+
+        OSPrivacyConsentController.consentGranted(true)
+        XCTAssertEqual(sendStatusCode(sender), 202)
+
+        OSPrivacyConsentController.consentGranted(false)
+        XCTAssertEqual(sendStatusCode(sender), -2)
+        XCTAssertEqual(requestsStarted, 1)
+
+        OSPrivacyConsentController.consentGranted(true)
+        XCTAssertEqual(sendStatusCode(sender), 202)
+        XCTAssertEqual(requestsStarted, 2)
+    }
+
+    private func sendStatusCode(_ sender: OneSignalLogHttpSender) -> Int32? {
+        let request = LogHttpRequest(
+            url: "https://example.com/sdk/log",
+            headers: [:],
+            contentType: "application/x-protobuf",
+            body: AppleByteArrayInterop.shared.toByteArray(data: Data([1]))
+        )
+        let responded = expectation(description: "sender responds")
+        var statusCode: Int32?
+        sender.send(request: request) { response, _ in
+            statusCode = response?.statusCode
+            responded.fulfill()
+        }
+        wait(for: [responded], timeout: 2)
+        return statusCode
+    }
+}
+
 /// Host build metadata read from the app's `Info.plist`, kept separate from the
 /// adapter tests above so neither class outgrows the lint limit.
 final class OSLoggerHostBuildAttributesTests: XCTestCase {

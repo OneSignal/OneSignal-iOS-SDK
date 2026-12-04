@@ -805,8 +805,29 @@ static BOOL _isInAppMessagingPaused = false;
         [OneSignalLog onesignalLog:ONE_S_LL_VERBOSE message:@"In app messages will not show while paused"];
         return;
     }
+    // Return before we set isInAppMessageShowing, so the message stays queued
+    // for onPrivacyConsentGiven without a content request the client would refuse.
+    if ([OSPrivacyConsentController requiresUserPrivacyConsent]) {
+        [self cleanUpInAppWindow];
+        [OneSignalLog onesignalLog:ONE_S_LL_VERBOSE message:@"In app messages will not show while privacy consent is missing"];
+        return;
+    }
     self.isInAppMessageShowing = true;
     [self showMessage:message];
+}
+
+- (void)onPrivacyConsentGiven {
+    [self runOnMainQueue:^{
+        @synchronized (self.messageDisplayQueue) {
+            // messageViewControllerWasDismissed: removes index 0, not its
+            // message argument, so we must show firstObject first.
+            if (!self.isInAppMessageShowing && self.messageDisplayQueue.count > 0 && [UIApplication applicationIsActive]) {
+                [self displayMessage:self.messageDisplayQueue.firstObject];
+                return;
+            }
+        }
+        [self evaluateMessages];
+    }];
 }
 
 - (void)showMessage:(OSInAppMessageInternal *)message {
@@ -1275,6 +1296,17 @@ static BOOL _isInAppMessagingPaused = false;
     });
 }
 
+- (void)messageWasRefusedWithoutPrivacyConsent:(OSInAppMessageInternal *)message {
+    [self runOnMainQueue:^{
+        @synchronized (self.messageDisplayQueue) {
+            // Not messageViewControllerWasDismissed:, which would mark the message
+            // seen and drop it from the queue that onPrivacyConsentGiven resumes.
+            self.isInAppMessageShowing = false;
+            [self cleanUpInAppWindow];
+        }
+    }];
+}
+
 - (void)messageWillDisplay:(nonnull OSInAppMessageInternal *)message {
     [self onWillDisplayInAppMessage:message];
 }
@@ -1472,6 +1504,7 @@ static BOOL _isInAppMessagingPaused = false;
 - (instancetype)init { self = [super init]; return self; }
 - (BOOL)isInAppMessagingPaused { return false; }
 - (void)setInAppMessagingPaused:(BOOL)pause {}
+- (void)onPrivacyConsentGiven {}
 - (void)getInAppMessagesFromServer {}
 - (void)addInAppMessageClickListener:(NSObject<OSInAppMessageClickListener> *)listener {}
 - (void)removeInAppMessageClickListener:(NSObject<OSInAppMessageClickListener> *)listener {}

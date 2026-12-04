@@ -8,6 +8,7 @@
 #import "UIApplicationOverrider.h"
 #import "OSFocusTimeProcessorFactory.h"
 #import "NSDateOverrider.h"
+#import "OneSignalLifecycleObserver.h"
 #import <OneSignalOutcomes/OneSignalOutcomes.h>
 
 @interface OneSignalTracker (Testing)
@@ -16,6 +17,7 @@
 
 @interface OneSignal (Testing)
 + (void)startNewSessionInternal:(BOOL)deduplicate;
++ (void)clearStatics;
 @end
 
 static inline void OSTestRouteSessionEndingToOneSignal(void) {

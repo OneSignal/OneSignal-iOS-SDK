@@ -29,6 +29,9 @@
 
 @interface NSURLSessionOverrider : NSObject
 
++ (NSArray<NSURL *> *)downloadedItemURLs;
++ (void)resetDownloadedItemURLs;
+
 @end
 
 

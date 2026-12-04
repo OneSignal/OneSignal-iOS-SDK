@@ -297,6 +297,72 @@ final class OSRemoteLoggingControllerTests: XCTestCase {
 
 }
 
+final class OSRemoteLoggingPrivacyConsentTests: XCTestCase {
+    private var controllers: [OSRemoteLoggingController] = []
+
+    override func setUp() {
+        super.setUp()
+        clearPrivacyConsent()
+        OSPrivacyConsentController.setRequiresPrivacyConsent(true)
+    }
+
+    override func tearDown() {
+        controllers.forEach { $0.shutdown() }
+        controllers.removeAll()
+        clearPrivacyConsent()
+        super.tearDown()
+    }
+
+    private func clearPrivacyConsent() {
+        OneSignalUserDefaults.initShared().removeValue(forKey: OSUD_REQUIRES_USER_PRIVACY_CONSENT)
+        OneSignalUserDefaults.initShared().removeValue(forKey: GDPR_CONSENT_GRANTED)
+    }
+
+    private func makeController(
+        remoteLoggerFactory: @escaping OSRemoteLoggingController.RemoteLoggerFactory
+    ) -> OSRemoteLoggingController {
+        let controller = OSRemoteLoggingController(
+            notificationCenter: NotificationCenter(),
+            usesScenes: { false },
+            beginBackgroundTask: { _ in },
+            endBackgroundTask: { _ in },
+            remoteLoggerFactory: remoteLoggerFactory
+        )
+        controllers.append(controller)
+        return controller
+    }
+
+    func testRemoteLoggingStartsOnlyOncePrivacyConsentIsGiven() {
+        var loggers: [RemoteTelemetrySpy] = []
+        let controller = makeController { _ in
+            let logger = RemoteTelemetrySpy()
+            loggers.append(logger)
+            return logger
+        }
+
+        controller.configure(remoteParams: Fixtures.remoteParams(level: "ERROR"))
+        XCTAssertTrue(loggers.isEmpty)
+
+        OSPrivacyConsentController.consentGranted(true)
+        controller.configure(remoteParams: Fixtures.remoteParams(level: "ERROR"))
+
+        XCTAssertEqual(loggers.map(\.startCount), [1])
+    }
+
+    func testConfiguringAfterPrivacyConsentIsWithdrawnStopsRemoteLogging() {
+        OSPrivacyConsentController.consentGranted(true)
+        let telemetry = RemoteTelemetrySpy()
+        let controller = makeController(remoteLoggerFactory: { _ in telemetry })
+        controller.configure(remoteParams: Fixtures.remoteParams(level: "ERROR"))
+
+        OSPrivacyConsentController.consentGranted(false)
+        controller.configure(remoteParams: Fixtures.remoteParams(level: "ERROR"))
+
+        XCTAssertEqual(telemetry.startCount, 1)
+        XCTAssertEqual(telemetry.shutdownCount, 1)
+    }
+}
+
 /// Shared by the configuration and controller suites.
 private enum Fixtures {
     static func remoteParams(level: String) -> [String: Any] {

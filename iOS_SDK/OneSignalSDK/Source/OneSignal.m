@@ -156,6 +156,8 @@ static OneSignalReceiveReceiptsController* _receiveReceiptsController;
     launchOptions = false;
     appSettings = nil;
     initDone = false;
+    delayedInitializationForPrivacyConsent = false;
+    _delayedInitParameters = nil;
     
     [OSNotificationsManager clearStatics];
     registeredWithApple = false;
@@ -800,21 +802,60 @@ static BOOL ComputeInitialStorageReadable(void) {
 }
 
 + (void)setConsentRequired:(BOOL)required {
+    BOOL wasMissing = [OSPrivacyConsentController requiresUserPrivacyConsent];
     [OSPrivacyConsentController setRequiresPrivacyConsent:required];
+    [self onConsentChangedFromMissing:wasMissing];
 }
 
 + (void)setConsentGiven:(BOOL)granted {
+    BOOL wasMissing = [OSPrivacyConsentController requiresUserPrivacyConsent];
     [OSPrivacyConsentController consentGranted:granted];
     
-    if (!granted || !delayedInitializationForPrivacyConsent || _delayedInitParameters == nil)
+    if (!granted || !delayedInitializationForPrivacyConsent || _delayedInitParameters == nil) {
+        [self onConsentChangedFromMissing:wasMissing];
         return;
+    }
     // Try to init again using delayed params
     [self initialize:_delayedInitParameters.appId withLaunchOptions:_delayedInitParameters.launchOptions];
     delayedInitializationForPrivacyConsent = false;
     _delayedInitParameters = nil;
 }
 
++ (void)onConsentChangedFromMissing:(BOOL)wasMissing {
+    if (!initDone)
+        return;
+    [OneSignalHelper dispatch_async_on_main_queue:^{
+        BOOL isMissing = [OSPrivacyConsentController requiresUserPrivacyConsent];
+        NSString *appId = OneSignalIdentifiers.currentAppId;
+        if (isMissing == wasMissing || !appId)
+            return;
+
+        // OSRemoteLoggingController treats absent consent as disabled and stops
+        // the active logger, so keep this call before the isMissing return.
+        [OSRemoteLoggingController configureFromCacheForAppId:appId];
+        if (isMissing)
+            return;
+
+        _downloadParametersAttempts = 0;
+        [self downloadIOSParamsWithAppId:appId];
+
+        // OneSignalConfig also checks isProtectedDataAvailableProvider, so skip
+        // feature flags and IAMs until the device unlocks.
+        if ([OneSignalConfig shouldAwaitAppIdAndLogMissingPrivacyConsentForMethod:nil])
+            return;
+        StartFeatureFlagsRefresh();
+        let oneSignalInAppMessages = NSClassFromString(ONE_SIGNAL_IN_APP_MESSAGES_CLASS_NAME);
+        if (oneSignalInAppMessages != nil && [oneSignalInAppMessages respondsToSelector:@selector(onPrivacyConsentGiven)]) {
+            [oneSignalInAppMessages performSelector:@selector(onPrivacyConsentGiven)];
+        }
+    }];
+}
+
 + (void)downloadIOSParamsWithAppId:(NSString *)appId {
+    if ([OSPrivacyConsentController requiresUserPrivacyConsent]) {
+        [OneSignalLog onesignalLog:ONE_S_LL_DEBUG message:@"Not downloading iOS parameters until privacy consent is given"];
+        return;
+    }
     [OneSignalLog onesignalLog:ONE_S_LL_DEBUG message:@"Downloading iOS parameters for this application"];
     _didCallDownloadParameters = true;
     _downloadParametersAttempts++;

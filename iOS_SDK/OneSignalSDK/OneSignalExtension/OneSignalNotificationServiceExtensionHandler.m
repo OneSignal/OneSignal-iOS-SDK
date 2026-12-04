@@ -64,7 +64,9 @@
     [OneSignalExtensionBadgeHandler handleBadgeCountWithNotificationRequest:request withNotification:notification withMutableNotificationContent:replacementContent];
     
     // Track receieved
-    [OneSignalTrackFirebaseAnalytics trackReceivedEvent:notification];
+    if (![OSPrivacyConsentController requiresUserPrivacyConsent]) {
+        [OneSignalTrackFirebaseAnalytics trackReceivedEvent:notification];
+    }
 
     // Action Buttons
     [self addActionButtonsToExtentionRequest:request
@@ -147,7 +149,9 @@
 
         [OneSignalLog onesignalLog:ONE_S_LL_VERBOSE message:[NSString stringWithFormat:@"NSE request received, sessionManager: %@", [OSSessionManager sharedSessionManager]]];
         // Save received notification id
-        [[OSSessionManager sharedSessionManager] onNotificationReceived:receivedNotificationId];
+        if (![OSPrivacyConsentController requiresUserPrivacyConsent]) {
+            [[OSSessionManager sharedSessionManager] onNotificationReceived:receivedNotificationId];
+        }
         
         // Track confirmed delivery
         NSString *playerId = OneSignalIdentifiers.subscriptionId;
