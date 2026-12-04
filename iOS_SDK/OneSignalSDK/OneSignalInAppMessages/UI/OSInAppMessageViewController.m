@@ -291,6 +291,10 @@ OSInAppMessageInternal *_dismissingMessage = nil;
 - (OSResultSuccessBlock)messageContentOnSuccess {
     return ^(NSDictionary *data) {
         [OneSignalCoreHelper dispatch_async_on_main_queue:^{
+            if ([OSPrivacyConsentController requiresUserPrivacyConsent]) {
+                [self.delegate messageWasRefusedWithoutPrivacyConsent:self.message];
+                return;
+            }
             if (!data) {
                 [self encounteredErrorLoadingMessageContent:nil];
                 return;

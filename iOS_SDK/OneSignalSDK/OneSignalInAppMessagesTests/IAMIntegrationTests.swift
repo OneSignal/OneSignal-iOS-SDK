@@ -238,6 +238,37 @@ final class IAMIntegrationTests: XCTestCase {
         XCTAssertEqual(client.startedRequestCount(ofType: OSRequestLoadInAppMessageContent.self), 1)
     }
 
+    func testContentThatArrivesAfterPrivacyConsentIsWithdrawnIsNotDisplayedUntilConsentIsGivenAgain() throws {
+        let client = MockOneSignalClient()
+        client.holdResponses = true
+        OneSignalCoreImpl.setSharedClient(client)
+        OneSignalIdentifiers.currentAppId = "test-app-id"
+        _ = OneSignalUserMocks.setUserManagerInternalUser(onesignalId: testOneSignalId)
+        let controller = OSMessagingController.sharedInstance()
+        let message = try XCTUnwrap(OSInAppMessageInternal.instance(withJson: IAMTestHelpers.testDefaultMessageJson()))
+        OSPrivacyConsentController.setRequiresPrivacyConsent(true)
+        OSPrivacyConsentController.consentGranted(true)
+
+        controller.present(inAppMessage: message)
+        drainMainQueue()
+        let contentRequest = try XCTUnwrap(client.startedRequests.last as? OSRequestLoadInAppMessageContent)
+
+        OSPrivacyConsentController.consentGranted(false)
+        client.setMockResponseForRequest(request: contentRequest.description, response: ["html": "<html></html>"])
+        client.releaseHeldResponses()
+        drainMainQueue()
+
+        XCTAssertFalse(controller.isInAppMessageShowing)
+        XCTAssertEqual(controller.messageDisplayQueue.firstObject as? OSInAppMessageInternal, message)
+
+        OSPrivacyConsentController.consentGranted(true)
+        OneSignalInAppMessages.onPrivacyConsentGiven()
+        drainMainQueue()
+
+        XCTAssertTrue(controller.isInAppMessageShowing)
+        XCTAssertEqual(client.startedRequestCount(ofType: OSRequestLoadInAppMessageContent.self), 2)
+    }
+
     private func drainMainQueue() {
         let drained = expectation(description: "main queue drained")
         DispatchQueue.main.async { drained.fulfill() }
