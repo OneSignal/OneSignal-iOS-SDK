@@ -2,262 +2,263 @@
 triple:          'x86_64-apple-darwin'
 binary-path:     '/Users/runner/Library/Developer/Xcode/DerivedData/OneSignal-btyiuxasarxrmcazajaxhhgwtsud/Build/Intermediates.noindex/ArchiveIntermediates/OneSignalNotifications/InstallationBuildProductsLocation/Library/Frameworks/OneSignalNotifications.framework/Versions/A/OneSignalNotifications'
 relocations:
-  - { offset: 0xE7279, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal observable]', symObjAddr: 0x0, symBinAddr: 0xF50, symSize: 0x46 }
-  - { offset: 0xE7287, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal description]', symObjAddr: 0x605, symBinAddr: 0x1555, symSize: 0x7B }
-  - { offset: 0xE7318, size: 0x8, addend: 0x0, symName: '-[OSPermissionState description]', symObjAddr: 0x707, symBinAddr: 0x1657, symSize: 0x3F }
-  - { offset: 0xE7558, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal observable]', symObjAddr: 0x0, symBinAddr: 0xF50, symSize: 0x46 }
-  - { offset: 0xE75AF, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal initAsTo]', symObjAddr: 0x46, symBinAddr: 0xF96, symSize: 0x5C }
-  - { offset: 0xE7612, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal initAsFrom]', symObjAddr: 0xA2, symBinAddr: 0xFF2, symSize: 0xCB }
-  - { offset: 0xE7738, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal persistAsFrom]', symObjAddr: 0x16D, symBinAddr: 0x10BD, symSize: 0xC1 }
-  - { offset: 0xE782E, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal copyWithZone:]', symObjAddr: 0x22E, symBinAddr: 0x117E, symSize: 0x46 }
-  - { offset: 0xE7881, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal setHasPrompted:]', symObjAddr: 0x274, symBinAddr: 0x11C4, symSize: 0x8B }
-  - { offset: 0xE7937, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal hasPrompted]', symObjAddr: 0x2FF, symBinAddr: 0x124F, symSize: 0x29 }
-  - { offset: 0xE7983, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal reachable]', symObjAddr: 0x328, symBinAddr: 0x1278, symSize: 0x51 }
-  - { offset: 0xE79F7, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal setProvisional:]', symObjAddr: 0x379, symBinAddr: 0x12C9, symSize: 0x61 }
-  - { offset: 0xE7A76, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal isProvisional]', symObjAddr: 0x3DA, symBinAddr: 0x132A, symSize: 0xA }
-  - { offset: 0xE7AAB, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal setAnsweredPrompt:]', symObjAddr: 0x3E4, symBinAddr: 0x1334, symSize: 0x8B }
-  - { offset: 0xE7B61, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal answeredPrompt]', symObjAddr: 0x46F, symBinAddr: 0x13BF, symSize: 0x14 }
-  - { offset: 0xE7B96, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal setAccepted:]', symObjAddr: 0x483, symBinAddr: 0x13D3, symSize: 0x5F }
-  - { offset: 0xE7C11, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal setEphemeral:]', symObjAddr: 0x4E2, symBinAddr: 0x1432, symSize: 0x5F }
-  - { offset: 0xE7C8C, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal setProvidesAppNotificationSettings:]', symObjAddr: 0x541, symBinAddr: 0x1491, symSize: 0x9 }
-  - { offset: 0xE7CCB, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal status]', symObjAddr: 0x54A, symBinAddr: 0x149A, symSize: 0x69 }
-  - { offset: 0xE7D3F, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal getExternalState]', symObjAddr: 0x5B3, symBinAddr: 0x1503, symSize: 0x52 }
-  - { offset: 0xE7D9E, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal providesAppNotificationSettings]', symObjAddr: 0x680, symBinAddr: 0x15D0, symSize: 0xA }
-  - { offset: 0xE7DD3, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal accepted]', symObjAddr: 0x68A, symBinAddr: 0x15DA, symSize: 0xA }
-  - { offset: 0xE7E08, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal provisional]', symObjAddr: 0x694, symBinAddr: 0x15E4, symSize: 0xA }
-  - { offset: 0xE7E3D, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal ephemeral]', symObjAddr: 0x69E, symBinAddr: 0x15EE, symSize: 0xA }
-  - { offset: 0xE7E72, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal setReachable:]', symObjAddr: 0x6A8, symBinAddr: 0x15F8, symSize: 0x9 }
-  - { offset: 0xE7EAF, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal notificationTypes]', symObjAddr: 0x6B1, symBinAddr: 0x1601, symSize: 0x9 }
-  - { offset: 0xE7EE4, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal setNotificationTypes:]', symObjAddr: 0x6BA, symBinAddr: 0x160A, symSize: 0x9 }
-  - { offset: 0xE7F21, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal setObservable:]', symObjAddr: 0x6C3, symBinAddr: 0x1613, symSize: 0x28 }
-  - { offset: 0xE7F83, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal .cxx_destruct]', symObjAddr: 0x6EB, symBinAddr: 0x163B, symSize: 0x10 }
-  - { offset: 0xE7FB6, size: 0x8, addend: 0x0, symName: '-[OSPermissionState initWithPermission:]', symObjAddr: 0x6FB, symBinAddr: 0x164B, symSize: 0xC }
-  - { offset: 0xE7FFB, size: 0x8, addend: 0x0, symName: '-[OSPermissionState jsonRepresentation]', symObjAddr: 0x746, symBinAddr: 0x1696, symSize: 0xB8 }
-  - { offset: 0xE8073, size: 0x8, addend: 0x0, symName: '-[OSPermissionState permission]', symObjAddr: 0x7FE, symBinAddr: 0x174E, symSize: 0xA }
-  - { offset: 0xE80A8, size: 0x8, addend: 0x0, symName: '-[OSPermissionChangedInternalObserver onChanged:]', symObjAddr: 0x808, symBinAddr: 0x1758, symSize: 0x19 }
-  - { offset: 0xE80FA, size: 0x8, addend: 0x0, symName: '+[OSPermissionChangedInternalObserver fireChangesObserver:]', symObjAddr: 0x821, symBinAddr: 0x1771, symSize: 0x139 }
-  - { offset: 0xE8373, size: 0x8, addend: 0x0, symName: '+[OSDisplayableNotification parseWithApns:]', symObjAddr: 0x0, symBinAddr: 0x18AA, symSize: 0x70 }
-  - { offset: 0xE838D, size: 0x8, addend: 0x0, symName: __wantsToDisplay, symObjAddr: 0x358, symBinAddr: 0x13090, symSize: 0x0 }
-  - { offset: 0xE83AA, size: 0x8, addend: 0x0, symName: __completion, symObjAddr: 0x2978, symBinAddr: 0x13110, symSize: 0x0 }
-  - { offset: 0xE83CE, size: 0x8, addend: 0x0, symName: __timeoutTimer, symObjAddr: 0x2970, symBinAddr: 0x13108, symSize: 0x0 }
-  - { offset: 0xE83EF, size: 0x8, addend: 0x0, symName: '+[OSDisplayableNotification parseWithApns:]', symObjAddr: 0x0, symBinAddr: 0x18AA, symSize: 0x70 }
-  - { offset: 0xE848A, size: 0x8, addend: 0x0, symName: '-[OSDisplayableNotification setTimeoutTimer]', symObjAddr: 0x70, symBinAddr: 0x191A, symSize: 0x91 }
-  - { offset: 0xE84ED, size: 0x8, addend: 0x0, symName: '-[OSDisplayableNotification startTimeoutTimer]', symObjAddr: 0x101, symBinAddr: 0x19AB, symSize: 0x55 }
-  - { offset: 0xE8548, size: 0x8, addend: 0x0, symName: '-[OSDisplayableNotification setCompletionBlock:]', symObjAddr: 0x156, symBinAddr: 0x1A00, symSize: 0x21 }
-  - { offset: 0xE8593, size: 0x8, addend: 0x0, symName: '-[OSDisplayableNotification display]', symObjAddr: 0x177, symBinAddr: 0x1A21, symSize: 0x4C }
-  - { offset: 0xE85E5, size: 0x8, addend: 0x0, symName: '-[OSDisplayableNotification complete:]', symObjAddr: 0x1C3, symBinAddr: 0x1A6D, symSize: 0x84 }
-  - { offset: 0xE8694, size: 0x8, addend: 0x0, symName: '-[OSDisplayableNotification wantsToDisplay]', symObjAddr: 0x247, symBinAddr: 0x1AF1, symSize: 0xD }
-  - { offset: 0xE86C7, size: 0x8, addend: 0x0, symName: '-[OSDisplayableNotification setWantsToDisplay:]', symObjAddr: 0x254, symBinAddr: 0x1AFE, symSize: 0xC }
-  - { offset: 0xE8704, size: 0x8, addend: 0x0, symName: '-[OSDisplayableNotification timeoutTimerFired:]', symObjAddr: 0x260, symBinAddr: 0x1B0A, symSize: 0x92 }
-  - { offset: 0xE8789, size: 0x8, addend: 0x0, symName: '-[OSDisplayableNotification dealloc]', symObjAddr: 0x2F2, symBinAddr: 0x1B9C, symSize: 0x54 }
-  - { offset: 0xE886D, size: 0x8, addend: 0x0, symName: '-[OSNotificationClickEvent initWithNotification:result:]', symObjAddr: 0x0, symBinAddr: 0x1BF0, symSize: 0xA1 }
-  - { offset: 0xE8887, size: 0x8, addend: 0x0, symName: _requestedProvisionalAuthorization, symObjAddr: 0x1D970, symBinAddr: 0x13118, symSize: 0x0 }
-  - { offset: 0xE889D, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager isSwizzlingDisabled]', symObjAddr: 0x6B1, symBinAddr: 0x22A1, symSize: 0x1E }
-  - { offset: 0xE88C7, size: 0x8, addend: 0x0, symName: _isSwizzlingDisabled._disabled, symObjAddr: 0x1D8F8, symBinAddr: 0x13138, symSize: 0x0 }
-  - { offset: 0xE88DD, size: 0x8, addend: 0x0, symName: _isSwizzlingDisabled.onceToken, symObjAddr: 0x1D900, symBinAddr: 0x13140, symSize: 0x0 }
-  - { offset: 0xE892A, size: 0x8, addend: 0x0, symName: __delegate, symObjAddr: 0x1D8E0, symBinAddr: 0x13120, symSize: 0x0 }
-  - { offset: 0xE8969, size: 0x8, addend: 0x0, symName: __lifecycleListeners, symObjAddr: 0x1D8E8, symBinAddr: 0x13128, symSize: 0x0 }
-  - { offset: 0xE8984, size: 0x8, addend: 0x0, symName: __unprocessedClickEvents, symObjAddr: 0x1D948, symBinAddr: 0x13188, symSize: 0x0 }
-  - { offset: 0xE899A, size: 0x8, addend: 0x0, symName: __clickListeners, symObjAddr: 0x1D8F0, symBinAddr: 0x13130, symSize: 0x0 }
-  - { offset: 0xE89B0, size: 0x8, addend: 0x0, symName: __lastMessageReceived, symObjAddr: 0x1D938, symBinAddr: 0x13178, symSize: 0x0 }
-  - { offset: 0xE89CB, size: 0x8, addend: 0x0, symName: __lastMessageIdFromAction, symObjAddr: 0x1D940, symBinAddr: 0x13180, symSize: 0x0 }
-  - { offset: 0xE89E1, size: 0x8, addend: 0x0, symName: __mediaBackgroundTask, symObjAddr: 0x1D968, symBinAddr: 0x131A8, symSize: 0x0 }
-  - { offset: 0xE89FE, size: 0x8, addend: 0x0, symName: __osNotificationSettings, symObjAddr: 0x1D910, symBinAddr: 0x13150, symSize: 0x0 }
-  - { offset: 0xE8A2B, size: 0x8, addend: 0x0, symName: __permissionStateChangesObserver, symObjAddr: 0x1D918, symBinAddr: 0x13158, symSize: 0x0 }
-  - { offset: 0xE8A51, size: 0x8, addend: 0x0, symName: __currentPermissionState, symObjAddr: 0x1D920, symBinAddr: 0x13160, symSize: 0x0 }
-  - { offset: 0xE8B74, size: 0x8, addend: 0x0, symName: __lastPermissionState, symObjAddr: 0x1D928, symBinAddr: 0x13168, symSize: 0x0 }
-  - { offset: 0xE8B8A, size: 0x8, addend: 0x0, symName: __pushToken, symObjAddr: 0x1D930, symBinAddr: 0x13170, symSize: 0x0 }
-  - { offset: 0xE8BA1, size: 0x8, addend: 0x0, symName: __lastAppActiveMessageId, symObjAddr: 0x1D958, symBinAddr: 0x13198, symSize: 0x0 }
-  - { offset: 0xE8BB8, size: 0x8, addend: 0x0, symName: __lastnonActiveMessageId, symObjAddr: 0x1D960, symBinAddr: 0x131A0, symSize: 0x0 }
-  - { offset: 0xE8BCE, size: 0x8, addend: 0x0, symName: __coldStartFromTapOnNotification, symObjAddr: 0x1D908, symBinAddr: 0x13148, symSize: 0x0 }
-  - { offset: 0xE8BE4, size: 0x8, addend: 0x0, symName: _mSubscriptionStatus, symObjAddr: 0x99F8, symBinAddr: 0x13098, symSize: 0x0 }
-  - { offset: 0xE8BFA, size: 0x8, addend: 0x0, symName: __providesAppNotificationSettings, symObjAddr: 0x1D950, symBinAddr: 0x13190, symSize: 0x0 }
-  - { offset: 0xE8C10, size: 0x8, addend: 0x0, symName: __waitingForApnsResponse, symObjAddr: 0x1D951, symBinAddr: 0x13191, symSize: 0x0 }
-  - { offset: 0xE8CCD, size: 0x8, addend: 0x0, symName: '-[OSNotificationClickEvent initWithNotification:result:]', symObjAddr: 0x0, symBinAddr: 0x1BF0, symSize: 0xA1 }
-  - { offset: 0xE8DB5, size: 0x8, addend: 0x0, symName: '-[OSNotificationClickEvent stringify]', symObjAddr: 0xA1, symBinAddr: 0x1C91, symSize: 0xB8 }
-  - { offset: 0xE8E9E, size: 0x8, addend: 0x0, symName: '-[OSNotificationClickEvent jsonRepresentation]', symObjAddr: 0x159, symBinAddr: 0x1D49, symSize: 0x1FF }
-  - { offset: 0xE90B4, size: 0x8, addend: 0x0, symName: '-[OSNotificationClickEvent notification]', symObjAddr: 0x358, symBinAddr: 0x1F48, symSize: 0x14 }
-  - { offset: 0xE90EB, size: 0x8, addend: 0x0, symName: '-[OSNotificationClickEvent result]', symObjAddr: 0x36C, symBinAddr: 0x1F5C, symSize: 0x14 }
-  - { offset: 0xE9122, size: 0x8, addend: 0x0, symName: '-[OSNotificationClickEvent .cxx_destruct]', symObjAddr: 0x380, symBinAddr: 0x1F70, symSize: 0x28 }
-  - { offset: 0xE9155, size: 0x8, addend: 0x0, symName: '-[OSNotificationClickResult initWithUrl::]', symObjAddr: 0x3A8, symBinAddr: 0x1F98, symSize: 0xA1 }
-  - { offset: 0xE923D, size: 0x8, addend: 0x0, symName: '-[OSNotificationClickResult url]', symObjAddr: 0x449, symBinAddr: 0x2039, symSize: 0x14 }
-  - { offset: 0xE9274, size: 0x8, addend: 0x0, symName: '-[OSNotificationClickResult actionId]', symObjAddr: 0x45D, symBinAddr: 0x204D, symSize: 0x14 }
-  - { offset: 0xE92AB, size: 0x8, addend: 0x0, symName: '-[OSNotificationClickResult .cxx_destruct]', symObjAddr: 0x471, symBinAddr: 0x2061, symSize: 0x28 }
-  - { offset: 0xE92DE, size: 0x8, addend: 0x0, symName: '-[OSNotificationWillDisplayEvent initWithDisplayableNotification:]', symObjAddr: 0x499, symBinAddr: 0x2089, symSize: 0x6C }
-  - { offset: 0xE936E, size: 0x8, addend: 0x0, symName: '-[OSNotificationWillDisplayEvent isPreventDefault]', symObjAddr: 0x505, symBinAddr: 0x20F5, symSize: 0x20 }
-  - { offset: 0xE93B1, size: 0x8, addend: 0x0, symName: '-[OSNotificationWillDisplayEvent preventDefault]', symObjAddr: 0x525, symBinAddr: 0x2115, symSize: 0x79 }
-  - { offset: 0xE9431, size: 0x8, addend: 0x0, symName: '-[OSNotificationWillDisplayEvent notification]', symObjAddr: 0x59E, symBinAddr: 0x218E, symSize: 0xA }
-  - { offset: 0xE9466, size: 0x8, addend: 0x0, symName: '-[OSNotificationWillDisplayEvent .cxx_destruct]', symObjAddr: 0x5A8, symBinAddr: 0x2198, symSize: 0x10 }
-  - { offset: 0xE9499, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager Notifications]', symObjAddr: 0x5B8, symBinAddr: 0x21A8, symSize: 0x9 }
-  - { offset: 0xE94D0, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager delegate]', symObjAddr: 0x5C1, symBinAddr: 0x21B1, symSize: 0x24 }
-  - { offset: 0xE9517, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager setDelegate:]', symObjAddr: 0x5E5, symBinAddr: 0x21D5, symSize: 0x2C }
-  - { offset: 0xE9577, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager lifecycleListeners]', symObjAddr: 0x611, symBinAddr: 0x2201, symSize: 0x50 }
-  - { offset: 0xE95CA, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager clickListeners]', symObjAddr: 0x661, symBinAddr: 0x2251, symSize: 0x50 }
-  - { offset: 0xE964A, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager isSwizzlingDisabled].cold.1', symObjAddr: 0x4CF6, symBinAddr: 0x995F, symSize: 0x18 }
-  - { offset: 0xE9678, size: 0x8, addend: 0x0, symName: '___45+[OSNotificationsManager isSwizzlingDisabled]_block_invoke', symObjAddr: 0x6CF, symBinAddr: 0x22BF, symSize: 0x81 }
-  - { offset: 0xE970A, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager getColdStartFromTapOnNotification]', symObjAddr: 0x750, symBinAddr: 0x2340, symSize: 0x14 }
-  - { offset: 0xE9749, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager setColdStartFromTapOnNotification:]', symObjAddr: 0x764, symBinAddr: 0x2354, symSize: 0xC }
-  - { offset: 0xE9786, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager setMSubscriptionStatus:]', symObjAddr: 0x770, symBinAddr: 0x2360, symSize: 0x1C }
-  - { offset: 0xE97DA, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager osNotificationSettings]', symObjAddr: 0x78C, symBinAddr: 0x237C, symSize: 0x50 }
-  - { offset: 0xE982D, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager permissionStateChangesObserver]', symObjAddr: 0x7DC, symBinAddr: 0x23CC, symSize: 0x67 }
-  - { offset: 0xE988C, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager currentPermissionState]', symObjAddr: 0x843, symBinAddr: 0x2433, symSize: 0xF3 }
-  - { offset: 0xE996B, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager lastPermissionState]', symObjAddr: 0x936, symBinAddr: 0x2526, symSize: 0x60 }
-  - { offset: 0xE99CA, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager pushToken]', symObjAddr: 0x996, symBinAddr: 0x2586, symSize: 0x8E }
-  - { offset: 0xE9A49, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager startSwizzling]', symObjAddr: 0xA24, symBinAddr: 0x2614, symSize: 0x8D }
-  - { offset: 0xE9AFB, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager registerLifecycleObserver]', symObjAddr: 0xAB1, symBinAddr: 0x26A1, symSize: 0x45 }
-  - { offset: 0xE9B47, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager registerLifecycleObserverAsUIScene]', symObjAddr: 0xAF6, symBinAddr: 0x26E6, symSize: 0x84 }
-  - { offset: 0xE9BC7, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager registerLifecycleObserverAsUIApplication]', symObjAddr: 0xB7A, symBinAddr: 0x276A, symSize: 0x84 }
-  - { offset: 0xE9C47, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager willEnterForeground]', symObjAddr: 0xBFE, symBinAddr: 0x27EE, symSize: 0x3A }
-  - { offset: 0xE9C9C, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager resetLocals]', symObjAddr: 0xC38, symBinAddr: 0x2828, symSize: 0x49 }
-  - { offset: 0xE9CF0, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager setLastPermissionState:]', symObjAddr: 0xC81, symBinAddr: 0x2871, symSize: 0x2C }
-  - { offset: 0xE9D52, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager permission]', symObjAddr: 0xCAD, symBinAddr: 0x289D, symSize: 0x45 }
-  - { offset: 0xE9DB6, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager canRequestPermission]', symObjAddr: 0xCF2, symBinAddr: 0x28E2, symSize: 0x4A }
-  - { offset: 0xE9E1A, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager permissionNative]', symObjAddr: 0xD3C, symBinAddr: 0x292C, symSize: 0x44 }
-  - { offset: 0xE9E7E, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager requestPermission:]', symObjAddr: 0xD80, symBinAddr: 0x2970, symSize: 0x10D }
-  - { offset: 0xE9F91, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager requestPermission:fallbackToSettings:]', symObjAddr: 0xE8D, symBinAddr: 0x2A7D, symSize: 0x37B }
-  - { offset: 0xEA291, size: 0x8, addend: 0x0, symName: '___63+[OSNotificationsManager requestPermission:fallbackToSettings:]_block_invoke', symObjAddr: 0x1208, symBinAddr: 0x2DF8, symSize: 0x3A }
-  - { offset: 0xEA314, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32b, symObjAddr: 0x1242, symBinAddr: 0x2E32, symSize: 0x17 }
-  - { offset: 0xEA33D, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s, symObjAddr: 0x1259, symBinAddr: 0x2E49, symSize: 0xF }
-  - { offset: 0xEA368, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager registerForProvisionalAuthorization:]', symObjAddr: 0x1268, symBinAddr: 0x2E58, symSize: 0x69 }
-  - { offset: 0xEA402, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager checkProvisionalAuthorizationStatus]', symObjAddr: 0x12D1, symBinAddr: 0x2EC1, symSize: 0xC3 }
-  - { offset: 0xEA4B8, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager providesAppNotificationSettings]', symObjAddr: 0x1394, symBinAddr: 0x2F84, symSize: 0xD }
-  - { offset: 0xEA4EC, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager setProvidesNotificationSettingsView:]', symObjAddr: 0x13A1, symBinAddr: 0x2F91, symSize: 0xC }
-  - { offset: 0xEA52B, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager presentAppSettings]', symObjAddr: 0x13AD, symBinAddr: 0x2F9D, symSize: 0xFB }
-  - { offset: 0xEA605, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager clearAll]', symObjAddr: 0x14A8, symBinAddr: 0x3098, symSize: 0x66 }
-  - { offset: 0xEA67E, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager registerForAPNsToken]', symObjAddr: 0x150E, symBinAddr: 0x30FE, symSize: 0x182 }
-  - { offset: 0xEA7C2, size: 0x8, addend: 0x0, symName: '___46+[OSNotificationsManager registerForAPNsToken]_block_invoke', symObjAddr: 0x1690, symBinAddr: 0x3280, symSize: 0x44 }
-  - { offset: 0xEA80F, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager didRegisterForRemoteNotificationsWithDeviceToken:]', symObjAddr: 0x16D4, symBinAddr: 0x32C4, symSize: 0x6C }
-  - { offset: 0xEA8B7, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager processRegisteredDeviceToken:]', symObjAddr: 0x1740, symBinAddr: 0x3330, symSize: 0x141 }
-  - { offset: 0xEA9FA, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager didFailToRegisterForRemoteNotificationsWithError:]', symObjAddr: 0x1881, symBinAddr: 0x3471, symSize: 0x6C }
-  - { offset: 0xEAAA2, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager processFailedRemoteNotificationsRegistration:]', symObjAddr: 0x18ED, symBinAddr: 0x34DD, symSize: 0x12A }
-  - { offset: 0xEABFC, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager sendPushTokenToDelegate]', symObjAddr: 0x1A17, symBinAddr: 0x3607, symSize: 0xDD }
-  - { offset: 0xEAC94, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager setSubscriptionErrorStatus:]', symObjAddr: 0x1AF4, symBinAddr: 0x36E4, symSize: 0x8C }
-  - { offset: 0xEAD1F, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager addPermissionObserver:]', symObjAddr: 0x1B80, symBinAddr: 0x3770, symSize: 0x126 }
-  - { offset: 0xEAE3D, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager removePermissionObserver:]', symObjAddr: 0x1CA6, symBinAddr: 0x3896, symSize: 0x69 }
-  - { offset: 0xEAED7, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager updateNotificationTypes:]', symObjAddr: 0x1D0F, symBinAddr: 0x38FF, symSize: 0xDF }
-  - { offset: 0xEAFB9, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager sendNotificationTypesUpdateToDelegate]', symObjAddr: 0x1DEE, symBinAddr: 0x39DE, symSize: 0xD7 }
-  - { offset: 0xEB06D, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager getNotificationTypes:]', symObjAddr: 0x1EC5, symBinAddr: 0x3AB5, symSize: 0x1D }
-  - { offset: 0xEB0BE, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager getNotificationTypes]', symObjAddr: 0x1EE2, symBinAddr: 0x3AD2, symSize: 0x184 }
-  - { offset: 0xEB217, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager waitingForApnsResponse]', symObjAddr: 0x2066, symBinAddr: 0x3C56, symSize: 0xD }
-  - { offset: 0xEB24B, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager setWaitingForApnsResponse:]', symObjAddr: 0x2073, symBinAddr: 0x3C63, symSize: 0xC }
-  - { offset: 0xEB28A, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager clearStatics]', symObjAddr: 0x207F, symBinAddr: 0x3C6F, symSize: 0x43 }
-  - { offset: 0xEB2D2, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager setLastAppActiveMessageId:]', symObjAddr: 0x20C2, symBinAddr: 0x3CB2, symSize: 0x2C }
-  - { offset: 0xEB334, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager setLastnonActiveMessageId:]', symObjAddr: 0x20EE, symBinAddr: 0x3CDE, symSize: 0x2C }
-  - { offset: 0xEB396, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager notificationReceived:wasOpened:]', symObjAddr: 0x211A, symBinAddr: 0x3D0A, symSize: 0x3BF }
-  - { offset: 0xEB6CE, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager checkForProcessedDups:lastMessageId:]', symObjAddr: 0x24D9, symBinAddr: 0x40C9, symSize: 0xF3 }
-  - { offset: 0xEB7E5, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager willPresentNotificationWithPayload:completion:]', symObjAddr: 0x25CC, symBinAddr: 0x41BC, symSize: 0xB2 }
-  - { offset: 0xEB8F5, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager processWillPresentNotificationWithPayload:completion:]', symObjAddr: 0x267E, symBinAddr: 0x426E, symSize: 0x225 }
-  - { offset: 0xEBB1B, size: 0x8, addend: 0x0, symName: '___79+[OSNotificationsManager processWillPresentNotificationWithPayload:completion:]_block_invoke', symObjAddr: 0x28A3, symBinAddr: 0x4493, symSize: 0x5E }
-  - { offset: 0xEBBED, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40b, symObjAddr: 0x2901, symBinAddr: 0x44F1, symSize: 0x30 }
-  - { offset: 0xEBC22, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s, symObjAddr: 0x2931, symBinAddr: 0x4521, symSize: 0x25 }
-  - { offset: 0xEBC59, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager handleWillShowInForegroundForNotification:completion:]', symObjAddr: 0x2956, symBinAddr: 0x4546, symSize: 0x2E0 }
-  - { offset: 0xEBEA5, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager handleNotificationOpened:actionType:]', symObjAddr: 0x2C36, symBinAddr: 0x4826, symSize: 0x3D2 }
-  - { offset: 0xEC222, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager submitNotificationOpened:]', symObjAddr: 0x3008, symBinAddr: 0x4BF8, symSize: 0x1E4 }
-  - { offset: 0xEC3EF, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager launchWebURL:]', symObjAddr: 0x31EC, symBinAddr: 0x4DDC, symSize: 0xAC }
-  - { offset: 0xEC4C5, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager displayWebView:]', symObjAddr: 0x3298, symBinAddr: 0x4E88, symSize: 0x93 }
-  - { offset: 0xEC587, size: 0x8, addend: 0x0, symName: '___41+[OSNotificationsManager displayWebView:]_block_invoke', symObjAddr: 0x332B, symBinAddr: 0x4F1B, symSize: 0x7F }
-  - { offset: 0xEC611, size: 0x8, addend: 0x0, symName: '___41+[OSNotificationsManager displayWebView:]_block_invoke_2', symObjAddr: 0x33AA, symBinAddr: 0x4F9A, symSize: 0x84 }
-  - { offset: 0xEC6E7, size: 0x8, addend: 0x0, symName: '___41+[OSNotificationsManager displayWebView:]_block_invoke_3', symObjAddr: 0x342E, symBinAddr: 0x501E, symSize: 0x5E }
-  - { offset: 0xEC750, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s, symObjAddr: 0x348C, symBinAddr: 0x507C, symSize: 0xF }
-  - { offset: 0xEC783, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager clearBadgeCount:fromClearAll:]', symObjAddr: 0x349B, symBinAddr: 0x508B, symSize: 0xBD }
-  - { offset: 0xEC85F, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager handleIAMPreview:]', symObjAddr: 0x3558, symBinAddr: 0x5148, symSize: 0x123 }
-  - { offset: 0xEC9AB, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager handleNotificationActionWithUrl:actionID:]', symObjAddr: 0x367B, symBinAddr: 0x526B, symSize: 0x1E7 }
-  - { offset: 0xECBAD, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager fireClickListenersForEvent:]', symObjAddr: 0x3862, symBinAddr: 0x5452, symSize: 0x175 }
-  - { offset: 0xECC93, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager lastMessageReceived:]', symObjAddr: 0x39D7, symBinAddr: 0x55C7, symSize: 0x2C }
-  - { offset: 0xECCF5, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager shouldSuppressURL]', symObjAddr: 0x3A03, symBinAddr: 0x55F3, symSize: 0x9B }
-  - { offset: 0xECDB7, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager addClickListener:]', symObjAddr: 0x3A9E, symBinAddr: 0x568E, symSize: 0x9C }
-  - { offset: 0xECE78, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager removeClickListener:]', symObjAddr: 0x3B3A, symBinAddr: 0x572A, symSize: 0x86 }
-  - { offset: 0xECF2D, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager addForegroundLifecycleListener:]', symObjAddr: 0x3BC0, symBinAddr: 0x57B0, symSize: 0x86 }
-  - { offset: 0xECFE2, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager removeForegroundLifecycleListener:]', symObjAddr: 0x3C46, symBinAddr: 0x5836, symSize: 0x86 }
-  - { offset: 0xED097, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager getUnprocessedClickEvents]', symObjAddr: 0x3CCC, symBinAddr: 0x58BC, symSize: 0x50 }
-  - { offset: 0xED0EB, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager addUnprocessedClickEvent:]', symObjAddr: 0x3D1C, symBinAddr: 0x590C, symSize: 0x69 }
-  - { offset: 0xED185, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager fireClickListenersForUnprocessedEvents]', symObjAddr: 0x3D85, symBinAddr: 0x5975, symSize: 0x1A0 }
-  - { offset: 0xED266, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager didReceiveRemoteNotification:completionHandler:]', symObjAddr: 0x3F25, symBinAddr: 0x5B15, symSize: 0x9D }
-  - { offset: 0xED379, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager processReceivedRemoteNotification:completionHandler:]', symObjAddr: 0x3FC2, symBinAddr: 0x5BB2, symSize: 0x2BE }
-  - { offset: 0xED679, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager addNotificationRequest:completionHandler:]', symObjAddr: 0x4280, symBinAddr: 0x5E70, symSize: 0xCC }
-  - { offset: 0xED7CA, size: 0x8, addend: 0x0, symName: '___67+[OSNotificationsManager addNotificationRequest:completionHandler:]_block_invoke', symObjAddr: 0x434C, symBinAddr: 0x5F3C, symSize: 0xAC }
-  - { offset: 0xED8C5, size: 0x8, addend: 0x0, symName: '___67+[OSNotificationsManager addNotificationRequest:completionHandler:]_block_invoke_2', symObjAddr: 0x43F8, symBinAddr: 0x5FE8, symSize: 0x6 }
-  - { offset: 0xED8FB, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager beginBackgroundMediaTask]', symObjAddr: 0x43FE, symBinAddr: 0x5FEE, symSize: 0x8C }
-  - { offset: 0xED96A, size: 0x8, addend: 0x0, symName: '___50+[OSNotificationsManager beginBackgroundMediaTask]_block_invoke', symObjAddr: 0x448A, symBinAddr: 0x607A, symSize: 0x16 }
-  - { offset: 0xED9B8, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager endBackgroundMediaTask]', symObjAddr: 0x44A0, symBinAddr: 0x6090, symSize: 0x5D }
-  - { offset: 0xEDA14, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager prepareUNNotificationRequest:]', symObjAddr: 0x44FD, symBinAddr: 0x60ED, symSize: 0x2DA }
-  - { offset: 0xEDCF4, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager didReceiveNotificationResponse:]', symObjAddr: 0x47D7, symBinAddr: 0x63C7, symSize: 0x6C }
-  - { offset: 0xEDD9C, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager processNotificationResponse:]', symObjAddr: 0x4843, symBinAddr: 0x6433, symSize: 0x27B }
-  - { offset: 0xEDFE4, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager setBadgeCount:]', symObjAddr: 0x4ABE, symBinAddr: 0x66AE, symSize: 0xDA }
-  - { offset: 0xEE080, size: 0x8, addend: 0x0, symName: '___40+[OSNotificationsManager setBadgeCount:]_block_invoke', symObjAddr: 0x4B98, symBinAddr: 0x6788, symSize: 0x78 }
-  - { offset: 0xEE0EC, size: 0x8, addend: 0x0, symName: '___40+[OSNotificationsManager setBadgeCount:]_block_invoke_2', symObjAddr: 0x4C10, symBinAddr: 0x6800, symSize: 0x54 }
-  - { offset: 0xEE156, size: 0x8, addend: 0x0, symName: '-[OSNotificationsManager dealloc]', symObjAddr: 0x4C64, symBinAddr: 0x6854, symSize: 0x92 }
-  - { offset: 0xEE91F, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationsAppDelegate oneSignalLoadedTagSelector]', symObjAddr: 0x0, symBinAddr: 0x68E6, symSize: 0x6 }
-  - { offset: 0xEE939, size: 0x8, addend: 0x0, symName: _swizzledClasses, symObjAddr: 0x49C8, symBinAddr: 0x131B0, symSize: 0x0 }
-  - { offset: 0xEE95B, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationsAppDelegate oneSignalLoadedTagSelector]', symObjAddr: 0x0, symBinAddr: 0x68E6, symSize: 0x6 }
-  - { offset: 0xEE98A, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationsAppDelegate setOneSignalDelegate:]', symObjAddr: 0x6, symBinAddr: 0x68EC, symSize: 0x17D }
-  - { offset: 0xEEB39, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationsAppDelegate swizzledClassInHeirarchy:]', symObjAddr: 0x183, symBinAddr: 0x6A69, symSize: 0x176 }
-  - { offset: 0xEECBF, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationsAppDelegate oneSignalDidRegisterForRemoteNotifications:deviceToken:]', symObjAddr: 0x2F9, symBinAddr: 0x6BDF, symSize: 0x11D }
-  - { offset: 0xEEDF7, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationsAppDelegate oneSignalDidFailRegisterForRemoteNotification:error:]', symObjAddr: 0x416, symBinAddr: 0x6CFC, symSize: 0x147 }
-  - { offset: 0xEEF3F, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationsAppDelegate oneSignalReceiveRemoteNotification:UserInfo:fetchCompletionHandler:]', symObjAddr: 0x55D, symBinAddr: 0x6E43, symSize: 0x2C8 }
-  - { offset: 0xEF1F1, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationsAppDelegate forwardToDepercatedApplication:didReceiveRemoteNotification:]', symObjAddr: 0x825, symBinAddr: 0x710B, symSize: 0xCB }
-  - { offset: 0xEF30E, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationsAppDelegate traceCall:]', symObjAddr: 0x8F0, symBinAddr: 0x71D6, symSize: 0x21 }
-  - { offset: 0xEF4DD, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationSettings getQueue]', symObjAddr: 0x0, symBinAddr: 0x71F7, symSize: 0x24 }
-  - { offset: 0xEF4F9, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationSettings registerForProvisionalAuthorization:]', symObjAddr: 0xB84, symBinAddr: 0x7D00, symSize: 0x135 }
-  - { offset: 0xEF693, size: 0x8, addend: 0x0, symName: _serialQueue, symObjAddr: 0x7A38, symBinAddr: 0x131B8, symSize: 0x0 }
-  - { offset: 0xEF712, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationSettings getQueue]', symObjAddr: 0x0, symBinAddr: 0x71F7, symSize: 0x24 }
-  - { offset: 0xEF759, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationSettings init]', symObjAddr: 0x24, symBinAddr: 0x721B, symSize: 0x53 }
-  - { offset: 0xEF7D3, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationSettings getNotificationPermissionState:]', symObjAddr: 0x77, symBinAddr: 0x726E, symSize: 0xD6 }
-  - { offset: 0xEF8D0, size: 0x8, addend: 0x0, symName: '___64-[OneSignalNotificationSettings getNotificationPermissionState:]_block_invoke', symObjAddr: 0x14D, symBinAddr: 0x7344, symSize: 0xAC }
-  - { offset: 0xEF972, size: 0x8, addend: 0x0, symName: '___64-[OneSignalNotificationSettings getNotificationPermissionState:]_block_invoke_2', symObjAddr: 0x1F9, symBinAddr: 0x73F0, symSize: 0x24D }
-  - { offset: 0xEFCB6, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationSettings defaultPermissionState]', symObjAddr: 0x49B, symBinAddr: 0x763D, symSize: 0x81 }
-  - { offset: 0xEFD30, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationSettings getNotificationPermissionState]', symObjAddr: 0x51C, symBinAddr: 0x76BE, symSize: 0x1AA }
-  - { offset: 0xEFEDB, size: 0x8, addend: 0x0, symName: ___Block_byref_object_copy_, symObjAddr: 0x6C6, symBinAddr: 0x7868, symSize: 0x16 }
-  - { offset: 0xEFF00, size: 0x8, addend: 0x0, symName: ___Block_byref_object_dispose_, symObjAddr: 0x6DC, symBinAddr: 0x787E, symSize: 0xF }
-  - { offset: 0xEFF2B, size: 0x8, addend: 0x0, symName: '___63-[OneSignalNotificationSettings getNotificationPermissionState]_block_invoke', symObjAddr: 0x6EB, symBinAddr: 0x788D, symSize: 0x7D }
-  - { offset: 0xEFFBD, size: 0x8, addend: 0x0, symName: '___63-[OneSignalNotificationSettings getNotificationPermissionState]_block_invoke_2', symObjAddr: 0x768, symBinAddr: 0x790A, symSize: 0x5A }
-  - { offset: 0xF0081, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40r, symObjAddr: 0x7C2, symBinAddr: 0x7964, symSize: 0x30 }
-  - { offset: 0xF00B6, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40r, symObjAddr: 0x7F2, symBinAddr: 0x7994, symSize: 0x27 }
-  - { offset: 0xF00E1, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s48r, symObjAddr: 0x819, symBinAddr: 0x79BB, symSize: 0x44 }
-  - { offset: 0xF0122, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s48r, symObjAddr: 0x85D, symBinAddr: 0x79FF, symSize: 0x33 }
-  - { offset: 0xF0159, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationSettings getNotificationTypes]', symObjAddr: 0x890, symBinAddr: 0x7A32, symSize: 0x44 }
-  - { offset: 0xF01BC, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationSettings promptForNotifications:]', symObjAddr: 0x8D4, symBinAddr: 0x7A76, symSize: 0x101 }
-  - { offset: 0xF02D4, size: 0x8, addend: 0x0, symName: '___56-[OneSignalNotificationSettings promptForNotifications:]_block_invoke', symObjAddr: 0x9D5, symBinAddr: 0x7B77, symSize: 0x7E }
-  - { offset: 0xF0366, size: 0x8, addend: 0x0, symName: '___56-[OneSignalNotificationSettings promptForNotifications:]_block_invoke_2', symObjAddr: 0xA53, symBinAddr: 0x7BF5, symSize: 0x10B }
-  - { offset: 0xF0463, size: 0x8, addend: 0x0, symName: '___69-[OneSignalNotificationSettings registerForProvisionalAuthorization:]_block_invoke', symObjAddr: 0xCB9, symBinAddr: 0x7E35, symSize: 0x84 }
-  - { offset: 0xF0502, size: 0x8, addend: 0x0, symName: '___69-[OneSignalNotificationSettings registerForProvisionalAuthorization:]_block_invoke_2', symObjAddr: 0xD3D, symBinAddr: 0x7EB9, symSize: 0x89 }
-  - { offset: 0xF05AD, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationSettings useCachedStatus]', symObjAddr: 0xDC6, symBinAddr: 0x7F42, symSize: 0xA }
-  - { offset: 0xF05E2, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationSettings setUseCachedStatus:]', symObjAddr: 0xDD0, symBinAddr: 0x7F4C, symSize: 0x9 }
-  - { offset: 0xF0CB0, size: 0x8, addend: 0x0, symName: '+[OSUNUserNotificationCenterDelegate sharedInstance]', symObjAddr: 0x0, symBinAddr: 0x7F55, symSize: 0x89 }
-  - { offset: 0xF0CCA, size: 0x8, addend: 0x0, symName: _singleInstance, symObjAddr: 0xB2A8, symBinAddr: 0x131C0, symSize: 0x0 }
-  - { offset: 0xF0CF7, size: 0x8, addend: 0x0, symName: _useCachedUNNotificationSettings, symObjAddr: 0xB2B0, symBinAddr: 0x131C8, symSize: 0x0 }
-  - { offset: 0xF0D1B, size: 0x8, addend: 0x0, symName: _cachedUNNotificationSettings, symObjAddr: 0xB2B8, symBinAddr: 0x131D0, symSize: 0x0 }
-  - { offset: 0xF0D36, size: 0x8, addend: 0x0, symName: _swizzledClasses, symObjAddr: 0xB2C0, symBinAddr: 0x131D8, symSize: 0x0 }
-  - { offset: 0xF0D51, size: 0x8, addend: 0x0, symName: _useiOS10_2_workaround, symObjAddr: 0x2988, symBinAddr: 0x13100, symSize: 0x0 }
-  - { offset: 0xF0D9E, size: 0x8, addend: 0x0, symName: '+[OSUNUserNotificationCenterDelegate sharedInstance]', symObjAddr: 0x0, symBinAddr: 0x7F55, symSize: 0x89 }
-  - { offset: 0xF0E19, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationsUNUserNotificationCenter setup]', symObjAddr: 0x89, symBinAddr: 0x7FDE, symSize: 0x36 }
-  - { offset: 0xF0E60, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationsUNUserNotificationCenter swizzleSelectors]', symObjAddr: 0xBF, symBinAddr: 0x8014, symSize: 0xE7 }
-  - { offset: 0xF0F31, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationsUNUserNotificationCenter registerDelegate]', symObjAddr: 0x1A6, symBinAddr: 0x80FB, symSize: 0xAF }
-  - { offset: 0xF0FD4, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationsUNUserNotificationCenter setUseiOS10_2_workaround:]', symObjAddr: 0x255, symBinAddr: 0x81AA, symSize: 0xC }
-  - { offset: 0xF1011, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationsUNUserNotificationCenter onesignalRequestAuthorizationWithOptions:completionHandler:]', symObjAddr: 0x261, symBinAddr: 0x81B6, symSize: 0x102 }
-  - { offset: 0xF112B, size: 0x8, addend: 0x0, symName: '___109-[OneSignalNotificationsUNUserNotificationCenter onesignalRequestAuthorizationWithOptions:completionHandler:]_block_invoke', symObjAddr: 0x363, symBinAddr: 0x82B8, symSize: 0xDC }
-  - { offset: 0xF1239, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationsUNUserNotificationCenter onesignalGetNotificationSettingsWithCompletionHandler:]', symObjAddr: 0x465, symBinAddr: 0x8394, symSize: 0xC6 }
-  - { offset: 0xF1311, size: 0x8, addend: 0x0, symName: '___104-[OneSignalNotificationsUNUserNotificationCenter onesignalGetNotificationSettingsWithCompletionHandler:]_block_invoke', symObjAddr: 0x52B, symBinAddr: 0x845A, symSize: 0x59 }
-  - { offset: 0xF13B9, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationsUNUserNotificationCenter onesignalSetBadgeCount:withCompletionHandler:]', symObjAddr: 0x584, symBinAddr: 0x84B3, symSize: 0x6A }
-  - { offset: 0xF1470, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationsUNUserNotificationCenter setOneSignalUNDelegate:]', symObjAddr: 0x5EE, symBinAddr: 0x851D, symSize: 0xDF }
-  - { offset: 0xF1552, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationsUNUserNotificationCenter swizzledClassInHeirarchy:]', symObjAddr: 0x6CD, symBinAddr: 0x85FC, symSize: 0x176 }
-  - { offset: 0xF16D8, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationsUNUserNotificationCenter swizzleSelectorsOnDelegate:]', symObjAddr: 0x843, symBinAddr: 0x8772, symSize: 0x66 }
-  - { offset: 0xF1752, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationsUNUserNotificationCenter forwardNotificationWithCenter:notification:OneSignalCenter:completionHandler:]', symObjAddr: 0x8A9, symBinAddr: 0x87D8, symSize: 0x17E }
-  - { offset: 0xF1926, size: 0x8, addend: 0x0, symName: '___127+[OneSignalNotificationsUNUserNotificationCenter forwardNotificationWithCenter:notification:OneSignalCenter:completionHandler:]_block_invoke', symObjAddr: 0xA27, symBinAddr: 0x8956, symSize: 0x6 }
-  - { offset: 0xF194F, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationsUNUserNotificationCenter onesignalUserNotificationCenter:willPresentNotification:withCompletionHandler:]', symObjAddr: 0xA2D, symBinAddr: 0x895C, symSize: 0x337 }
-  - { offset: 0xF1C9F, size: 0x8, addend: 0x0, symName: '___128-[OneSignalNotificationsUNUserNotificationCenter onesignalUserNotificationCenter:willPresentNotification:withCompletionHandler:]_block_invoke', symObjAddr: 0xD64, symBinAddr: 0x8C93, symSize: 0x29 }
-  - { offset: 0xF1D53, size: 0x8, addend: 0x0, symName: _finishProcessingNotification, symObjAddr: 0xD8D, symBinAddr: 0x8CBC, symSize: 0x214 }
-  - { offset: 0xF1FD2, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s48s56b, symObjAddr: 0xFA1, symBinAddr: 0x8ED0, symSize: 0x4B }
-  - { offset: 0xF201F, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s48s56s, symObjAddr: 0xFEC, symBinAddr: 0x8F1B, symSize: 0x33 }
-  - { offset: 0xF206E, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationsUNUserNotificationCenter forwardReceivedNotificationResponseWithCenter:didReceiveNotificationResponse:OneSignalCenter:withCompletionHandler:]', symObjAddr: 0x101F, symBinAddr: 0x8F4E, symSize: 0x259 }
-  - { offset: 0xF2306, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationsUNUserNotificationCenter onesignalUserNotificationCenter:didReceiveNotificationResponse:withCompletionHandler:]', symObjAddr: 0x1278, symBinAddr: 0x91A7, symSize: 0x1A6 }
-  - { offset: 0xF24D7, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationsUNUserNotificationCenter isDismissEvent:]', symObjAddr: 0x141E, symBinAddr: 0x934D, symSize: 0x4F }
-  - { offset: 0xF2548, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationsUNUserNotificationCenter processiOS10Open:]', symObjAddr: 0x146D, symBinAddr: 0x939C, symSize: 0x19 }
-  - { offset: 0xF259C, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationsUNUserNotificationCenter callLegacyAppDeletegateSelector:isTextReply:actionIdentifier:userText:fromPresentNotification:withCompletionHandler:]', symObjAddr: 0x1486, symBinAddr: 0x93B5, symSize: 0x565 }
-  - { offset: 0xF2A6B, size: 0x8, addend: 0x0, symName: '___166+[OneSignalNotificationsUNUserNotificationCenter callLegacyAppDeletegateSelector:isTextReply:actionIdentifier:userText:fromPresentNotification:withCompletionHandler:]_block_invoke', symObjAddr: 0x19EB, symBinAddr: 0x991A, symSize: 0xC }
-  - { offset: 0xF2AB5, size: 0x8, addend: 0x0, symName: '___166+[OneSignalNotificationsUNUserNotificationCenter callLegacyAppDeletegateSelector:isTextReply:actionIdentifier:userText:fromPresentNotification:withCompletionHandler:]_block_invoke.159', symObjAddr: 0x19F7, symBinAddr: 0x9926, symSize: 0xC }
-  - { offset: 0xF2AFF, size: 0x8, addend: 0x0, symName: '___166+[OneSignalNotificationsUNUserNotificationCenter callLegacyAppDeletegateSelector:isTextReply:actionIdentifier:userText:fromPresentNotification:withCompletionHandler:]_block_invoke_2', symObjAddr: 0x1A03, symBinAddr: 0x9932, symSize: 0xC }
-  - { offset: 0xF2B56, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationsUNUserNotificationCenter traceCall:]', symObjAddr: 0x1A0F, symBinAddr: 0x993E, symSize: 0x21 }
-  - { offset: 0xF3192, size: 0x8, addend: 0x0, symName: _OneSignalNotificationsVersionString, symObjAddr: 0x0, symBinAddr: 0xACB0, symSize: 0x0 }
-  - { offset: 0xF31C7, size: 0x8, addend: 0x0, symName: _OneSignalNotificationsVersionNumber, symObjAddr: 0x40, symBinAddr: 0xACF0, symSize: 0x0 }
+  - { offset: 0xE72C2, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal observable]', symObjAddr: 0x0, symBinAddr: 0xF50, symSize: 0x4A }
+  - { offset: 0xE72D0, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal description]', symObjAddr: 0x5DD, symBinAddr: 0x152D, symSize: 0x8F }
+  - { offset: 0xE7361, size: 0x8, addend: 0x0, symName: '-[OSPermissionState description]', symObjAddr: 0x6F5, symBinAddr: 0x1645, symSize: 0x53 }
+  - { offset: 0xE75A1, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal observable]', symObjAddr: 0x0, symBinAddr: 0xF50, symSize: 0x4A }
+  - { offset: 0xE75F8, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal initAsTo]', symObjAddr: 0x4A, symBinAddr: 0xF9A, symSize: 0x5C }
+  - { offset: 0xE765B, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal initAsFrom]', symObjAddr: 0xA6, symBinAddr: 0xFF6, symSize: 0xCB }
+  - { offset: 0xE7781, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal persistAsFrom]', symObjAddr: 0x171, symBinAddr: 0x10C1, symSize: 0xC8 }
+  - { offset: 0xE787F, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal copyWithZone:]', symObjAddr: 0x239, symBinAddr: 0x1189, symSize: 0x46 }
+  - { offset: 0xE78D2, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal setHasPrompted:]', symObjAddr: 0x27F, symBinAddr: 0x11CF, symSize: 0x7D }
+  - { offset: 0xE7990, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal hasPrompted]', symObjAddr: 0x2FC, symBinAddr: 0x124C, symSize: 0x29 }
+  - { offset: 0xE79DC, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal reachable]', symObjAddr: 0x325, symBinAddr: 0x1275, symSize: 0x51 }
+  - { offset: 0xE7A50, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal setProvisional:]', symObjAddr: 0x376, symBinAddr: 0x12C6, symSize: 0x57 }
+  - { offset: 0xE7AD7, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal isProvisional]', symObjAddr: 0x3CD, symBinAddr: 0x131D, symSize: 0xA }
+  - { offset: 0xE7B0C, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal setAnsweredPrompt:]', symObjAddr: 0x3D7, symBinAddr: 0x1327, symSize: 0x7D }
+  - { offset: 0xE7BCA, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal answeredPrompt]', symObjAddr: 0x454, symBinAddr: 0x13A4, symSize: 0x14 }
+  - { offset: 0xE7BFF, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal setAccepted:]', symObjAddr: 0x468, symBinAddr: 0x13B8, symSize: 0x55 }
+  - { offset: 0xE7C82, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal setEphemeral:]', symObjAddr: 0x4BD, symBinAddr: 0x140D, symSize: 0x55 }
+  - { offset: 0xE7D05, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal setProvidesAppNotificationSettings:]', symObjAddr: 0x512, symBinAddr: 0x1462, symSize: 0x9 }
+  - { offset: 0xE7D44, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal status]', symObjAddr: 0x51B, symBinAddr: 0x146B, symSize: 0x69 }
+  - { offset: 0xE7DB8, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal getExternalState]', symObjAddr: 0x584, symBinAddr: 0x14D4, symSize: 0x59 }
+  - { offset: 0xE7E17, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal providesAppNotificationSettings]', symObjAddr: 0x66C, symBinAddr: 0x15BC, symSize: 0xA }
+  - { offset: 0xE7E4C, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal accepted]', symObjAddr: 0x676, symBinAddr: 0x15C6, symSize: 0xA }
+  - { offset: 0xE7E81, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal provisional]', symObjAddr: 0x680, symBinAddr: 0x15D0, symSize: 0xA }
+  - { offset: 0xE7EB6, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal ephemeral]', symObjAddr: 0x68A, symBinAddr: 0x15DA, symSize: 0xA }
+  - { offset: 0xE7EEB, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal setReachable:]', symObjAddr: 0x694, symBinAddr: 0x15E4, symSize: 0x9 }
+  - { offset: 0xE7F28, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal notificationTypes]', symObjAddr: 0x69D, symBinAddr: 0x15ED, symSize: 0x9 }
+  - { offset: 0xE7F5D, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal setNotificationTypes:]', symObjAddr: 0x6A6, symBinAddr: 0x15F6, symSize: 0x9 }
+  - { offset: 0xE7F9A, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal setObservable:]', symObjAddr: 0x6AF, symBinAddr: 0x15FF, symSize: 0x29 }
+  - { offset: 0xE7FFC, size: 0x8, addend: 0x0, symName: '-[OSPermissionStateInternal .cxx_destruct]', symObjAddr: 0x6D8, symBinAddr: 0x1628, symSize: 0x11 }
+  - { offset: 0xE802F, size: 0x8, addend: 0x0, symName: '-[OSPermissionState initWithPermission:]', symObjAddr: 0x6E9, symBinAddr: 0x1639, symSize: 0xC }
+  - { offset: 0xE8074, size: 0x8, addend: 0x0, symName: '-[OSPermissionState jsonRepresentation]', symObjAddr: 0x748, symBinAddr: 0x1698, symSize: 0xBC }
+  - { offset: 0xE80EC, size: 0x8, addend: 0x0, symName: '-[OSPermissionState permission]', symObjAddr: 0x804, symBinAddr: 0x1754, symSize: 0xA }
+  - { offset: 0xE8121, size: 0x8, addend: 0x0, symName: '-[OSPermissionChangedInternalObserver onChanged:]', symObjAddr: 0x80E, symBinAddr: 0x175E, symSize: 0x1A }
+  - { offset: 0xE8175, size: 0x8, addend: 0x0, symName: '+[OSPermissionChangedInternalObserver fireChangesObserver:]', symObjAddr: 0x828, symBinAddr: 0x1778, symSize: 0x13A }
+  - { offset: 0xE83F6, size: 0x8, addend: 0x0, symName: '+[OSDisplayableNotification parseWithApns:]', symObjAddr: 0x0, symBinAddr: 0x18B2, symSize: 0x74 }
+  - { offset: 0xE8410, size: 0x8, addend: 0x0, symName: __wantsToDisplay, symObjAddr: 0x360, symBinAddr: 0x140D0, symSize: 0x0 }
+  - { offset: 0xE842D, size: 0x8, addend: 0x0, symName: __completion, symObjAddr: 0x29A0, symBinAddr: 0x14150, symSize: 0x0 }
+  - { offset: 0xE8451, size: 0x8, addend: 0x0, symName: __timeoutTimer, symObjAddr: 0x2998, symBinAddr: 0x14148, symSize: 0x0 }
+  - { offset: 0xE8472, size: 0x8, addend: 0x0, symName: '+[OSDisplayableNotification parseWithApns:]', symObjAddr: 0x0, symBinAddr: 0x18B2, symSize: 0x74 }
+  - { offset: 0xE850D, size: 0x8, addend: 0x0, symName: '-[OSDisplayableNotification setTimeoutTimer]', symObjAddr: 0x74, symBinAddr: 0x1926, symSize: 0x8F }
+  - { offset: 0xE8578, size: 0x8, addend: 0x0, symName: '-[OSDisplayableNotification startTimeoutTimer]', symObjAddr: 0x103, symBinAddr: 0x19B5, symSize: 0x56 }
+  - { offset: 0xE85DB, size: 0x8, addend: 0x0, symName: '-[OSDisplayableNotification setCompletionBlock:]', symObjAddr: 0x159, symBinAddr: 0x1A0B, symSize: 0x22 }
+  - { offset: 0xE8626, size: 0x8, addend: 0x0, symName: '-[OSDisplayableNotification display]', symObjAddr: 0x17B, symBinAddr: 0x1A2D, symSize: 0x4D }
+  - { offset: 0xE8687, size: 0x8, addend: 0x0, symName: '-[OSDisplayableNotification complete:]', symObjAddr: 0x1C8, symBinAddr: 0x1A7A, symSize: 0x85 }
+  - { offset: 0xE873E, size: 0x8, addend: 0x0, symName: '-[OSDisplayableNotification wantsToDisplay]', symObjAddr: 0x24D, symBinAddr: 0x1AFF, symSize: 0xD }
+  - { offset: 0xE8771, size: 0x8, addend: 0x0, symName: '-[OSDisplayableNotification setWantsToDisplay:]', symObjAddr: 0x25A, symBinAddr: 0x1B0C, symSize: 0xC }
+  - { offset: 0xE87AE, size: 0x8, addend: 0x0, symName: '-[OSDisplayableNotification timeoutTimerFired:]', symObjAddr: 0x266, symBinAddr: 0x1B18, symSize: 0x91 }
+  - { offset: 0xE883B, size: 0x8, addend: 0x0, symName: '-[OSDisplayableNotification dealloc]', symObjAddr: 0x2F7, symBinAddr: 0x1BA9, symSize: 0x54 }
+  - { offset: 0xE891F, size: 0x8, addend: 0x0, symName: '-[OSNotificationClickEvent initWithNotification:result:]', symObjAddr: 0x0, symBinAddr: 0x1BFD, symSize: 0xA1 }
+  - { offset: 0xE8939, size: 0x8, addend: 0x0, symName: _requestedProvisionalAuthorization, symObjAddr: 0x1E438, symBinAddr: 0x14158, symSize: 0x0 }
+  - { offset: 0xE894F, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager isSwizzlingDisabled]', symObjAddr: 0x6D0, symBinAddr: 0x22CD, symSize: 0x1E }
+  - { offset: 0xE8979, size: 0x8, addend: 0x0, symName: _isSwizzlingDisabled._disabled, symObjAddr: 0x1E3C0, symBinAddr: 0x14178, symSize: 0x0 }
+  - { offset: 0xE898F, size: 0x8, addend: 0x0, symName: _isSwizzlingDisabled.onceToken, symObjAddr: 0x1E3C8, symBinAddr: 0x14180, symSize: 0x0 }
+  - { offset: 0xE89DC, size: 0x8, addend: 0x0, symName: __delegate, symObjAddr: 0x1E3A8, symBinAddr: 0x14160, symSize: 0x0 }
+  - { offset: 0xE8A1B, size: 0x8, addend: 0x0, symName: __lifecycleListeners, symObjAddr: 0x1E3B0, symBinAddr: 0x14168, symSize: 0x0 }
+  - { offset: 0xE8A36, size: 0x8, addend: 0x0, symName: __unprocessedClickEvents, symObjAddr: 0x1E410, symBinAddr: 0x141C8, symSize: 0x0 }
+  - { offset: 0xE8A4C, size: 0x8, addend: 0x0, symName: __clickListeners, symObjAddr: 0x1E3B8, symBinAddr: 0x14170, symSize: 0x0 }
+  - { offset: 0xE8A62, size: 0x8, addend: 0x0, symName: __lastMessageReceived, symObjAddr: 0x1E400, symBinAddr: 0x141B8, symSize: 0x0 }
+  - { offset: 0xE8A7D, size: 0x8, addend: 0x0, symName: __lastMessageIdFromAction, symObjAddr: 0x1E408, symBinAddr: 0x141C0, symSize: 0x0 }
+  - { offset: 0xE8A93, size: 0x8, addend: 0x0, symName: __mediaBackgroundTask, symObjAddr: 0x1E430, symBinAddr: 0x141E8, symSize: 0x0 }
+  - { offset: 0xE8AB0, size: 0x8, addend: 0x0, symName: __osNotificationSettings, symObjAddr: 0x1E3D8, symBinAddr: 0x14190, symSize: 0x0 }
+  - { offset: 0xE8ADD, size: 0x8, addend: 0x0, symName: __permissionStateChangesObserver, symObjAddr: 0x1E3E0, symBinAddr: 0x14198, symSize: 0x0 }
+  - { offset: 0xE8B03, size: 0x8, addend: 0x0, symName: __currentPermissionState, symObjAddr: 0x1E3E8, symBinAddr: 0x141A0, symSize: 0x0 }
+  - { offset: 0xE8C26, size: 0x8, addend: 0x0, symName: __lastPermissionState, symObjAddr: 0x1E3F0, symBinAddr: 0x141A8, symSize: 0x0 }
+  - { offset: 0xE8C3C, size: 0x8, addend: 0x0, symName: __pushToken, symObjAddr: 0x1E3F8, symBinAddr: 0x141B0, symSize: 0x0 }
+  - { offset: 0xE8C53, size: 0x8, addend: 0x0, symName: __lastAppActiveMessageId, symObjAddr: 0x1E420, symBinAddr: 0x141D8, symSize: 0x0 }
+  - { offset: 0xE8C6A, size: 0x8, addend: 0x0, symName: __lastnonActiveMessageId, symObjAddr: 0x1E428, symBinAddr: 0x141E0, symSize: 0x0 }
+  - { offset: 0xE8C80, size: 0x8, addend: 0x0, symName: __coldStartFromTapOnNotification, symObjAddr: 0x1E3D0, symBinAddr: 0x14188, symSize: 0x0 }
+  - { offset: 0xE8C96, size: 0x8, addend: 0x0, symName: _mSubscriptionStatus, symObjAddr: 0x9E10, symBinAddr: 0x140D8, symSize: 0x0 }
+  - { offset: 0xE8CAC, size: 0x8, addend: 0x0, symName: __providesAppNotificationSettings, symObjAddr: 0x1E418, symBinAddr: 0x141D0, symSize: 0x0 }
+  - { offset: 0xE8CC2, size: 0x8, addend: 0x0, symName: __waitingForApnsResponse, symObjAddr: 0x1E419, symBinAddr: 0x141D1, symSize: 0x0 }
+  - { offset: 0xE8D7F, size: 0x8, addend: 0x0, symName: '-[OSNotificationClickEvent initWithNotification:result:]', symObjAddr: 0x0, symBinAddr: 0x1BFD, symSize: 0xA1 }
+  - { offset: 0xE8E67, size: 0x8, addend: 0x0, symName: '-[OSNotificationClickEvent stringify]', symObjAddr: 0xA1, symBinAddr: 0x1C9E, symSize: 0xBC }
+  - { offset: 0xE8F50, size: 0x8, addend: 0x0, symName: '-[OSNotificationClickEvent jsonRepresentation]', symObjAddr: 0x15D, symBinAddr: 0x1D5A, symSize: 0x207 }
+  - { offset: 0xE916E, size: 0x8, addend: 0x0, symName: '-[OSNotificationClickEvent notification]', symObjAddr: 0x364, symBinAddr: 0x1F61, symSize: 0x15 }
+  - { offset: 0xE91A9, size: 0x8, addend: 0x0, symName: '-[OSNotificationClickEvent result]', symObjAddr: 0x379, symBinAddr: 0x1F76, symSize: 0x15 }
+  - { offset: 0xE91E4, size: 0x8, addend: 0x0, symName: '-[OSNotificationClickEvent .cxx_destruct]', symObjAddr: 0x38E, symBinAddr: 0x1F8B, symSize: 0x29 }
+  - { offset: 0xE9217, size: 0x8, addend: 0x0, symName: '-[OSNotificationClickResult initWithUrl::]', symObjAddr: 0x3B7, symBinAddr: 0x1FB4, symSize: 0xA1 }
+  - { offset: 0xE92FF, size: 0x8, addend: 0x0, symName: '-[OSNotificationClickResult url]', symObjAddr: 0x458, symBinAddr: 0x2055, symSize: 0x15 }
+  - { offset: 0xE933A, size: 0x8, addend: 0x0, symName: '-[OSNotificationClickResult actionId]', symObjAddr: 0x46D, symBinAddr: 0x206A, symSize: 0x15 }
+  - { offset: 0xE9375, size: 0x8, addend: 0x0, symName: '-[OSNotificationClickResult .cxx_destruct]', symObjAddr: 0x482, symBinAddr: 0x207F, symSize: 0x29 }
+  - { offset: 0xE93A8, size: 0x8, addend: 0x0, symName: '-[OSNotificationWillDisplayEvent initWithDisplayableNotification:]', symObjAddr: 0x4AB, symBinAddr: 0x20A8, symSize: 0x6C }
+  - { offset: 0xE9438, size: 0x8, addend: 0x0, symName: '-[OSNotificationWillDisplayEvent isPreventDefault]', symObjAddr: 0x517, symBinAddr: 0x2114, symSize: 0x20 }
+  - { offset: 0xE947B, size: 0x8, addend: 0x0, symName: '-[OSNotificationWillDisplayEvent preventDefault]', symObjAddr: 0x537, symBinAddr: 0x2134, symSize: 0x78 }
+  - { offset: 0xE94FB, size: 0x8, addend: 0x0, symName: '-[OSNotificationWillDisplayEvent notification]', symObjAddr: 0x5AF, symBinAddr: 0x21AC, symSize: 0xA }
+  - { offset: 0xE9530, size: 0x8, addend: 0x0, symName: '-[OSNotificationWillDisplayEvent .cxx_destruct]', symObjAddr: 0x5B9, symBinAddr: 0x21B6, symSize: 0x11 }
+  - { offset: 0xE9563, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager Notifications]', symObjAddr: 0x5CA, symBinAddr: 0x21C7, symSize: 0x9 }
+  - { offset: 0xE959A, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager delegate]', symObjAddr: 0x5D3, symBinAddr: 0x21D0, symSize: 0x28 }
+  - { offset: 0xE95E1, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager setDelegate:]', symObjAddr: 0x5FB, symBinAddr: 0x21F8, symSize: 0x2D }
+  - { offset: 0xE9641, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager lifecycleListeners]', symObjAddr: 0x628, symBinAddr: 0x2225, symSize: 0x54 }
+  - { offset: 0xE9694, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager clickListeners]', symObjAddr: 0x67C, symBinAddr: 0x2279, symSize: 0x54 }
+  - { offset: 0xE9714, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager isSwizzlingDisabled].cold.1', symObjAddr: 0x4F92, symBinAddr: 0x9C01, symSize: 0x19 }
+  - { offset: 0xE9742, size: 0x8, addend: 0x0, symName: '___45+[OSNotificationsManager isSwizzlingDisabled]_block_invoke', symObjAddr: 0x6EE, symBinAddr: 0x22EB, symSize: 0x82 }
+  - { offset: 0xE97DC, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager getColdStartFromTapOnNotification]', symObjAddr: 0x770, symBinAddr: 0x236D, symSize: 0x14 }
+  - { offset: 0xE981B, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager setColdStartFromTapOnNotification:]', symObjAddr: 0x784, symBinAddr: 0x2381, symSize: 0xC }
+  - { offset: 0xE9858, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager setMSubscriptionStatus:]', symObjAddr: 0x790, symBinAddr: 0x238D, symSize: 0x1C }
+  - { offset: 0xE98AC, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager osNotificationSettings]', symObjAddr: 0x7AC, symBinAddr: 0x23A9, symSize: 0x54 }
+  - { offset: 0xE98FF, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager permissionStateChangesObserver]', symObjAddr: 0x800, symBinAddr: 0x23FD, symSize: 0x6B }
+  - { offset: 0xE995E, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager currentPermissionState]', symObjAddr: 0x86B, symBinAddr: 0x2468, symSize: 0xF7 }
+  - { offset: 0xE9A3D, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager lastPermissionState]', symObjAddr: 0x962, symBinAddr: 0x255F, symSize: 0x64 }
+  - { offset: 0xE9A9C, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager pushToken]', symObjAddr: 0x9C6, symBinAddr: 0x25C3, symSize: 0x92 }
+  - { offset: 0xE9B1B, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager startSwizzling]', symObjAddr: 0xA58, symBinAddr: 0x2655, symSize: 0x8E }
+  - { offset: 0xE9BCD, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager registerLifecycleObserver]', symObjAddr: 0xAE6, symBinAddr: 0x26E3, symSize: 0x44 }
+  - { offset: 0xE9C21, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager registerLifecycleObserverAsUIScene]', symObjAddr: 0xB2A, symBinAddr: 0x2727, symSize: 0x85 }
+  - { offset: 0xE9CA9, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager registerLifecycleObserverAsUIApplication]', symObjAddr: 0xBAF, symBinAddr: 0x27AC, symSize: 0x85 }
+  - { offset: 0xE9D31, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager willEnterForeground]', symObjAddr: 0xC34, symBinAddr: 0x2831, symSize: 0x38 }
+  - { offset: 0xE9D86, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager resetLocals]', symObjAddr: 0xC6C, symBinAddr: 0x2869, symSize: 0x48 }
+  - { offset: 0xE9DDA, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager setLastPermissionState:]', symObjAddr: 0xCB4, symBinAddr: 0x28B1, symSize: 0x2D }
+  - { offset: 0xE9E3C, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager permission]', symObjAddr: 0xCE1, symBinAddr: 0x28DE, symSize: 0x45 }
+  - { offset: 0xE9EA0, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager canRequestPermission]', symObjAddr: 0xD26, symBinAddr: 0x2923, symSize: 0x4A }
+  - { offset: 0xE9F04, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager permissionNative]', symObjAddr: 0xD70, symBinAddr: 0x296D, symSize: 0x44 }
+  - { offset: 0xE9F68, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager requestPermission:]', symObjAddr: 0xDB4, symBinAddr: 0x29B1, symSize: 0x10E }
+  - { offset: 0xEA083, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager requestPermission:fallbackToSettings:]', symObjAddr: 0xEC2, symBinAddr: 0x2ABF, symSize: 0x37B }
+  - { offset: 0xEA383, size: 0x8, addend: 0x0, symName: '___63+[OSNotificationsManager requestPermission:fallbackToSettings:]_block_invoke', symObjAddr: 0x123D, symBinAddr: 0x2E3A, symSize: 0x36 }
+  - { offset: 0xEA406, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32b, symObjAddr: 0x1273, symBinAddr: 0x2E70, symSize: 0x18 }
+  - { offset: 0xEA42F, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s, symObjAddr: 0x128B, symBinAddr: 0x2E88, symSize: 0x10 }
+  - { offset: 0xEA45A, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager registerForProvisionalAuthorization:]', symObjAddr: 0x129B, symBinAddr: 0x2E98, symSize: 0x68 }
+  - { offset: 0xEA4FC, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager checkProvisionalAuthorizationStatus]', symObjAddr: 0x1303, symBinAddr: 0x2F00, symSize: 0xBF }
+  - { offset: 0xEA5BA, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager providesAppNotificationSettings]', symObjAddr: 0x13C2, symBinAddr: 0x2FBF, symSize: 0xD }
+  - { offset: 0xEA5EE, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager setProvidesNotificationSettingsView:]', symObjAddr: 0x13CF, symBinAddr: 0x2FCC, symSize: 0xC }
+  - { offset: 0xEA62D, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager presentAppSettings]', symObjAddr: 0x13DB, symBinAddr: 0x2FD8, symSize: 0xFC }
+  - { offset: 0xEA70F, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager clearAll]', symObjAddr: 0x14D7, symBinAddr: 0x30D4, symSize: 0x65 }
+  - { offset: 0xEA78F, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager registerForAPNsToken]', symObjAddr: 0x153C, symBinAddr: 0x3139, symSize: 0x182 }
+  - { offset: 0xEA8D3, size: 0x8, addend: 0x0, symName: '___46+[OSNotificationsManager registerForAPNsToken]_block_invoke', symObjAddr: 0x16BE, symBinAddr: 0x32BB, symSize: 0x45 }
+  - { offset: 0xEA928, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager didRegisterForRemoteNotificationsWithDeviceToken:]', symObjAddr: 0x1703, symBinAddr: 0x3300, symSize: 0x6D }
+  - { offset: 0xEA9D8, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager processRegisteredDeviceToken:]', symObjAddr: 0x1770, symBinAddr: 0x336D, symSize: 0x142 }
+  - { offset: 0xEAB23, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager didFailToRegisterForRemoteNotificationsWithError:]', symObjAddr: 0x18B2, symBinAddr: 0x34AF, symSize: 0x6D }
+  - { offset: 0xEABD3, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager processFailedRemoteNotificationsRegistration:]', symObjAddr: 0x191F, symBinAddr: 0x351C, symSize: 0x12B }
+  - { offset: 0xEAD35, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager sendPushTokenToDelegate]', symObjAddr: 0x1A4A, symBinAddr: 0x3647, symSize: 0xCF }
+  - { offset: 0xEADD5, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager setSubscriptionErrorStatus:]', symObjAddr: 0x1B19, symBinAddr: 0x3716, symSize: 0x8B }
+  - { offset: 0xEAE68, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager addPermissionObserver:]', symObjAddr: 0x1BA4, symBinAddr: 0x37A1, symSize: 0x118 }
+  - { offset: 0xEAF8E, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager removePermissionObserver:]', symObjAddr: 0x1CBC, symBinAddr: 0x38B9, symSize: 0x68 }
+  - { offset: 0xEB030, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager updateNotificationTypes:]', symObjAddr: 0x1D24, symBinAddr: 0x3921, symSize: 0xDA }
+  - { offset: 0xEB11C, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager sendNotificationTypesUpdateToDelegate]', symObjAddr: 0x1DFE, symBinAddr: 0x39FB, symSize: 0xC9 }
+  - { offset: 0xEB1D8, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager getNotificationTypes:]', symObjAddr: 0x1EC7, symBinAddr: 0x3AC4, symSize: 0x1D }
+  - { offset: 0xEB22D, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager getNotificationTypes]', symObjAddr: 0x1EE4, symBinAddr: 0x3AE1, symSize: 0x184 }
+  - { offset: 0xEB386, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager waitingForApnsResponse]', symObjAddr: 0x2068, symBinAddr: 0x3C65, symSize: 0xD }
+  - { offset: 0xEB3BA, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager setWaitingForApnsResponse:]', symObjAddr: 0x2075, symBinAddr: 0x3C72, symSize: 0xC }
+  - { offset: 0xEB3F9, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager clearStatics]', symObjAddr: 0x2081, symBinAddr: 0x3C7E, symSize: 0x43 }
+  - { offset: 0xEB441, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager setLastAppActiveMessageId:]', symObjAddr: 0x20C4, symBinAddr: 0x3CC1, symSize: 0x2D }
+  - { offset: 0xEB4A3, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager setLastnonActiveMessageId:]', symObjAddr: 0x20F1, symBinAddr: 0x3CEE, symSize: 0x2D }
+  - { offset: 0xEB505, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager notificationReceived:wasOpened:]', symObjAddr: 0x211E, symBinAddr: 0x3D1B, symSize: 0x3C0 }
+  - { offset: 0xEB845, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager checkForProcessedDups:lastMessageId:]', symObjAddr: 0x24DE, symBinAddr: 0x40DB, symSize: 0xF7 }
+  - { offset: 0xEB95C, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager willPresentNotificationWithPayload:completion:]', symObjAddr: 0x25D5, symBinAddr: 0x41D2, symSize: 0xB1 }
+  - { offset: 0xEBA74, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager processWillPresentNotificationWithPayload:completion:]', symObjAddr: 0x2686, symBinAddr: 0x4283, symSize: 0x20F }
+  - { offset: 0xEBC82, size: 0x8, addend: 0x0, symName: '___79+[OSNotificationsManager processWillPresentNotificationWithPayload:completion:]_block_invoke', symObjAddr: 0x2895, symBinAddr: 0x4492, symSize: 0x5F }
+  - { offset: 0xEBD5C, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40b, symObjAddr: 0x28F4, symBinAddr: 0x44F1, symSize: 0x31 }
+  - { offset: 0xEBD91, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s, symObjAddr: 0x2925, symBinAddr: 0x4522, symSize: 0x24 }
+  - { offset: 0xEBDC8, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager handleWillShowInForegroundForNotification:completion:]', symObjAddr: 0x2949, symBinAddr: 0x4546, symSize: 0x2E0 }
+  - { offset: 0xEC014, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager handleNotificationOpened:actionType:]', symObjAddr: 0x2C29, symBinAddr: 0x4826, symSize: 0x490 }
+  - { offset: 0xEC447, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager openBringsAppForward:actionID:]', symObjAddr: 0x30B9, symBinAddr: 0x4CB6, symSize: 0x1F0 }
+  - { offset: 0xEC590, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager submitNotificationOpened:]', symObjAddr: 0x32A9, symBinAddr: 0x4EA6, symSize: 0x1E5 }
+  - { offset: 0xEC765, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager launchWebURL:]', symObjAddr: 0x348E, symBinAddr: 0x508B, symSize: 0xAD }
+  - { offset: 0xEC843, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager displayWebView:]', symObjAddr: 0x353B, symBinAddr: 0x5138, symSize: 0x93 }
+  - { offset: 0xEC905, size: 0x8, addend: 0x0, symName: '___41+[OSNotificationsManager displayWebView:]_block_invoke', symObjAddr: 0x35CE, symBinAddr: 0x51CB, symSize: 0x7F }
+  - { offset: 0xEC98F, size: 0x8, addend: 0x0, symName: '___41+[OSNotificationsManager displayWebView:]_block_invoke_2', symObjAddr: 0x364D, symBinAddr: 0x524A, symSize: 0x84 }
+  - { offset: 0xECA65, size: 0x8, addend: 0x0, symName: '___41+[OSNotificationsManager displayWebView:]_block_invoke_3', symObjAddr: 0x36D1, symBinAddr: 0x52CE, symSize: 0x5F }
+  - { offset: 0xECAD6, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s, symObjAddr: 0x3730, symBinAddr: 0x532D, symSize: 0x10 }
+  - { offset: 0xECB0B, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager clearBadgeCount:fromClearAll:]', symObjAddr: 0x3740, symBinAddr: 0x533D, symSize: 0xBE }
+  - { offset: 0xECBEF, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager handleIAMPreview:]', symObjAddr: 0x37FE, symBinAddr: 0x53FB, symSize: 0x123 }
+  - { offset: 0xECD3B, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager handleNotificationActionWithUrl:actionID:]', symObjAddr: 0x3921, symBinAddr: 0x551E, symSize: 0x1E7 }
+  - { offset: 0xECF45, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager fireClickListenersForEvent:]', symObjAddr: 0x3B08, symBinAddr: 0x5705, symSize: 0x175 }
+  - { offset: 0xED02B, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager lastMessageReceived:]', symObjAddr: 0x3C7D, symBinAddr: 0x587A, symSize: 0x2D }
+  - { offset: 0xED08D, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager shouldSuppressURL]', symObjAddr: 0x3CAA, symBinAddr: 0x58A7, symSize: 0x9B }
+  - { offset: 0xED14F, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager addClickListener:]', symObjAddr: 0x3D45, symBinAddr: 0x5942, symSize: 0x9B }
+  - { offset: 0xED218, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager removeClickListener:]', symObjAddr: 0x3DE0, symBinAddr: 0x59DD, symSize: 0x85 }
+  - { offset: 0xED2CD, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager addForegroundLifecycleListener:]', symObjAddr: 0x3E65, symBinAddr: 0x5A62, symSize: 0x85 }
+  - { offset: 0xED382, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager removeForegroundLifecycleListener:]', symObjAddr: 0x3EEA, symBinAddr: 0x5AE7, symSize: 0x85 }
+  - { offset: 0xED437, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager getUnprocessedClickEvents]', symObjAddr: 0x3F6F, symBinAddr: 0x5B6C, symSize: 0x54 }
+  - { offset: 0xED48B, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager addUnprocessedClickEvent:]', symObjAddr: 0x3FC3, symBinAddr: 0x5BC0, symSize: 0x68 }
+  - { offset: 0xED52D, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager fireClickListenersForUnprocessedEvents]', symObjAddr: 0x402B, symBinAddr: 0x5C28, symSize: 0x1A0 }
+  - { offset: 0xED60E, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager didReceiveRemoteNotification:completionHandler:]', symObjAddr: 0x41CB, symBinAddr: 0x5DC8, symSize: 0x9C }
+  - { offset: 0xED729, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager processReceivedRemoteNotification:completionHandler:]', symObjAddr: 0x4267, symBinAddr: 0x5E64, symSize: 0x2BE }
+  - { offset: 0xEDA29, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager addNotificationRequest:completionHandler:]', symObjAddr: 0x4525, symBinAddr: 0x6122, symSize: 0xCC }
+  - { offset: 0xEDB7A, size: 0x8, addend: 0x0, symName: '___67+[OSNotificationsManager addNotificationRequest:completionHandler:]_block_invoke', symObjAddr: 0x45F1, symBinAddr: 0x61EE, symSize: 0xAD }
+  - { offset: 0xEDC7D, size: 0x8, addend: 0x0, symName: '___67+[OSNotificationsManager addNotificationRequest:completionHandler:]_block_invoke_2', symObjAddr: 0x469E, symBinAddr: 0x629B, symSize: 0x6 }
+  - { offset: 0xEDCB3, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager beginBackgroundMediaTask]', symObjAddr: 0x46A4, symBinAddr: 0x62A1, symSize: 0x8C }
+  - { offset: 0xEDD22, size: 0x8, addend: 0x0, symName: '___50+[OSNotificationsManager beginBackgroundMediaTask]_block_invoke', symObjAddr: 0x4730, symBinAddr: 0x632D, symSize: 0x17 }
+  - { offset: 0xEDD70, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager endBackgroundMediaTask]', symObjAddr: 0x4747, symBinAddr: 0x6344, symSize: 0x5D }
+  - { offset: 0xEDDCC, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager prepareUNNotificationRequest:]', symObjAddr: 0x47A4, symBinAddr: 0x63A1, symSize: 0x2DE }
+  - { offset: 0xEE0AC, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager didReceiveNotificationResponse:]', symObjAddr: 0x4A82, symBinAddr: 0x667F, symSize: 0x6D }
+  - { offset: 0xEE15C, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager processNotificationResponse:]', symObjAddr: 0x4AEF, symBinAddr: 0x66EC, symSize: 0x27C }
+  - { offset: 0xEE3AC, size: 0x8, addend: 0x0, symName: '+[OSNotificationsManager setBadgeCount:]', symObjAddr: 0x4D6B, symBinAddr: 0x6968, symSize: 0xD2 }
+  - { offset: 0xEE450, size: 0x8, addend: 0x0, symName: '___40+[OSNotificationsManager setBadgeCount:]_block_invoke', symObjAddr: 0x4E3D, symBinAddr: 0x6A3A, symSize: 0x6E }
+  - { offset: 0xEE4C4, size: 0x8, addend: 0x0, symName: '___40+[OSNotificationsManager setBadgeCount:]_block_invoke_2', symObjAddr: 0x4EAB, symBinAddr: 0x6AA8, symSize: 0x55 }
+  - { offset: 0xEE536, size: 0x8, addend: 0x0, symName: '-[OSNotificationsManager dealloc]', symObjAddr: 0x4F00, symBinAddr: 0x6AFD, symSize: 0x92 }
+  - { offset: 0xEED0B, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationsAppDelegate oneSignalLoadedTagSelector]', symObjAddr: 0x0, symBinAddr: 0x6B8F, symSize: 0x6 }
+  - { offset: 0xEED25, size: 0x8, addend: 0x0, symName: _swizzledClasses, symObjAddr: 0x49B8, symBinAddr: 0x141F0, symSize: 0x0 }
+  - { offset: 0xEED47, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationsAppDelegate oneSignalLoadedTagSelector]', symObjAddr: 0x0, symBinAddr: 0x6B8F, symSize: 0x6 }
+  - { offset: 0xEED76, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationsAppDelegate setOneSignalDelegate:]', symObjAddr: 0x6, symBinAddr: 0x6B95, symSize: 0x17E }
+  - { offset: 0xEEF2D, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationsAppDelegate swizzledClassInHeirarchy:]', symObjAddr: 0x184, symBinAddr: 0x6D13, symSize: 0x176 }
+  - { offset: 0xEF0B3, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationsAppDelegate oneSignalDidRegisterForRemoteNotifications:deviceToken:]', symObjAddr: 0x2FA, symBinAddr: 0x6E89, symSize: 0x11D }
+  - { offset: 0xEF1EB, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationsAppDelegate oneSignalDidFailRegisterForRemoteNotification:error:]', symObjAddr: 0x417, symBinAddr: 0x6FA6, symSize: 0x147 }
+  - { offset: 0xEF333, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationsAppDelegate oneSignalReceiveRemoteNotification:UserInfo:fetchCompletionHandler:]', symObjAddr: 0x55E, symBinAddr: 0x70ED, symSize: 0x2C8 }
+  - { offset: 0xEF5E5, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationsAppDelegate forwardToDepercatedApplication:didReceiveRemoteNotification:]', symObjAddr: 0x826, symBinAddr: 0x73B5, symSize: 0xCA }
+  - { offset: 0xEF70A, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationsAppDelegate traceCall:]', symObjAddr: 0x8F0, symBinAddr: 0x747F, symSize: 0x22 }
+  - { offset: 0xEF8D9, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationSettings getQueue]', symObjAddr: 0x0, symBinAddr: 0x74A1, symSize: 0x28 }
+  - { offset: 0xEF8F5, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationSettings registerForProvisionalAuthorization:]', symObjAddr: 0xB82, symBinAddr: 0x7FA6, symSize: 0x135 }
+  - { offset: 0xEFA8F, size: 0x8, addend: 0x0, symName: _serialQueue, symObjAddr: 0x7980, symBinAddr: 0x141F8, symSize: 0x0 }
+  - { offset: 0xEFB0E, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationSettings getQueue]', symObjAddr: 0x0, symBinAddr: 0x74A1, symSize: 0x28 }
+  - { offset: 0xEFB55, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationSettings init]', symObjAddr: 0x28, symBinAddr: 0x74C9, symSize: 0x53 }
+  - { offset: 0xEFBCF, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationSettings getNotificationPermissionState:]', symObjAddr: 0x7B, symBinAddr: 0x751C, symSize: 0xD6 }
+  - { offset: 0xEFCCC, size: 0x8, addend: 0x0, symName: '___64-[OneSignalNotificationSettings getNotificationPermissionState:]_block_invoke', symObjAddr: 0x151, symBinAddr: 0x75F2, symSize: 0xAC }
+  - { offset: 0xEFD6E, size: 0x8, addend: 0x0, symName: '___64-[OneSignalNotificationSettings getNotificationPermissionState:]_block_invoke_2', symObjAddr: 0x1FD, symBinAddr: 0x769E, symSize: 0x24C }
+  - { offset: 0xF00BA, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationSettings defaultPermissionState]', symObjAddr: 0x49E, symBinAddr: 0x78EA, symSize: 0x85 }
+  - { offset: 0xF0134, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationSettings getNotificationPermissionState]', symObjAddr: 0x523, symBinAddr: 0x796F, symSize: 0x1AE }
+  - { offset: 0xF02DF, size: 0x8, addend: 0x0, symName: ___Block_byref_object_copy_, symObjAddr: 0x6D1, symBinAddr: 0x7B1D, symSize: 0x16 }
+  - { offset: 0xF0304, size: 0x8, addend: 0x0, symName: ___Block_byref_object_dispose_, symObjAddr: 0x6E7, symBinAddr: 0x7B33, symSize: 0x10 }
+  - { offset: 0xF032F, size: 0x8, addend: 0x0, symName: '___63-[OneSignalNotificationSettings getNotificationPermissionState]_block_invoke', symObjAddr: 0x6F7, symBinAddr: 0x7B43, symSize: 0x7D }
+  - { offset: 0xF03C1, size: 0x8, addend: 0x0, symName: '___63-[OneSignalNotificationSettings getNotificationPermissionState]_block_invoke_2', symObjAddr: 0x774, symBinAddr: 0x7BC0, symSize: 0x59 }
+  - { offset: 0xF048D, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40r, symObjAddr: 0x7CD, symBinAddr: 0x7C19, symSize: 0x31 }
+  - { offset: 0xF04C2, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40r, symObjAddr: 0x7FE, symBinAddr: 0x7C4A, symSize: 0x28 }
+  - { offset: 0xF04ED, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s48r, symObjAddr: 0x826, symBinAddr: 0x7C72, symSize: 0x45 }
+  - { offset: 0xF052E, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s48r, symObjAddr: 0x86B, symBinAddr: 0x7CB7, symSize: 0x32 }
+  - { offset: 0xF0565, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationSettings getNotificationTypes]', symObjAddr: 0x89D, symBinAddr: 0x7CE9, symSize: 0x44 }
+  - { offset: 0xF05C8, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationSettings promptForNotifications:]', symObjAddr: 0x8E1, symBinAddr: 0x7D2D, symSize: 0x101 }
+  - { offset: 0xF06E0, size: 0x8, addend: 0x0, symName: '___56-[OneSignalNotificationSettings promptForNotifications:]_block_invoke', symObjAddr: 0x9E2, symBinAddr: 0x7E2E, symSize: 0x7E }
+  - { offset: 0xF0772, size: 0x8, addend: 0x0, symName: '___56-[OneSignalNotificationSettings promptForNotifications:]_block_invoke_2', symObjAddr: 0xA60, symBinAddr: 0x7EAC, symSize: 0xFA }
+  - { offset: 0xF086F, size: 0x8, addend: 0x0, symName: '___69-[OneSignalNotificationSettings registerForProvisionalAuthorization:]_block_invoke', symObjAddr: 0xCB7, symBinAddr: 0x80DB, symSize: 0x84 }
+  - { offset: 0xF090E, size: 0x8, addend: 0x0, symName: '___69-[OneSignalNotificationSettings registerForProvisionalAuthorization:]_block_invoke_2', symObjAddr: 0xD3B, symBinAddr: 0x815F, symSize: 0x7C }
+  - { offset: 0xF09B9, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationSettings useCachedStatus]', symObjAddr: 0xDB7, symBinAddr: 0x81DB, symSize: 0xA }
+  - { offset: 0xF09EE, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationSettings setUseCachedStatus:]', symObjAddr: 0xDC1, symBinAddr: 0x81E5, symSize: 0x9 }
+  - { offset: 0xF10BC, size: 0x8, addend: 0x0, symName: '+[OSUNUserNotificationCenterDelegate sharedInstance]', symObjAddr: 0x0, symBinAddr: 0x81EE, symSize: 0x8D }
+  - { offset: 0xF10D6, size: 0x8, addend: 0x0, symName: _singleInstance, symObjAddr: 0xB328, symBinAddr: 0x14200, symSize: 0x0 }
+  - { offset: 0xF1103, size: 0x8, addend: 0x0, symName: _useCachedUNNotificationSettings, symObjAddr: 0xB330, symBinAddr: 0x14208, symSize: 0x0 }
+  - { offset: 0xF1127, size: 0x8, addend: 0x0, symName: _cachedUNNotificationSettings, symObjAddr: 0xB338, symBinAddr: 0x14210, symSize: 0x0 }
+  - { offset: 0xF1142, size: 0x8, addend: 0x0, symName: _swizzledClasses, symObjAddr: 0xB340, symBinAddr: 0x14218, symSize: 0x0 }
+  - { offset: 0xF115D, size: 0x8, addend: 0x0, symName: _useiOS10_2_workaround, symObjAddr: 0x2998, symBinAddr: 0x14140, symSize: 0x0 }
+  - { offset: 0xF11AA, size: 0x8, addend: 0x0, symName: '+[OSUNUserNotificationCenterDelegate sharedInstance]', symObjAddr: 0x0, symBinAddr: 0x81EE, symSize: 0x8D }
+  - { offset: 0xF1225, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationsUNUserNotificationCenter setup]', symObjAddr: 0x8D, symBinAddr: 0x827B, symSize: 0x34 }
+  - { offset: 0xF126C, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationsUNUserNotificationCenter swizzleSelectors]', symObjAddr: 0xC1, symBinAddr: 0x82AF, symSize: 0xE8 }
+  - { offset: 0xF134C, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationsUNUserNotificationCenter registerDelegate]', symObjAddr: 0x1A9, symBinAddr: 0x8397, symSize: 0xAE }
+  - { offset: 0xF13F7, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationsUNUserNotificationCenter setUseiOS10_2_workaround:]', symObjAddr: 0x257, symBinAddr: 0x8445, symSize: 0xC }
+  - { offset: 0xF1434, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationsUNUserNotificationCenter onesignalRequestAuthorizationWithOptions:completionHandler:]', symObjAddr: 0x263, symBinAddr: 0x8451, symSize: 0x102 }
+  - { offset: 0xF154E, size: 0x8, addend: 0x0, symName: '___109-[OneSignalNotificationsUNUserNotificationCenter onesignalRequestAuthorizationWithOptions:completionHandler:]_block_invoke', symObjAddr: 0x365, symBinAddr: 0x8553, symSize: 0xDD }
+  - { offset: 0xF1664, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationsUNUserNotificationCenter onesignalGetNotificationSettingsWithCompletionHandler:]', symObjAddr: 0x46A, symBinAddr: 0x8630, symSize: 0xC6 }
+  - { offset: 0xF173C, size: 0x8, addend: 0x0, symName: '___104-[OneSignalNotificationsUNUserNotificationCenter onesignalGetNotificationSettingsWithCompletionHandler:]_block_invoke', symObjAddr: 0x530, symBinAddr: 0x86F6, symSize: 0x58 }
+  - { offset: 0xF17EC, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationsUNUserNotificationCenter onesignalSetBadgeCount:withCompletionHandler:]', symObjAddr: 0x588, symBinAddr: 0x874E, symSize: 0x6B }
+  - { offset: 0xF18AB, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationsUNUserNotificationCenter setOneSignalUNDelegate:]', symObjAddr: 0x5F3, symBinAddr: 0x87B9, symSize: 0xE0 }
+  - { offset: 0xF1995, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationsUNUserNotificationCenter swizzledClassInHeirarchy:]', symObjAddr: 0x6D3, symBinAddr: 0x8899, symSize: 0x176 }
+  - { offset: 0xF1B1B, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationsUNUserNotificationCenter swizzleSelectorsOnDelegate:]', symObjAddr: 0x849, symBinAddr: 0x8A0F, symSize: 0x67 }
+  - { offset: 0xF1BA4, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationsUNUserNotificationCenter forwardNotificationWithCenter:notification:OneSignalCenter:completionHandler:]', symObjAddr: 0x8B0, symBinAddr: 0x8A76, symSize: 0x17E }
+  - { offset: 0xF1D78, size: 0x8, addend: 0x0, symName: '___127+[OneSignalNotificationsUNUserNotificationCenter forwardNotificationWithCenter:notification:OneSignalCenter:completionHandler:]_block_invoke', symObjAddr: 0xA2E, symBinAddr: 0x8BF4, symSize: 0x6 }
+  - { offset: 0xF1DA1, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationsUNUserNotificationCenter onesignalUserNotificationCenter:willPresentNotification:withCompletionHandler:]', symObjAddr: 0xA34, symBinAddr: 0x8BFA, symSize: 0x337 }
+  - { offset: 0xF20F1, size: 0x8, addend: 0x0, symName: '___128-[OneSignalNotificationsUNUserNotificationCenter onesignalUserNotificationCenter:willPresentNotification:withCompletionHandler:]_block_invoke', symObjAddr: 0xD6B, symBinAddr: 0x8F31, symSize: 0x2A }
+  - { offset: 0xF21A5, size: 0x8, addend: 0x0, symName: _finishProcessingNotification, symObjAddr: 0xD95, symBinAddr: 0x8F5B, symSize: 0x213 }
+  - { offset: 0xF2438, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s48s56b, symObjAddr: 0xFA8, symBinAddr: 0x916E, symSize: 0x4C }
+  - { offset: 0xF2485, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s48s56s, symObjAddr: 0xFF4, symBinAddr: 0x91BA, symSize: 0x32 }
+  - { offset: 0xF24D4, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationsUNUserNotificationCenter forwardReceivedNotificationResponseWithCenter:didReceiveNotificationResponse:OneSignalCenter:withCompletionHandler:]', symObjAddr: 0x1026, symBinAddr: 0x91EC, symSize: 0x259 }
+  - { offset: 0xF276C, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationsUNUserNotificationCenter onesignalUserNotificationCenter:didReceiveNotificationResponse:withCompletionHandler:]', symObjAddr: 0x127F, symBinAddr: 0x9445, symSize: 0x1A5 }
+  - { offset: 0xF2945, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationsUNUserNotificationCenter isDismissEvent:]', symObjAddr: 0x1424, symBinAddr: 0x95EA, symSize: 0x4F }
+  - { offset: 0xF29B6, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationsUNUserNotificationCenter processiOS10Open:]', symObjAddr: 0x1473, symBinAddr: 0x9639, symSize: 0x1A }
+  - { offset: 0xF2A0C, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationsUNUserNotificationCenter callLegacyAppDeletegateSelector:isTextReply:actionIdentifier:userText:fromPresentNotification:withCompletionHandler:]', symObjAddr: 0x148D, symBinAddr: 0x9653, symSize: 0x565 }
+  - { offset: 0xF2EDB, size: 0x8, addend: 0x0, symName: '___166+[OneSignalNotificationsUNUserNotificationCenter callLegacyAppDeletegateSelector:isTextReply:actionIdentifier:userText:fromPresentNotification:withCompletionHandler:]_block_invoke', symObjAddr: 0x19F2, symBinAddr: 0x9BB8, symSize: 0xD }
+  - { offset: 0xF2F25, size: 0x8, addend: 0x0, symName: '___166+[OneSignalNotificationsUNUserNotificationCenter callLegacyAppDeletegateSelector:isTextReply:actionIdentifier:userText:fromPresentNotification:withCompletionHandler:]_block_invoke.159', symObjAddr: 0x19FF, symBinAddr: 0x9BC5, symSize: 0xD }
+  - { offset: 0xF2F6F, size: 0x8, addend: 0x0, symName: '___166+[OneSignalNotificationsUNUserNotificationCenter callLegacyAppDeletegateSelector:isTextReply:actionIdentifier:userText:fromPresentNotification:withCompletionHandler:]_block_invoke_2', symObjAddr: 0x1A0C, symBinAddr: 0x9BD2, symSize: 0xD }
+  - { offset: 0xF2FC6, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationsUNUserNotificationCenter traceCall:]', symObjAddr: 0x1A19, symBinAddr: 0x9BDF, symSize: 0x22 }
+  - { offset: 0xF3602, size: 0x8, addend: 0x0, symName: _OneSignalNotificationsVersionString, symObjAddr: 0x0, symBinAddr: 0xAF60, symSize: 0x0 }
+  - { offset: 0xF3637, size: 0x8, addend: 0x0, symName: _OneSignalNotificationsVersionNumber, symObjAddr: 0x40, symBinAddr: 0xAFA0, symSize: 0x0 }
 ...

@@ -6,7 +6,7 @@
 	<dict>
 		<key>Headers/OneSignalUser-Swift.h</key>
 		<data>
-		WJ3fS4BMlrFxRJIjVPC/Jt+uXV8=
+		mUGhDiWrz3gSe+2NQ+i6IbMyqDI=
 		</data>
 		<key>Headers/OneSignalUser.h</key>
 		<data>
@@ -18,11 +18,11 @@
 		</data>
 		<key>Modules/OneSignalUser.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
-		sAgdT1GC41Ek46KzgjTEeGQmxNs=
+		48W9y4Jm3foPg4Uz2jtJhL/d+C0=
 		</data>
 		<key>Modules/OneSignalUser.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		ezMOZMUplulqo5A705714emikv4=
+		N8uG9g6CVMqSknUfzxAbYIsEItY=
 		</data>
 		<key>Modules/OneSignalUser.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<data>
@@ -30,15 +30,15 @@
 		</data>
 		<key>Modules/OneSignalUser.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		Y/bunoYPz/byy1Px1qrTT/L/cTI=
+		M5vmmKQKqw33mdszSQaZ36SCAEc=
 		</data>
 		<key>Modules/OneSignalUser.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<data>
-		sAgdT1GC41Ek46KzgjTEeGQmxNs=
+		48W9y4Jm3foPg4Uz2jtJhL/d+C0=
 		</data>
 		<key>Modules/OneSignalUser.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		oBdoF8JYuKYUE3sOMG1VdnE5eWI=
+		Tb4JsrpeM2SiUps3Y2Lien5H7+I=
 		</data>
 		<key>Modules/OneSignalUser.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<data>
@@ -46,7 +46,7 @@
 		</data>
 		<key>Modules/OneSignalUser.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		w/2Nbif3yi0gAB6lyZWqrIUPsPA=
+		RoSR6TravW2pO2qi/4wRqW6YxVk=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -63,7 +63,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			OuAJAvp7yPrQBVHWQzLGriG/M86ALscEKVRDGnnQfIQ=
+			/IfvDfSe0clVf7bmfsbtOJHDnL/QKooP3P0MwJAowLo=
 			</data>
 		</dict>
 		<key>Headers/OneSignalUser.h</key>
@@ -77,14 +77,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			F/pc3cZGB7JaSzYHJBcZqQ4Ugfv3Ada2PcDh5HW2rN0=
+			cDWuqOctKt1q5oTdoJE0F40zQbNoFeqRgQrELl4L/Ms=
 			</data>
 		</dict>
 		<key>Modules/OneSignalUser.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			umLxCNVUm/SYGwaFg//Atv11aQO20cjUmCXeF6MT5Pg=
+			+hEj8IaQK6A1J5hfYZckFuJ04wcvtHGzdnLm96VuGA4=
 			</data>
 		</dict>
 		<key>Modules/OneSignalUser.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
@@ -98,21 +98,21 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			omTvNb/ezBj3qtvxkQosTY40a42dA+vAKEkq/0MHSHE=
+			fFaLR9hi4gPo7CoDDQp4ftn2PhtwcPfjRVXTfRllA8E=
 			</data>
 		</dict>
 		<key>Modules/OneSignalUser.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			F/pc3cZGB7JaSzYHJBcZqQ4Ugfv3Ada2PcDh5HW2rN0=
+			cDWuqOctKt1q5oTdoJE0F40zQbNoFeqRgQrELl4L/Ms=
 			</data>
 		</dict>
 		<key>Modules/OneSignalUser.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			wO47MrY3tN+m3Sqgeepbm+KIwfFG7mUx2taid8VlQjs=
+			ifIAeLQDGQ6CRegS6ZO+X4l4QOswXn393NNTqnq408U=
 			</data>
 		</dict>
 		<key>Modules/OneSignalUser.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
@@ -126,7 +126,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			3ge2A1Buhu2JbQnV+8XFgfmgmo4jg/bE5Shq1xdufeY=
+			E4aBd42+1apa3N/vVPq1hMjbXc/98YSDrUURLihdEGA=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>
