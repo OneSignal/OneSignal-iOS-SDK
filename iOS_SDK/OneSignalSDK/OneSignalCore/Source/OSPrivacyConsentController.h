@@ -26,10 +26,36 @@ THE SOFTWARE.
 */
 
 
+NS_ASSUME_NONNULL_BEGIN
+
+/// A copy of the consent values that stays readable while shared UserDefaults is not, as on a
+/// device that has not been unlocked since boot. OneSignalCore cannot see the storage that holds
+/// the copy, so the app and the notification service extension each install a provider.
+@protocol OSPrivacyConsentStateProvider <NSObject>
+/// YES when the copy holds a requirement from the app's code, remote params or the app's Info.plist.
+- (BOOL)mirroredConsentRequired;
+/// nil when the copy holds no grant.
+- (nullable NSNumber *)mirroredConsentGiven;
+- (void)mirrorConsentRequired:(BOOL)required NS_SWIFT_NAME(mirrorConsentRequired(_:));
+/// Kept apart from the requirement set in code, so removing the Info.plist key takes effect.
+- (void)mirrorInfoPlistConsentRequired:(BOOL)required NS_SWIFT_NAME(mirrorInfoPlistConsentRequired(_:));
+/// nil removes the grant.
+- (void)mirrorConsentGiven:(nullable NSNumber *)given NS_SWIFT_NAME(mirrorConsentGiven(_:));
+@end
+
 @interface OSPrivacyConsentController : NSObject
+@property (class, nonatomic, strong, nullable) id<OSPrivacyConsentStateProvider> stateProvider;
+
 + (void)migrate;
 + (BOOL)requiresUserPrivacyConsent;
 + (void)consentGranted:(BOOL)granted;
-+ (BOOL)shouldLogMissingPrivacyConsentErrorWithMethodName:(NSString *)methodName;
++ (BOOL)shouldLogMissingPrivacyConsentErrorWithMethodName:(nullable NSString *)methodName;
 + (void)setRequiresPrivacyConsent:(BOOL)required;
+/// Stores the requirement without the checks `setRequiresPrivacyConsent:` makes.
++ (void)saveRequiresPrivacyConsent:(BOOL)required;
+/// Copies the Info.plist requirement and the stored values that UserDefaults returns. Call it from
+/// the app only, because the extension has its own Info.plist.
++ (void)copyStoredStateToMirror;
 @end
+
+NS_ASSUME_NONNULL_END

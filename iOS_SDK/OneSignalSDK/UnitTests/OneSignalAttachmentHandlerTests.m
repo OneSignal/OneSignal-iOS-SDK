@@ -95,6 +95,8 @@ static NSString * const OSTestRemoteMediaURL = @"https://media.example/image.jpg
 - (void)clearPrivacyConsent {
     [OneSignalUserDefaults.initShared removeValueForKey:OSUD_REQUIRES_USER_PRIVACY_CONSENT];
     [OneSignalUserDefaults.initShared removeValueForKey:GDPR_CONSENT_GRANTED];
+    [OSPrivacyConsentController.stateProvider mirrorConsentRequired:NO];
+    [OSPrivacyConsentController.stateProvider mirrorConsentGiven:nil];
 }
 
 - (void)removeDownloadedMedia {
@@ -117,6 +119,14 @@ static NSString * const OSTestRemoteMediaURL = @"https://media.example/image.jpg
 
 - (void)testRemoteMediaIsNotDownloadedWhilePrivacyConsentIsMissing {
     [OSPrivacyConsentController setRequiresPrivacyConsent:YES];
+
+    [self addAttachmentsOfANotificationWithRemoteMedia];
+
+    XCTAssertEqualObjects(NSURLSessionOverrider.downloadedItemURLs, @[]);
+}
+
+- (void)testRemoteMediaIsNotDownloadedForARequirementThatOnlyTheMirrorHolds {
+    [OSPrivacyConsentController.stateProvider mirrorConsentRequired:YES];
 
     [self addAttachmentsOfANotificationWithRemoteMedia];
 

@@ -610,8 +610,14 @@ static BOOL ComputeInitialStorageReadable(void) {
         // proceed; otherwise bail (already consumed, or init never deferred).
         void (^recoverIfDeferred)(void) = ^{
             atomic_store(&gProtectedDataAvailable, YES);
+            // Copies what a locked +init could not read, so the extension has it before the next launch.
+            [OSPrivacyConsentController copyStoredStateToMirror];
             BOOL shouldRecover = YES;
             if (!atomic_compare_exchange_strong(&gObserverShouldRecover, &shouldRecover, NO)) {
+                return;
+            }
+            // An init held for privacy consent starts these components itself once consent is given.
+            if (delayedInitializationForPrivacyConsent) {
                 return;
             }
             [OneSignalLog onesignalLog:ONE_S_LL_DEBUG message:@"Device storage became readable; starting deferred OneSignal components"];
@@ -672,6 +678,9 @@ static BOOL ComputeInitialStorageReadable(void) {
     
     [[OSMigrationController new] migrate];
     
+    // Copied first so the consent check below does not read a stale copy.
+    [OSPrivacyConsentController copyStoredStateToMirror];
+
     OSBackgroundTaskManager.taskHandler = [OSBackgroundTaskHandlerImpl new];
 
     [self registerForAPNsToken];
@@ -1039,6 +1048,7 @@ static BOOL ComputeInitialStorageReadable(void) {
 #pragma clang diagnostic ignored "-Wincomplete-implementation"
 @implementation UIApplication (OneSignal)
 + (void)load {
+    [OSPrivacyConsentMirror install];
     [OSDialogInstanceManager setSharedOSDialogInstance:[OneSignalDialogController sharedInstance]];
     [OSNotificationsManager registerLifecycleObserver];
     
