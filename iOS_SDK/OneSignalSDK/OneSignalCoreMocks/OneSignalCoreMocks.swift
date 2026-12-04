@@ -28,9 +28,6 @@ import XCTest
 public class OneSignalCoreMocks: NSObject {
     @objc
     public static func clearUserDefaults() {
-        // Writes out any consent value still waiting for readable storage, so it cannot reach a later test.
-        OSPrivacyConsentController.copyStoredStateToMirror()
-
         if let userDefaults = OneSignalUserDefaults.initStandard().userDefaults {
             let dictionary = userDefaults.dictionaryRepresentation()
             for key in dictionary.keys {
@@ -46,7 +43,8 @@ public class OneSignalCoreMocks: NSObject {
         }
 
         // The copy of the consent values lives outside UserDefaults.
-        OSPrivacyConsentController.stateProvider?.mirrorConsentRequired(nil)
+        OSPrivacyConsentController.stateProvider?.mirrorConsentRequired(false)
+        OSPrivacyConsentController.stateProvider?.mirrorInfoPlistConsentRequired(false)
         OSPrivacyConsentController.stateProvider?.mirrorConsentGiven(nil)
     }
 

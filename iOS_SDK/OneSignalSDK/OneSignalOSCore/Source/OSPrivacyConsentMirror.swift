@@ -39,10 +39,11 @@ public final class OSPrivacyConsentMirror: NSObject, OSPrivacyConsentStateProvid
         }
     }
 
-    /// Replaces the file check in tests. A simulator has no data protection, so the file is always readable there.
-    static var isStoredConsentReadableOverride: (() -> Bool)?
-
-    private static let keys = [OSResilientStorage.keyConsentRequired, OSResilientStorage.keyConsentGiven]
+    private static let keys = [
+        OSResilientStorage.keyConsentRequired,
+        OSResilientStorage.keyConsentRequiredByInfoPlist,
+        OSResilientStorage.keyConsentGiven
+    ]
 
     /// Only the app writes these values, so the app can keep what it last read or wrote.
     /// An extension reads the file every time, because the app may have changed it.
@@ -52,84 +53,40 @@ public final class OSPrivacyConsentMirror: NSObject, OSPrivacyConsentStateProvid
 
     // MARK: - OSPrivacyConsentStateProvider
 
-    public func mirroredConsentRequired() -> NSNumber? {
-        return value(forKey: OSResilientStorage.keyConsentRequired)
+    public func mirroredConsentRequired() -> Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        let values = loadValues()
+        return values[OSResilientStorage.keyConsentRequired] == "1"
+            || values[OSResilientStorage.keyConsentRequiredByInfoPlist] == "1"
     }
 
     public func mirroredConsentGiven() -> NSNumber? {
-        return value(forKey: OSResilientStorage.keyConsentGiven)
-    }
-
-    public func mirrorConsentRequired(_ required: NSNumber?) {
-        setValue(required, forKey: OSResilientStorage.keyConsentRequired)
-    }
-
-    public func mirrorConsentGiven(_ given: NSNumber?) {
-        setValue(given, forKey: OSResilientStorage.keyConsentGiven)
-    }
-
-    public func isStoredConsentReadable() -> Bool {
-        if let override = Self.isStoredConsentReadableOverride {
-            return override()
-        }
-        #if targetEnvironment(macCatalyst)
-        return true
-        #else
-        Self.readableLock.lock()
-        defer { Self.readableLock.unlock() }
-        if Self.hasSeenStoredConsentReadable {
-            return true
-        }
-        guard let url = Self.sharedUserDefaultsFileURL else {
-            return true
-        }
-        Self.hasSeenStoredConsentReadable = Self.isReadable(fileAt: url)
-        return Self.hasSeenStoredConsentReadable
-        #endif
-    }
-
-    // MARK: - Internal
-
-    private static let readableLock = NSLock()
-    /// The file is checked on every consent read until it opens once. A file that has been
-    /// readable stays readable for the life of the process, and the check is too slow to repeat.
-    private static var hasSeenStoredConsentReadable = false
-
-    /// The plist that backs `OneSignalUserDefaults.initShared()`.
-    static let sharedUserDefaultsFileURL: URL? = {
-        let fileManager = FileManager.default
-        let suiteName = OneSignalUserDefaults.appGroupName()
-        let library = fileManager.containerURL(forSecurityApplicationGroupIdentifier: suiteName)?
-            .appendingPathComponent("Library")
-            ?? fileManager.urls(for: .libraryDirectory, in: .userDomainMask).first
-        return library?.appendingPathComponent("Preferences").appendingPathComponent("\(suiteName).plist")
-    }()
-
-    /// A file that does not exist counts as readable, because nothing stored can fail to read.
-    static func isReadable(fileAt url: URL) -> Bool {
-        guard FileManager.default.fileExists(atPath: url.path) else {
-            return true
-        }
-        guard let handle = try? FileHandle(forReadingFrom: url) else {
-            return false
-        }
-        defer { try? handle.close() }
-        return (try? handle.read(upToCount: 1)) != nil
-    }
-
-    private func value(forKey key: String) -> NSNumber? {
         lock.lock()
         defer { lock.unlock() }
-        guard let value = loadValues()[key] else {
+        guard let value = loadValues()[OSResilientStorage.keyConsentGiven] else {
             return nil
         }
         return NSNumber(value: value == "1")
     }
 
-    private func setValue(_ value: NSNumber?, forKey key: String) {
+    public func mirrorConsentRequired(_ required: Bool) {
+        setValue(required ? "1" : nil, forKey: OSResilientStorage.keyConsentRequired)
+    }
+
+    public func mirrorInfoPlistConsentRequired(_ required: Bool) {
+        setValue(required ? "1" : nil, forKey: OSResilientStorage.keyConsentRequiredByInfoPlist)
+    }
+
+    public func mirrorConsentGiven(_ given: NSNumber?) {
+        setValue(given.map { $0.boolValue ? "1" : "0" }, forKey: OSResilientStorage.keyConsentGiven)
+    }
+
+    // MARK: - Internal
+
+    private func setValue(_ newValue: String?, forKey key: String) {
         lock.lock()
         defer { lock.unlock() }
-        let newValue = value.map { $0.boolValue ? "1" : "0" }
         guard loadValues()[key] != newValue else {
             return
         }

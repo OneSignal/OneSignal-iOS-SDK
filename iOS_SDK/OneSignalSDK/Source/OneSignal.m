@@ -91,9 +91,6 @@ static BOOL registeredWithApple = NO;
 
 // Indicates if initialization of the SDK has been delayed until the user gives privacy consent
 static BOOL delayedInitializationForPrivacyConsent = false;
-/// Set when `+init` could not read the stored privacy consent, and cleared by the first
-/// `+onStoredPrivacyConsentReadable` after device storage becomes readable.
-static _Atomic(BOOL) gPrivacyConsentCopyAwaitsReadableStorage = NO;
 
 // If initialization is delayed, this object holds params such as the app ID so that the init()
 // method can be called the moment the user provides privacy consent.
@@ -161,7 +158,6 @@ static OneSignalReceiveReceiptsController* _receiveReceiptsController;
     initDone = false;
     delayedInitializationForPrivacyConsent = false;
     _delayedInitParameters = nil;
-    atomic_store(&gPrivacyConsentCopyAwaitsReadableStorage, NO);
     
     [OSNotificationsManager clearStatics];
     registeredWithApple = false;
@@ -614,10 +610,14 @@ static BOOL ComputeInitialStorageReadable(void) {
         // proceed; otherwise bail (already consumed, or init never deferred).
         void (^recoverIfDeferred)(void) = ^{
             atomic_store(&gProtectedDataAvailable, YES);
-            BOOL didInitialize = [OneSignal onStoredPrivacyConsentReadable];
+            // Copies what a locked +init could not read, so the extension has it before the next launch.
+            [OSPrivacyConsentController copyStoredStateToMirror];
             BOOL shouldRecover = YES;
-            // An init that ran just now found storage readable and started every component itself.
-            if (!atomic_compare_exchange_strong(&gObserverShouldRecover, &shouldRecover, NO) || didInitialize) {
+            if (!atomic_compare_exchange_strong(&gObserverShouldRecover, &shouldRecover, NO)) {
+                return;
+            }
+            // An init held for privacy consent starts these components itself once consent is given.
+            if (delayedInitializationForPrivacyConsent) {
                 return;
             }
             [OneSignalLog onesignalLog:ONE_S_LL_DEBUG message:@"Device storage became readable; starting deferred OneSignal components"];
@@ -678,13 +678,9 @@ static BOOL ComputeInitialStorageReadable(void) {
     
     [[OSMigrationController new] migrate];
     
-    // The copy has to match the stored values before the consent reads below.
-    if ([OSPrivacyConsentController isStoredStateReadable]) {
-        [OSPrivacyConsentController copyStoredStateToMirror];
-    } else {
-        atomic_store(&gPrivacyConsentCopyAwaitsReadableStorage, YES);
-    }
-    
+    // Copied first so the consent check below does not read a stale copy.
+    [OSPrivacyConsentController copyStoredStateToMirror];
+
     OSBackgroundTaskManager.taskHandler = [OSBackgroundTaskHandlerImpl new];
 
     [self registerForAPNsToken];
@@ -862,23 +858,6 @@ static BOOL ComputeInitialStorageReadable(void) {
             [oneSignalInAppMessages performSelector:@selector(onPrivacyConsentGiven)];
         }
     }];
-}
-
-/// Runs when device storage becomes readable. Does nothing unless `+init` ran while the stored
-/// privacy consent could not be read. Returns YES when it completed an init that was delayed
-/// because of that.
-+ (BOOL)onStoredPrivacyConsentReadable {
-    if (!atomic_exchange(&gPrivacyConsentCopyAwaitsReadableStorage, NO))
-        return NO;
-    [OSPrivacyConsentController copyStoredStateToMirror];
-
-    DelayedConsentInitializationParameters *parameters = _delayedInitParameters;
-    if (!delayedInitializationForPrivacyConsent || parameters == nil || [OSPrivacyConsentController requiresUserPrivacyConsent])
-        return NO;
-    delayedInitializationForPrivacyConsent = false;
-    _delayedInitParameters = nil;
-    [self initialize:parameters.appId withLaunchOptions:parameters.launchOptions];
-    return initDone;
 }
 
 + (void)downloadIOSParamsWithAppId:(NSString *)appId {

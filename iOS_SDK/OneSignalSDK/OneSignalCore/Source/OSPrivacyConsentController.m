@@ -36,8 +36,6 @@ THE SOFTWARE.
 @implementation OSPrivacyConsentController
 
 static id<OSPrivacyConsentStateProvider> _stateProvider;
-static NSNumber *_requiredSavedWhileUnreadable;
-static NSNumber *_givenSavedWhileUnreadable;
 
 + (void)migrate {
     [self migrateConsentGranted];
@@ -74,16 +72,11 @@ static NSNumber *_givenSavedWhileUnreadable;
     }
 }
 
-+ (BOOL)isStoredStateReadable {
-    id<OSPrivacyConsentStateProvider> provider = self.stateProvider;
-    return !provider || [provider isStoredConsentReadable];
-}
-
 + (BOOL)isRequiredByInfoPlist {
     return [[[NSBundle mainBundle] objectForInfoDictionaryKey:ONESIGNAL_REQUIRE_PRIVACY_CONSENT] boolValue];
 }
 
-/// nil when shared UserDefaults holds no value, which is also what an unreadable file returns.
+/// nil when shared UserDefaults holds no value, which is also what it returns before first unlock.
 + (NSNumber *)storedBoolForKey:(NSString *)key {
     OneSignalUserDefaults *sharedUserDefaults = OneSignalUserDefaults.initShared;
     if (![sharedUserDefaults keyExists:key])
@@ -99,11 +92,7 @@ static NSNumber *_givenSavedWhileUnreadable;
         return;
 
     if ([self requiresUserPrivacyConsent] && !required) {
-        if ([self consentRequiredValue] == OSPrivacyConsentValueUnknown) {
-            [OneSignalLog onesignalLog:ONE_S_LL_DEBUG message:@"setConsentRequired(false) ignored because the stored privacy consent cannot be read yet"];
-        } else {
-            [OneSignalLog onesignalLog:ONE_S_LL_WARN message:@"Cannot change setConsentRequired() from TRUE to FALSE"];
-        }
+        [OneSignalLog onesignalLog:ONE_S_LL_WARN message:@"Cannot change setConsentRequired() from TRUE to FALSE"];
         return;
     }
     [self saveRequiresPrivacyConsent:required];
@@ -111,55 +100,26 @@ static NSNumber *_givenSavedWhileUnreadable;
 
 + (void)saveRequiresPrivacyConsent:(BOOL)required {
     [OneSignalUserDefaults.initShared saveBoolForKey:OSUD_REQUIRES_USER_PRIVACY_CONSENT withValue:required];
-    [self.stateProvider mirrorConsentRequired:@(required || [self isRequiredByInfoPlist])];
-    if (![self isStoredStateReadable]) {
-        @synchronized (self) {
-            _requiredSavedWhileUnreadable = @(required);
-        }
-    }
-}
-
-+ (OSPrivacyConsentValue)consentRequiredValue {
-    if ([self isRequiredByInfoPlist])
-        return OSPrivacyConsentValueTrue;
-
-    NSNumber *stored = [self storedBoolForKey:OSUD_REQUIRES_USER_PRIVACY_CONSENT];
-    if (stored.boolValue)
-        return OSPrivacyConsentValueTrue;
-
-    // The copy is read even when UserDefaults says NO, because the extension cannot see a
-    // requirement that comes from the app's Info.plist.
-    NSNumber *mirrored = [self.stateProvider mirroredConsentRequired];
-    if (mirrored.boolValue)
-        return OSPrivacyConsentValueTrue;
-
-    if (stored || mirrored)
-        return OSPrivacyConsentValueFalse;
-    return [self isStoredStateReadable] ? OSPrivacyConsentValueNotSet : OSPrivacyConsentValueUnknown;
-}
-
-+ (OSPrivacyConsentValue)consentGivenValue {
-    NSNumber *given = [self storedBoolForKey:GDPR_CONSENT_GRANTED] ?: [self.stateProvider mirroredConsentGiven];
-    if (given)
-        return given.boolValue ? OSPrivacyConsentValueTrue : OSPrivacyConsentValueFalse;
-    return [self isStoredStateReadable] ? OSPrivacyConsentValueNotSet : OSPrivacyConsentValueUnknown;
+    [self.stateProvider mirrorConsentRequired:required];
 }
 
 + (BOOL)requiresUserPrivacyConsent {
-    OSPrivacyConsentValue required = [self consentRequiredValue];
-    if (required == OSPrivacyConsentValueFalse || required == OSPrivacyConsentValueNotSet)
+    id<OSPrivacyConsentStateProvider> provider = self.stateProvider;
+    // The copy is read even when UserDefaults says no, because UserDefaults returns nothing before
+    // first unlock and the extension cannot read the app's Info.plist.
+    BOOL required = [self isRequiredByInfoPlist]
+        || [OneSignalUserDefaults.initShared getSavedBoolForKey:OSUD_REQUIRES_USER_PRIVACY_CONSENT defaultValue:NO]
+        || [provider mirroredConsentRequired];
+    if (!required)
         return false;
-    return [self consentGivenValue] != OSPrivacyConsentValueTrue;
+
+    NSNumber *given = [self storedBoolForKey:GDPR_CONSENT_GRANTED] ?: [provider mirroredConsentGiven];
+    return !given.boolValue;
 }
 
 + (void)consentGranted:(BOOL)granted {
     [OneSignalUserDefaults.initShared saveBoolForKey:GDPR_CONSENT_GRANTED withValue:granted];
     [self.stateProvider mirrorConsentGiven:@(granted)];
-    if (![self isStoredStateReadable]) {
-        @synchronized (self) {
-            _givenSavedWhileUnreadable = @(granted);
-        }
-    }
 }
 
 + (void)copyStoredStateToMirror {
@@ -167,24 +127,14 @@ static NSNumber *_givenSavedWhileUnreadable;
     if (!provider)
         return;
 
-    NSNumber *required;
-    NSNumber *given;
-    @synchronized (self) {
-        required = _requiredSavedWhileUnreadable;
-        given = _givenSavedWhileUnreadable;
-        _requiredSavedWhileUnreadable = nil;
-        _givenSavedWhileUnreadable = nil;
-    }
-    // A value saved while UserDefaults was unreadable may not have reached it.
+    [provider mirrorInfoPlistConsentRequired:[self isRequiredByInfoPlist]];
+    // A key UserDefaults does not return is left alone, since before first unlock it returns none.
+    NSNumber *required = [self storedBoolForKey:OSUD_REQUIRES_USER_PRIVACY_CONSENT];
     if (required)
-        [OneSignalUserDefaults.initShared saveBoolForKey:OSUD_REQUIRES_USER_PRIVACY_CONSENT withValue:required.boolValue];
+        [provider mirrorConsentRequired:required.boolValue];
+    NSNumber *given = [self storedBoolForKey:GDPR_CONSENT_GRANTED];
     if (given)
-        [OneSignalUserDefaults.initShared saveBoolForKey:GDPR_CONSENT_GRANTED withValue:given.boolValue];
-
-    // The requirement is always written, so a later unreadable launch can tell "not required" from "never copied".
-    BOOL isRequired = [self isRequiredByInfoPlist] || [self storedBoolForKey:OSUD_REQUIRES_USER_PRIVACY_CONSENT].boolValue;
-    [provider mirrorConsentRequired:@(isRequired)];
-    [provider mirrorConsentGiven:[self storedBoolForKey:GDPR_CONSENT_GRANTED]];
+        [provider mirrorConsentGiven:given];
 }
 
 + (BOOL)shouldLogMissingPrivacyConsentErrorWithMethodName:(NSString *)methodName {
