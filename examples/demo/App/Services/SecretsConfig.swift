@@ -44,7 +44,9 @@ enum SecretsConfig {
         string(forKey: "ONESIGNAL_APP_ID") ?? defaultAppId
     }
 
-    /// Resolved REST API key, if any. Required for Live Activity update/end.
+    /// Resolved REST API key, if any. Required for Live Activity update/end, and
+    /// for the sample push buttons on any app that requires authentication to
+    /// send push notifications through the API.
     static var apiKey: String? { string(forKey: "ONESIGNAL_API_KEY") }
 
     /// Convenience used by the Live Activity section to disable update/end
