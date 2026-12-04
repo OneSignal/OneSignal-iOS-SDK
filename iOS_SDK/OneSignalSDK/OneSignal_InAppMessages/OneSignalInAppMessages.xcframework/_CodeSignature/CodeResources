@@ -6,7 +6,7 @@
 	<dict>
 		<key>ios-arm64/OneSignalInAppMessages.framework/Headers/OneSignalInAppMessages.h</key>
 		<data>
-		N2AWdkkchPbUNI6mY4qhM795Dmo=
+		v6/rT3+HCIQKIUvUvCUTWd8RLEU=
 		</data>
 		<key>ios-arm64/OneSignalInAppMessages.framework/Info.plist</key>
 		<data>
@@ -18,7 +18,7 @@
 		</data>
 		<key>ios-arm64/OneSignalInAppMessages.framework/OneSignalInAppMessages</key>
 		<data>
-		5hyGHcn4fW1UX/gbCkABDZi72w0=
+		ar5l+M8HFOAIB2TxpNTMbZJc73U=
 		</data>
 		<key>ios-arm64/OneSignalInAppMessages.framework/PrivacyInfo.xcprivacy</key>
 		<data>
@@ -26,7 +26,7 @@
 		</data>
 		<key>ios-arm64/OneSignalInAppMessages.framework/_CodeSignature/CodeResources</key>
 		<data>
-		G/O1fbksqWr69SS/BzSfFsmiKMY=
+		GmYejjVQcOzPtCooQ20iwuVDI+k=
 		</data>
 		<key>ios-arm64/dSYMs/OneSignalInAppMessages.framework.dSYM/Contents/Info.plist</key>
 		<data>
@@ -34,15 +34,15 @@
 		</data>
 		<key>ios-arm64/dSYMs/OneSignalInAppMessages.framework.dSYM/Contents/Resources/DWARF/OneSignalInAppMessages</key>
 		<data>
-		+a7AbMHESglUpZG4qXvSiuWlfnU=
+		jfT/7AozcfDGSfp1bKyC8k5mIyk=
 		</data>
 		<key>ios-arm64/dSYMs/OneSignalInAppMessages.framework.dSYM/Contents/Resources/Relocations/aarch64/OneSignalInAppMessages.yml</key>
 		<data>
-		4tZLbPcUBfNifcZcZNCA0PJr/8M=
+		Hgasqn/pmUtmu24hMY/n1H75t5Y=
 		</data>
 		<key>ios-arm64_x86_64-maccatalyst/OneSignalInAppMessages.framework/Versions/A/Headers/OneSignalInAppMessages.h</key>
 		<data>
-		N2AWdkkchPbUNI6mY4qhM795Dmo=
+		v6/rT3+HCIQKIUvUvCUTWd8RLEU=
 		</data>
 		<key>ios-arm64_x86_64-maccatalyst/OneSignalInAppMessages.framework/Versions/A/Modules/module.modulemap</key>
 		<data>
@@ -50,7 +50,7 @@
 		</data>
 		<key>ios-arm64_x86_64-maccatalyst/OneSignalInAppMessages.framework/Versions/A/OneSignalInAppMessages</key>
 		<data>
-		ONDMw1IzEO2ZUCP+jxmj1IwxncE=
+		lQEn4v8GNU69EYnLjW3vKMX7bJ8=
 		</data>
 		<key>ios-arm64_x86_64-maccatalyst/OneSignalInAppMessages.framework/Versions/A/Resources/Info.plist</key>
 		<data>
@@ -62,7 +62,7 @@
 		</data>
 		<key>ios-arm64_x86_64-maccatalyst/OneSignalInAppMessages.framework/Versions/A/_CodeSignature/CodeResources</key>
 		<data>
-		d9e7X/UTFkiZj332iWtRWrjz/As=
+		BvGNqiMdwK8oakVSehhlso+72UA=
 		</data>
 		<key>ios-arm64_x86_64-maccatalyst/dSYMs/OneSignalInAppMessages.framework.dSYM/Contents/Info.plist</key>
 		<data>
@@ -70,19 +70,19 @@
 		</data>
 		<key>ios-arm64_x86_64-maccatalyst/dSYMs/OneSignalInAppMessages.framework.dSYM/Contents/Resources/DWARF/OneSignalInAppMessages</key>
 		<data>
-		cQ5ekDF0zckws+6pe/6C+61klYo=
+		Ax6Sv61W9M4puuyceNkzPMKBW2A=
 		</data>
 		<key>ios-arm64_x86_64-maccatalyst/dSYMs/OneSignalInAppMessages.framework.dSYM/Contents/Resources/Relocations/aarch64/OneSignalInAppMessages.yml</key>
 		<data>
-		qZcuKBonL/T2B8vfVfHc70jYhkA=
+		85/aqvc9zRFk+XxQ4IOjo9dMxbg=
 		</data>
 		<key>ios-arm64_x86_64-maccatalyst/dSYMs/OneSignalInAppMessages.framework.dSYM/Contents/Resources/Relocations/x86_64/OneSignalInAppMessages.yml</key>
 		<data>
-		yslDH5YT+DPZ0dlyKzp2pXLsaXo=
+		zYO0LyQpaUXXni8M+3g5M+toVtA=
 		</data>
 		<key>ios-arm64_x86_64-simulator/OneSignalInAppMessages.framework/Headers/OneSignalInAppMessages.h</key>
 		<data>
-		N2AWdkkchPbUNI6mY4qhM795Dmo=
+		v6/rT3+HCIQKIUvUvCUTWd8RLEU=
 		</data>
 		<key>ios-arm64_x86_64-simulator/OneSignalInAppMessages.framework/Info.plist</key>
 		<data>
@@ -94,7 +94,7 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/OneSignalInAppMessages.framework/OneSignalInAppMessages</key>
 		<data>
-		kEvmHfTbIx1Q/cKhhN1vfARsAB0=
+		fFAWRYtGioUYhwzDT5zLkE9Lr/A=
 		</data>
 		<key>ios-arm64_x86_64-simulator/OneSignalInAppMessages.framework/PrivacyInfo.xcprivacy</key>
 		<data>
@@ -102,7 +102,7 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/OneSignalInAppMessages.framework/_CodeSignature/CodeResources</key>
 		<data>
-		T6UiQ4QOzu2OMjRDcvNI1C9Ykks=
+		FDhW1/aVjoGilP4rUaNo5QjJmsE=
 		</data>
 		<key>ios-arm64_x86_64-simulator/dSYMs/OneSignalInAppMessages.framework.dSYM/Contents/Info.plist</key>
 		<data>
@@ -110,15 +110,15 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/dSYMs/OneSignalInAppMessages.framework.dSYM/Contents/Resources/DWARF/OneSignalInAppMessages</key>
 		<data>
-		qy4BufolcMBlmLc4NwwTqKdqC/s=
+		gvxBMIYBCMcZtoXAu4HRVTU3B7I=
 		</data>
 		<key>ios-arm64_x86_64-simulator/dSYMs/OneSignalInAppMessages.framework.dSYM/Contents/Resources/Relocations/aarch64/OneSignalInAppMessages.yml</key>
 		<data>
-		SqOn8qbN5HU7bGnPKf3tgOgeZhM=
+		0axB7paULHv3gJocsR7d5L1Mv0A=
 		</data>
 		<key>ios-arm64_x86_64-simulator/dSYMs/OneSignalInAppMessages.framework.dSYM/Contents/Resources/Relocations/x86_64/OneSignalInAppMessages.yml</key>
 		<data>
-		Rsr0vo/R+Gx93DDIC0StZRJ1VWI=
+		vP5dw4SkTKulbUp0Y1d0QaqbUK0=
 		</data>
 	</dict>
 	<key>files2</key>
@@ -127,7 +127,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			SvV0jJvHodO0AB0WtgVFU7m9wxXW2Wflyk4O+TRIPD4=
+			S0ggsU0yh6412nBleT7Chhakbis52NAgbph+/hEr1Bs=
 			</data>
 		</dict>
 		<key>ios-arm64/OneSignalInAppMessages.framework/Info.plist</key>
@@ -148,7 +148,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			sspcTu0sUVcJkMKrj+xpssMpniYYEPSpBf+ueEFC16s=
+			K0DeSyKhmto0EzJYVoTLcUMxdHTW3TkssHijWrahmY4=
 			</data>
 		</dict>
 		<key>ios-arm64/OneSignalInAppMessages.framework/PrivacyInfo.xcprivacy</key>
@@ -162,7 +162,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			eAls3Lop810+buCrENQmLDivEz9m+RzLJqF5qF9SWNE=
+			cXVm4PioIYRAC2CEoUr5m+zEg2DUXqqdQpPrPnhtU9k=
 			</data>
 		</dict>
 		<key>ios-arm64/dSYMs/OneSignalInAppMessages.framework.dSYM/Contents/Info.plist</key>
@@ -176,14 +176,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			HURQlqVymF6ObuvO0MeE7rYNEh2bkOIzXVoDDGY5hRU=
+			SP/6AUhEupWyPyz5PkkO0rDZRoM8zFCW/vKcdzUy0QY=
 			</data>
 		</dict>
 		<key>ios-arm64/dSYMs/OneSignalInAppMessages.framework.dSYM/Contents/Resources/Relocations/aarch64/OneSignalInAppMessages.yml</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			8KQQIBGBeGkBW9NNdOd662RP2NK4r8OjJ9IYqdRd2C8=
+			gMVGxzBxBbFQEI5uzMswNlzeZAlUbDZRuAx/GJsrJsc=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-maccatalyst/OneSignalInAppMessages.framework/Headers</key>
@@ -210,7 +210,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			SvV0jJvHodO0AB0WtgVFU7m9wxXW2Wflyk4O+TRIPD4=
+			S0ggsU0yh6412nBleT7Chhakbis52NAgbph+/hEr1Bs=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-maccatalyst/OneSignalInAppMessages.framework/Versions/A/Modules/module.modulemap</key>
@@ -224,7 +224,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			7nJxyoFjQmmmVIvj64x30T/DGE3Xj6rbcJ26axNGxIk=
+			b8FdjQ1RZtRYRzEVMEE3jZpkGZmd7JERZ+Y7erQMNYk=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-maccatalyst/OneSignalInAppMessages.framework/Versions/A/Resources/Info.plist</key>
@@ -245,7 +245,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			GDKeLdvBqGqK3duNswNispXdOZjuvd0JitCPNg9JLlQ=
+			DgiV/xYXvH1DpxyJWZOLajYGMeRTMFK6uigQNMBqiyk=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-maccatalyst/OneSignalInAppMessages.framework/Versions/Current</key>
@@ -264,28 +264,28 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			OM6SArRL0uuajiFTzDQ6UY1iee2ZFdGiovz0LmCzNzY=
+			aJBYClOTMDelPHaeydg8Sqvx/0pg+ECgsPcGrSzPwC8=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-maccatalyst/dSYMs/OneSignalInAppMessages.framework.dSYM/Contents/Resources/Relocations/aarch64/OneSignalInAppMessages.yml</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			rnFTHmaq9CSL9AxOIRLccIGrctAa6BU6vS6jkYLmoFs=
+			VuJNy0332eIUHwGkZ6K42vzAxPOio1ubQ+eLwMwPRuE=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-maccatalyst/dSYMs/OneSignalInAppMessages.framework.dSYM/Contents/Resources/Relocations/x86_64/OneSignalInAppMessages.yml</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			a/dr+tWV4qVk9mxhqgZypFPFrFixJYAilDbd/udiGcM=
+			SusgINB+b9SjGhZpXTv5Rx8ITQMhwXHXLwVlFxIOFho=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/OneSignalInAppMessages.framework/Headers/OneSignalInAppMessages.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			SvV0jJvHodO0AB0WtgVFU7m9wxXW2Wflyk4O+TRIPD4=
+			S0ggsU0yh6412nBleT7Chhakbis52NAgbph+/hEr1Bs=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/OneSignalInAppMessages.framework/Info.plist</key>
@@ -306,7 +306,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			6LFnNQW2jxdI3Vv31aohq2VtRaUo/gZw00A9YId1aiI=
+			wc4lg6JlmRCBhcZ85hOa4ELIe1BTTYRhTKvPPu20bFY=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/OneSignalInAppMessages.framework/PrivacyInfo.xcprivacy</key>
@@ -320,7 +320,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			/hOpJ4QXc4yKANKDTF6pQo4k4IlcE1tPJFUhcIghnqs=
+			Y1U7hpffyVM+61g3Jp/KRrJ4MEfBdg6HFOag69wp+zI=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/dSYMs/OneSignalInAppMessages.framework.dSYM/Contents/Info.plist</key>
@@ -334,21 +334,21 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			E4u7Rw7EcoWzXV9/wp6Lt2mewOa5DrfmPeSIKCRlDHM=
+			AQaFCPqbLmWeHfuACqFS5YkUSDbOYAal0Ku9NjIUi24=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/dSYMs/OneSignalInAppMessages.framework.dSYM/Contents/Resources/Relocations/aarch64/OneSignalInAppMessages.yml</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			tTv9TyMeppPZFAptGhuD11hSx8TharmaILXl1Ird2Ko=
+			18/cPIKNkorZOvMbzZ0zK0Kroq2JWIC2bd1puV6+taU=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/dSYMs/OneSignalInAppMessages.framework.dSYM/Contents/Resources/Relocations/x86_64/OneSignalInAppMessages.yml</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			gynm4JfwRj/AjCHJ09XtR44gBftLHBhiF9FQHxXpE64=
+			BdrfpN6vOfapVATrRkAA8YAJ4gKL8qrT/JqxVNeY9zk=
 			</data>
 		</dict>
 	</dict>

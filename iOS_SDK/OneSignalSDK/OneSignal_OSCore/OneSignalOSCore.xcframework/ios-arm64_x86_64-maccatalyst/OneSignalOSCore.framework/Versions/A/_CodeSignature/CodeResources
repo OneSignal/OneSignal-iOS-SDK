@@ -19,7 +19,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			F4zfCaVSiNKIotUDsPeCARkr0gS8l7gPpLGpf9EskcU=
+			lhNrlEdqOC+dP7n8PmNrHyx4gKHsAZrkr0HHCp+XtRQ=
 			</data>
 		</dict>
 		<key>Headers/OneSignalOSCore.h</key>
@@ -33,56 +33,56 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			6ur6oQTrC8JWe+P5wxujbBwam8XOH8XfwYcqpHZM5wo=
+			F83ZH36KBgMQrVKASOBI13F4q8ksQVe9SkFJSyypmCQ=
 			</data>
 		</dict>
 		<key>Modules/OneSignalOSCore.swiftmodule/arm64-apple-ios-macabi.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Y888su4otBsloGxpz3r4OfQ3m+Ape3Vuy3MXSo8hnCU=
+			ZOE7dxoMg+F2jtyVVPYj2oid4CEiyuuW1Y3Jx3IDI9A=
 			</data>
 		</dict>
 		<key>Modules/OneSignalOSCore.swiftmodule/arm64-apple-ios-macabi.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			4ovLQz4oqrzdmTaU1h7+A7xblvU40Ck5dHRcjqO/YrA=
+			9k/Hll9B+UPuZ3NBJFg/p3+MdhEW3YC1cerkhrmHD2Y=
 			</data>
 		</dict>
 		<key>Modules/OneSignalOSCore.swiftmodule/arm64-apple-ios-macabi.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			uAnN0zeSmC9p+5B7tXJNVXk93vDy17oFqVQFYIrVvdU=
+			vFC7w1zY0ja4vmDDeABj2aDuVJvUHw2VOtTFHr831UQ=
 			</data>
 		</dict>
 		<key>Modules/OneSignalOSCore.swiftmodule/x86_64-apple-ios-macabi.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			6ur6oQTrC8JWe+P5wxujbBwam8XOH8XfwYcqpHZM5wo=
+			F83ZH36KBgMQrVKASOBI13F4q8ksQVe9SkFJSyypmCQ=
 			</data>
 		</dict>
 		<key>Modules/OneSignalOSCore.swiftmodule/x86_64-apple-ios-macabi.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			YH+w0LXgtm162lHPTwpA81hASjQQtNB4Y6i2BXuuSik=
+			lV8zEl9tTB5BFYDbuc8Y4DG7t+acPnm40s4L38oqvzM=
 			</data>
 		</dict>
 		<key>Modules/OneSignalOSCore.swiftmodule/x86_64-apple-ios-macabi.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			H0fhWwxuTjR7U3qbJTB3VtC+CLjpUB62wb8BTplfqr8=
+			5kbXKzDXB+P+lXA8M8iOQNqkhTUhQy+FNMr5SZgileo=
 			</data>
 		</dict>
 		<key>Modules/OneSignalOSCore.swiftmodule/x86_64-apple-ios-macabi.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			p5tUR4DM7/vCLc/5Gprz2V/Y46kKltKDnQE8NOZ0PY4=
+			IhvvzHMKBimn3uI6BG/OhwwvkPPUly8ei3cxotbR5Ew=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>

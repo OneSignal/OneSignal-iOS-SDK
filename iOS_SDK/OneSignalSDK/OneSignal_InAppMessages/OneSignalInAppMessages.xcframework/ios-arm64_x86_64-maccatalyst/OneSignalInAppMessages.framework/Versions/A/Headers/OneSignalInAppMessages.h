@@ -34,5 +34,6 @@
 + (void)start;
 + (void)getInAppMessagesFromServer:(NSString * _Nullable)subscriptionId;
 + (void)onApplicationDidBecomeActive;
++ (void)onPrivacyConsentGiven;
 + (void)migrate;
 @end

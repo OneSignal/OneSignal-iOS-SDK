@@ -18,7 +18,7 @@
 		</data>
 		<key>Modules/OneSignalLiveActivities.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
-		u5lQvRLltN3BaQU2fpJSszJI5z0=
+		jFyLktWqN23OsX1R4BwaKVGIwzI=
 		</data>
 		<key>Modules/OneSignalLiveActivities.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
@@ -34,7 +34,7 @@
 		</data>
 		<key>Modules/OneSignalLiveActivities.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<data>
-		u5lQvRLltN3BaQU2fpJSszJI5z0=
+		jFyLktWqN23OsX1R4BwaKVGIwzI=
 		</data>
 		<key>Modules/OneSignalLiveActivities.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
@@ -77,7 +77,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			bGvU7reRfdsN0duz0j/HMisFF87IQMNOPHnTW+qpCv4=
+			bsRcBdTGrftviuU07XQ4j4iG7X/kX6NWkE693oAzlJo=
 			</data>
 		</dict>
 		<key>Modules/OneSignalLiveActivities.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
@@ -105,7 +105,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			bGvU7reRfdsN0duz0j/HMisFF87IQMNOPHnTW+qpCv4=
+			bsRcBdTGrftviuU07XQ4j4iG7X/kX6NWkE693oAzlJo=
 			</data>
 		</dict>
 		<key>Modules/OneSignalLiveActivities.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>

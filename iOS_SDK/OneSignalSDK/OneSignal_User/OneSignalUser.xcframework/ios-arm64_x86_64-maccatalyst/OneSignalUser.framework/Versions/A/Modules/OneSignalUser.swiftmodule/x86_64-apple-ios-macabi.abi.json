@@ -1682,29 +1682,6 @@
           },
           {
             "kind": "Function",
-            "name": "startNewSession",
-            "printedName": "startNewSession()",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Void",
-                "printedName": "()"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "c:@CM@OneSignalUser@objc(cs)OneSignalUserManagerImpl(im)startNewSession",
-            "mangledName": "$s13OneSignalUser0abC11ManagerImplC15startNewSessionyyF",
-            "moduleName": "OneSignalUser",
-            "declAttributes": [
-              "Dynamic",
-              "AccessControl",
-              "ObjC"
-            ],
-            "isFromExtension": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
-            "kind": "Function",
             "name": "sendSessionTime",
             "printedName": "sendSessionTime(_:)",
             "children": [
@@ -2899,6 +2876,175 @@
           },
           {
             "kind": "Function",
+            "name": "startNewSession",
+            "printedName": "startNewSession()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@CM@OneSignalUser@objc(cs)OneSignalUserManagerImpl(im)startNewSession",
+            "mangledName": "$s13OneSignalUser0abC11ManagerImplC15startNewSessionyyF",
+            "moduleName": "OneSignalUser",
+            "declAttributes": [
+              "Dynamic",
+              "AccessControl",
+              "ObjC"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Var",
+            "name": "sessionCurrentUser",
+            "printedName": "sessionCurrentUser",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OSSessionUser",
+                "printedName": "OneSignalOSCore.OSSessionUser",
+                "usr": "s:15OneSignalOSCore13OSSessionUserV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:13OneSignalUser0abC11ManagerImplC014sessionCurrentC00aB6OSCore09OSSessionC0Vvp",
+            "mangledName": "$s13OneSignalUser0abC11ManagerImplC014sessionCurrentC00aB6OSCore09OSSessionC0Vvp",
+            "moduleName": "OneSignalUser",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OSSessionUser",
+                    "printedName": "OneSignalOSCore.OSSessionUser",
+                    "usr": "s:15OneSignalOSCore13OSSessionUserV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:13OneSignalUser0abC11ManagerImplC014sessionCurrentC00aB6OSCore09OSSessionC0Vvg",
+                "mangledName": "$s13OneSignalUser0abC11ManagerImplC014sessionCurrentC00aB6OSCore09OSSessionC0Vvg",
+                "moduleName": "OneSignalUser",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "sessionOnesignalId",
+            "printedName": "sessionOnesignalId(identityModelId:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:13OneSignalUser0abC11ManagerImplC18sessionOnesignalId013identityModelH0SSSgSS_tF",
+            "mangledName": "$s13OneSignalUser0abC11ManagerImplC18sessionOnesignalId013identityModelH0SSSgSS_tF",
+            "moduleName": "OneSignalUser",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "sessionHeartbeat",
+            "printedName": "sessionHeartbeat(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "OSSessionRecord",
+                "printedName": "OneSignalOSCore.OSSessionRecord",
+                "usr": "s:15OneSignalOSCore15OSSessionRecordV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:13OneSignalUser0abC11ManagerImplC16sessionHeartbeatyy0aB6OSCore15OSSessionRecordVF",
+            "mangledName": "$s13OneSignalUser0abC11ManagerImplC16sessionHeartbeatyy0aB6OSCore15OSSessionRecordVF",
+            "moduleName": "OneSignalUser",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "sessionFirstFocused",
+            "printedName": "sessionFirstFocused(_:directAttributionId:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "OSSessionRecord",
+                "printedName": "OneSignalOSCore.OSSessionRecord",
+                "usr": "s:15OneSignalOSCore15OSSessionRecordV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:13OneSignalUser0abC11ManagerImplC19sessionFirstFocused_19directAttributionIdy0aB6OSCore15OSSessionRecordV_SSSgtF",
+            "mangledName": "$s13OneSignalUser0abC11ManagerImplC19sessionFirstFocused_19directAttributionIdy0aB6OSCore15OSSessionRecordV_SSSgtF",
+            "moduleName": "OneSignalUser",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
             "name": "onFocus",
             "printedName": "onFocus()",
             "children": [
@@ -2972,6 +3118,13 @@
             "printedName": "_KeyValueCodingAndObservingPublishing",
             "usr": "s:10Foundation37_KeyValueCodingAndObservingPublishingP",
             "mangledName": "$s10Foundation37_KeyValueCodingAndObservingPublishingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "OSSessionUserProvider",
+            "printedName": "OSSessionUserProvider",
+            "usr": "s:15OneSignalOSCore21OSSessionUserProviderP",
+            "mangledName": "$s15OneSignalOSCore21OSSessionUserProviderP"
           },
           {
             "kind": "Conformance",
@@ -3246,6 +3399,54 @@
         "kind": "Import",
         "name": "OneSignalCore",
         "printedName": "OneSignalCore",
+        "declKind": "Import",
+        "moduleName": "OneSignalUser"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "OneSignalUser",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "OneSignalCore",
+        "printedName": "OneSignalCore",
+        "declKind": "Import",
+        "moduleName": "OneSignalUser"
+      },
+      {
+        "kind": "Import",
+        "name": "OneSignalOSCore",
+        "printedName": "OneSignalOSCore",
+        "declKind": "Import",
+        "moduleName": "OneSignalUser"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "OneSignalUser",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "OneSignalCore",
+        "printedName": "OneSignalCore",
+        "declKind": "Import",
+        "moduleName": "OneSignalUser"
+      },
+      {
+        "kind": "Import",
+        "name": "OneSignalOSCore",
+        "printedName": "OneSignalOSCore",
         "declKind": "Import",
         "moduleName": "OneSignalUser"
       },
@@ -5154,6 +5355,23 @@
       },
       {
         "kind": "Import",
+        "name": "OneSignalCore",
+        "printedName": "OneSignalCore",
+        "declKind": "Import",
+        "moduleName": "OneSignalUser",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "OneSignalOSCore",
+        "printedName": "OneSignalOSCore",
+        "declKind": "Import",
+        "moduleName": "OneSignalUser"
+      },
+      {
+        "kind": "Import",
         "name": "OneSignalNotifications",
         "printedName": "OneSignalNotifications",
         "declKind": "Import",
@@ -5958,21 +6176,21 @@
     {
       "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/OneSignalUserManagerImpl.swift",
       "kind": "BooleanLiteral",
-      "offset": 34824,
+      "offset": 34582,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/OneSignalUserManagerImpl.swift",
       "kind": "StringLiteral",
-      "offset": 36625,
+      "offset": 36383,
       "length": 12,
       "value": "\"externalId\""
     },
     {
       "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/OneSignalUserManagerImpl.swift",
       "kind": "StringLiteral",
-      "offset": 36857,
+      "offset": 36615,
       "length": 13,
       "value": "\"onesignalId\""
     },
@@ -6250,6 +6468,174 @@
       "value": "\"OneSignal.OSCustomEventsExecutor\""
     },
     {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/Executors\/OSSessionOperationExecutor.swift",
+      "kind": "IntegerLiteral",
+      "offset": 1654,
+      "length": 3,
+      "value": "100"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/Executors\/OSSessionOperationExecutor.swift",
+      "kind": "IntegerLiteral",
+      "offset": 1794,
+      "length": 1,
+      "value": "3"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/Executors\/OSSessionOperationExecutor.swift",
+      "kind": "Array",
+      "offset": 1924,
+      "length": 2,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/Executors\/OSSessionOperationExecutor.swift",
+      "kind": "Array",
+      "offset": 1978,
+      "length": 2,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/Executors\/OSSessionOperationExecutor.swift",
+      "kind": "Array",
+      "offset": 2230,
+      "length": 2,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/Executors\/OSSessionOperationExecutor.swift",
+      "kind": "StringLiteral",
+      "offset": 2578,
+      "length": 38,
+      "value": "\"OneSignal.OSSessionOperationExecutor\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/Executors\/OSSessionOperationExecutor.swift",
+      "kind": "BooleanLiteral",
+      "offset": 15193,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/Requests\/OSSessionRequests.swift",
+      "kind": "StringLiteral",
+      "offset": 1475,
+      "length": 8,
+      "value": "\"app_id\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/Requests\/OSSessionRequests.swift",
+      "kind": "StringLiteral",
+      "offset": 1511,
+      "length": 12,
+      "value": "\"start_time\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/Requests\/OSSessionRequests.swift",
+      "kind": "StringLiteral",
+      "offset": 1561,
+      "length": 23,
+      "value": "\"direct_attribution_id\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/Requests\/OSSessionRequests.swift",
+      "kind": "StringLiteral",
+      "offset": 1617,
+      "length": 17,
+      "value": "\"active_duration\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/Requests\/OSSessionRequests.swift",
+      "kind": "StringLiteral",
+      "offset": 1660,
+      "length": 10,
+      "value": "\"end_time\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/Requests\/OSSessionRequests.swift",
+      "kind": "StringLiteral",
+      "offset": 1700,
+      "length": 14,
+      "value": "\"onesignal_id\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/Requests\/OSSessionRequests.swift",
+      "kind": "StringLiteral",
+      "offset": 1747,
+      "length": 17,
+      "value": "\"subscription_id\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/Requests\/OSSessionRequests.swift",
+      "kind": "BooleanLiteral",
+      "offset": 2962,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/Requests\/OSSessionRequests.swift",
+      "kind": "IntegerLiteral",
+      "offset": 3421,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/Requests\/OSSessionRequests.swift",
+      "kind": "StringLiteral",
+      "offset": 3553,
+      "length": 56,
+      "value": "\"<OSRequestCreateSession for session \""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/Requests\/OSSessionRequests.swift",
+      "kind": "StringLiteral",
+      "offset": 3607,
+      "length": 1,
+      "value": "\">\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/Requests\/OSSessionRequests.swift",
+      "kind": "BooleanLiteral",
+      "offset": 7645,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/Requests\/OSSessionRequests.swift",
+      "kind": "StringLiteral",
+      "offset": 8498,
+      "length": 80,
+      "value": "\"<OSRequestUpdateSession \""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/Requests\/OSSessionRequests.swift",
+      "kind": "StringLiteral",
+      "offset": 8533,
+      "length": 8,
+      "value": "\"ending\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/Requests\/OSSessionRequests.swift",
+      "kind": "StringLiteral",
+      "offset": 8544,
+      "length": 5,
+      "value": "\"for\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/Requests\/OSSessionRequests.swift",
+      "kind": "StringLiteral",
+      "offset": 8550,
+      "length": 7,
+      "value": "\" session \""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/Requests\/OSSessionRequests.swift",
+      "kind": "StringLiteral",
+      "offset": 8576,
+      "length": 1,
+      "value": "\">\""
+    },
+    {
       "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/Requests\/OSRequestIdentifyUser.swift",
       "kind": "BooleanLiteral",
       "offset": 1998,
@@ -6308,21 +6694,21 @@
     {
       "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/Executors\/OSUserExecutor.swift",
       "kind": "BooleanLiteral",
-      "offset": 17366,
+      "offset": 17365,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/Executors\/OSUserExecutor.swift",
       "kind": "BooleanLiteral",
-      "offset": 37252,
+      "offset": 37536,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/Executors\/OSUserExecutor.swift",
       "kind": "BooleanLiteral",
-      "offset": 42098,
+      "offset": 42702,
       "length": 5,
       "value": "false"
     },
@@ -6469,7 +6855,7 @@
     {
       "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/OSSubscriptionModel.swift",
       "kind": "BooleanLiteral",
-      "offset": 34151,
+      "offset": 34257,
       "length": 4,
       "value": "true"
     },
@@ -6504,21 +6890,21 @@
     {
       "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/Executors\/OSSubscriptionOperationExecutor.swift",
       "kind": "Array",
-      "offset": 1784,
+      "offset": 1776,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/Executors\/OSSubscriptionOperationExecutor.swift",
       "kind": "Dictionary",
-      "offset": 1855,
+      "offset": 1883,
       "length": 3,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/Executors\/OSSubscriptionOperationExecutor.swift",
       "kind": "StringLiteral",
-      "offset": 2174,
+      "offset": 2194,
       "length": 43,
       "value": "\"OneSignal.OSSubscriptionOperationExecutor\""
     },
@@ -6729,6 +7115,34 @@
       "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/OSRequestAging.swift",
       "kind": "IntegerLiteral",
       "offset": 1758,
+      "length": 2,
+      "value": "30"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/OSRequestAging.swift",
+      "kind": "IntegerLiteral",
+      "offset": 1824,
+      "length": 2,
+      "value": "60"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/OSRequestAging.swift",
+      "kind": "IntegerLiteral",
+      "offset": 1829,
+      "length": 2,
+      "value": "60"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/OSRequestAging.swift",
+      "kind": "IntegerLiteral",
+      "offset": 1834,
+      "length": 2,
+      "value": "24"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalUser\/Source\/OSRequestAging.swift",
+      "kind": "IntegerLiteral",
+      "offset": 1839,
       "length": 2,
       "value": "30"
     }

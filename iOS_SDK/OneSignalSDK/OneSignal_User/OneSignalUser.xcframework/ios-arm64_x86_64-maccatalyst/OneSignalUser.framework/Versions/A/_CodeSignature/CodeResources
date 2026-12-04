@@ -19,7 +19,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			OuAJAvp7yPrQBVHWQzLGriG/M86ALscEKVRDGnnQfIQ=
+			/IfvDfSe0clVf7bmfsbtOJHDnL/QKooP3P0MwJAowLo=
 			</data>
 		</dict>
 		<key>Headers/OneSignalUser.h</key>
@@ -33,14 +33,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			F/pc3cZGB7JaSzYHJBcZqQ4Ugfv3Ada2PcDh5HW2rN0=
+			cDWuqOctKt1q5oTdoJE0F40zQbNoFeqRgQrELl4L/Ms=
 			</data>
 		</dict>
 		<key>Modules/OneSignalUser.swiftmodule/arm64-apple-ios-macabi.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			xwhmuaw6lRd/cMZZgjFENc4hBLaHAuw337vuEKmHVDo=
+			xtOoPlLjgLEnpIlDRhDKXhiY1Wx8vWddVPzRkueNY1A=
 			</data>
 		</dict>
 		<key>Modules/OneSignalUser.swiftmodule/arm64-apple-ios-macabi.swiftdoc</key>
@@ -54,21 +54,21 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			4PtkENVhyjjPKkqnS/r8b2FTXV6AM1eogbuaEYa0noI=
+			QHavhf4HHHNqBsVotDD2Ix+dmEK/nZtvmFL57cu2lc8=
 			</data>
 		</dict>
 		<key>Modules/OneSignalUser.swiftmodule/x86_64-apple-ios-macabi.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			F/pc3cZGB7JaSzYHJBcZqQ4Ugfv3Ada2PcDh5HW2rN0=
+			cDWuqOctKt1q5oTdoJE0F40zQbNoFeqRgQrELl4L/Ms=
 			</data>
 		</dict>
 		<key>Modules/OneSignalUser.swiftmodule/x86_64-apple-ios-macabi.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ofXWy6wZ/x1sikIdroiD3YoOa7gmz3Iy+xWbNA0qGXs=
+			LVHGrWTyCkKU3SvrrV18f55hOlExqq2STvWpJhS1Nq8=
 			</data>
 		</dict>
 		<key>Modules/OneSignalUser.swiftmodule/x86_64-apple-ios-macabi.swiftdoc</key>
@@ -82,7 +82,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			dGOXCWP3g35sc3vwk7tmhYRlx9YxXjowsT0lq8dV3hk=
+			w8EnmAL5CdbL/JuukUeqzSZy0raYPgSRPPg6GsRIlyA=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>
