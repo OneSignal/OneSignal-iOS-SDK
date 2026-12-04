@@ -127,7 +127,8 @@
 }
 
 - (void)clearMirroredPrivacyConsent {
-    [OSPrivacyConsentController.stateProvider mirrorConsentRequired:nil];
+    [OSPrivacyConsentController.stateProvider mirrorConsentRequired:NO];
+    [OSPrivacyConsentController.stateProvider mirrorInfoPlistConsentRequired:NO];
     [OSPrivacyConsentController.stateProvider mirrorConsentGiven:nil];
 }
 
@@ -277,9 +278,9 @@
     XCTAssertFalse([OneSignalUserDefaults.initShared keyExists:OSUD_CACHED_RECEIVED_NOTIFICATION_IDS]);
 }
 
-/// The extension cannot see a requirement that comes from the app's Info.plist, so the app's copy is its only source.
-- (void)testRecordsNothingForARequirementThatOnlyTheMirrorHolds {
-    [OSPrivacyConsentController.stateProvider mirrorConsentRequired:@YES];
+/// The extension reads its own Info.plist, so the app's requirement reaches it only through the copy.
+- (void)testRecordsNothingForAnInfoPlistRequirementThatOnlyTheMirrorHolds {
+    [OSPrivacyConsentController.stateProvider mirrorInfoPlistConsentRequired:YES];
     NSString *notificationId = NSUUID.UUID.UUIDString;
 
     [self receiveNotificationWithId:notificationId];
@@ -290,7 +291,7 @@
 }
 
 - (void)testAGrantInTheMirrorLiftsARequirementInTheMirror {
-    [OSPrivacyConsentController.stateProvider mirrorConsentRequired:@YES];
+    [OSPrivacyConsentController.stateProvider mirrorConsentRequired:YES];
     [OSPrivacyConsentController.stateProvider mirrorConsentGiven:@YES];
     NSString *notificationId = NSUUID.UUID.UUIDString;
 

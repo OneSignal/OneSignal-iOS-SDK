@@ -100,7 +100,7 @@
 - (void)clearPrivacyConsent {
     [OneSignalUserDefaults.initShared removeValueForKey:OSUD_REQUIRES_USER_PRIVACY_CONSENT];
     [OneSignalUserDefaults.initShared removeValueForKey:GDPR_CONSENT_GRANTED];
-    [OSPrivacyConsentController.stateProvider mirrorConsentRequired:nil];
+    [OSPrivacyConsentController.stateProvider mirrorConsentRequired:NO];
     [OSPrivacyConsentController.stateProvider mirrorConsentGiven:nil];
 }
 
@@ -126,7 +126,7 @@
 /// The delivery report from the notification service extension goes through this client.
 - (void)testRequestIsRefusedForARequirementThatOnlyTheMirrorHolds {
     XCTAssertNotNil(OSPrivacyConsentController.stateProvider);
-    [OSPrivacyConsentController.stateProvider mirrorConsentRequired:@YES];
+    [OSPrivacyConsentController.stateProvider mirrorConsentRequired:YES];
 
     OneSignalClientError *failure = [self failureOfGetRequest];
 
@@ -147,31 +147,31 @@
 @end
 
 @interface OSFakePrivacyConsentStateProvider : NSObject <OSPrivacyConsentStateProvider>
-@property (nonatomic, nullable) NSNumber *required;
+@property (nonatomic) BOOL required;
+@property (nonatomic) BOOL infoPlistRequired;
 @property (nonatomic, nullable) NSNumber *given;
-@property (nonatomic) BOOL readable;
 @end
 
 @implementation OSFakePrivacyConsentStateProvider
 
-- (NSNumber *)mirroredConsentRequired {
-    return self.required;
+- (BOOL)mirroredConsentRequired {
+    return self.required || self.infoPlistRequired;
 }
 
 - (NSNumber *)mirroredConsentGiven {
     return self.given;
 }
 
-- (void)mirrorConsentRequired:(NSNumber *)required {
+- (void)mirrorConsentRequired:(BOOL)required {
     self.required = required;
+}
+
+- (void)mirrorInfoPlistConsentRequired:(BOOL)required {
+    self.infoPlistRequired = required;
 }
 
 - (void)mirrorConsentGiven:(NSNumber *)given {
     self.given = given;
-}
-
-- (BOOL)isStoredConsentReadable {
-    return self.readable;
 }
 
 @end
@@ -192,9 +192,8 @@ static BOOL OSInfoPlistRequiresPrivacyConsent = NO;
 @end
 
 /*
- One test per row of the privacy consent decision table.
- An unreadable shared UserDefaults returns nothing for every key, so these tests model it as
- empty UserDefaults with a provider that reports the stored values as unreadable.
+ Before first unlock shared UserDefaults returns nothing for every key, so these tests model a
+ locked device, and the extension, with empty UserDefaults and values held only by the copy.
  */
 @interface OSPrivacyConsentStateTests : XCTestCase
 @end
@@ -217,14 +216,10 @@ static BOOL OSInfoPlistRequiresPrivacyConsent = NO;
     [self clearStoredPrivacyConsent];
     _installedProvider = OSPrivacyConsentController.stateProvider;
     _mirror = [OSFakePrivacyConsentStateProvider new];
-    _mirror.readable = YES;
     OSPrivacyConsentController.stateProvider = _mirror;
 }
 
 - (void)tearDown {
-    // Leaves nothing waiting to be written to UserDefaults by a later copy.
-    _mirror.readable = YES;
-    [OSPrivacyConsentController copyStoredStateToMirror];
     OSPrivacyConsentController.stateProvider = _installedProvider;
     [self clearStoredPrivacyConsent];
     OSInfoPlistRequiresPrivacyConsent = NO;
@@ -249,30 +244,22 @@ static BOOL OSInfoPlistRequiresPrivacyConsent = NO;
     return [OneSignalUserDefaults.initShared getSavedObjectForKey:OSUD_REQUIRES_USER_PRIVACY_CONSENT defaultValue:nil];
 }
 
-- (NSNumber *)storedGiven {
-    return [OneSignalUserDefaults.initShared getSavedObjectForKey:GDPR_CONSENT_GRANTED defaultValue:nil];
-}
+#pragma mark UserDefaults
 
-#pragma mark Readable storage
-
-- (void)testNothingStoredAndReadableMeansNotRequired {
+- (void)testNothingStoredMeansNotRequired {
     XCTAssertFalse([OSPrivacyConsentController requiresUserPrivacyConsent]);
-    XCTAssertEqual([OSPrivacyConsentController consentRequiredValue], OSPrivacyConsentValueNotSet);
-    XCTAssertEqual([OSPrivacyConsentController consentGivenValue], OSPrivacyConsentValueNotSet);
 }
 
 - (void)testNothingStoredAndNoProviderMeansNotRequired {
     OSPrivacyConsentController.stateProvider = nil;
 
     XCTAssertFalse([OSPrivacyConsentController requiresUserPrivacyConsent]);
-    XCTAssertEqual([OSPrivacyConsentController consentRequiredValue], OSPrivacyConsentValueNotSet);
 }
 
 - (void)testStoredRequirementWithNoAnswerIsMissing {
     [self storeRequired:YES];
 
     XCTAssertTrue([OSPrivacyConsentController requiresUserPrivacyConsent]);
-    XCTAssertEqual([OSPrivacyConsentController consentGivenValue], OSPrivacyConsentValueNotSet);
 }
 
 - (void)testStoredRequirementWithStoredGrantIsNotMissing {
@@ -280,15 +267,13 @@ static BOOL OSInfoPlistRequiresPrivacyConsent = NO;
     [self storeGiven:YES];
 
     XCTAssertFalse([OSPrivacyConsentController requiresUserPrivacyConsent]);
-    XCTAssertEqual([OSPrivacyConsentController consentGivenValue], OSPrivacyConsentValueTrue);
 }
 
-- (void)testStoredRefusalIsMissingAndReadsAsFalse {
+- (void)testStoredRefusalIsMissing {
     [self storeRequired:YES];
     [self storeGiven:NO];
 
     XCTAssertTrue([OSPrivacyConsentController requiresUserPrivacyConsent]);
-    XCTAssertEqual([OSPrivacyConsentController consentGivenValue], OSPrivacyConsentValueFalse);
 }
 
 - (void)testStoredRefusalWinsOverAGrantInTheMirror {
@@ -307,86 +292,52 @@ static BOOL OSInfoPlistRequiresPrivacyConsent = NO;
     XCTAssertFalse([OSPrivacyConsentController requiresUserPrivacyConsent]);
 }
 
-#pragma mark The extension, which cannot see the app's Info.plist
+#pragma mark Values only the copy holds
 
 - (void)testRequirementOnlyInTheMirrorIsMissing {
-    _mirror.required = @YES;
+    _mirror.required = YES;
 
     XCTAssertTrue([OSPrivacyConsentController requiresUserPrivacyConsent]);
-    XCTAssertEqual([OSPrivacyConsentController consentRequiredValue], OSPrivacyConsentValueTrue);
+}
+
+/// The extension reads its own Info.plist, so the copy is where it finds the app's.
+- (void)testInfoPlistRequirementOnlyInTheMirrorIsMissing {
+    _mirror.infoPlistRequired = YES;
+
+    XCTAssertTrue([OSPrivacyConsentController requiresUserPrivacyConsent]);
 }
 
 - (void)testRequirementInTheMirrorWinsOverAStoredFalse {
     [self storeRequired:NO];
-    _mirror.required = @YES;
+    _mirror.required = YES;
 
     XCTAssertTrue([OSPrivacyConsentController requiresUserPrivacyConsent]);
 }
 
 - (void)testRequirementOnlyInTheMirrorWithStoredGrantIsNotMissing {
-    _mirror.required = @YES;
+    _mirror.required = YES;
     [self storeGiven:YES];
 
     XCTAssertFalse([OSPrivacyConsentController requiresUserPrivacyConsent]);
 }
 
-#pragma mark Unreadable storage
-
-- (void)testUnreadableWithEmptyMirrorIsUnknownAndMissing {
-    _mirror.readable = NO;
-
-    XCTAssertTrue([OSPrivacyConsentController requiresUserPrivacyConsent]);
-    XCTAssertEqual([OSPrivacyConsentController consentRequiredValue], OSPrivacyConsentValueUnknown);
-    XCTAssertEqual([OSPrivacyConsentController consentGivenValue], OSPrivacyConsentValueUnknown);
-}
-
-- (void)testUnreadableWithMirrorNotRequiredIsNotMissing {
-    _mirror.readable = NO;
-    _mirror.required = @NO;
-
-    XCTAssertFalse([OSPrivacyConsentController requiresUserPrivacyConsent]);
-    XCTAssertEqual([OSPrivacyConsentController consentRequiredValue], OSPrivacyConsentValueFalse);
-}
-
-- (void)testUnreadableWithMirrorRequiredAndNoAnswerIsMissing {
-    _mirror.readable = NO;
-    _mirror.required = @YES;
-
-    XCTAssertTrue([OSPrivacyConsentController requiresUserPrivacyConsent]);
-    XCTAssertEqual([OSPrivacyConsentController consentGivenValue], OSPrivacyConsentValueUnknown);
-}
-
-- (void)testUnreadableWithMirrorRequiredAndGivenIsNotMissing {
-    _mirror.readable = NO;
-    _mirror.required = @YES;
+- (void)testMirroredGrantLiftsAMirroredRequirement {
+    _mirror.required = YES;
     _mirror.given = @YES;
 
     XCTAssertFalse([OSPrivacyConsentController requiresUserPrivacyConsent]);
 }
 
-- (void)testUnreadableWithMirrorRequiredAndRefusedIsMissing {
-    _mirror.readable = NO;
-    _mirror.required = @YES;
+- (void)testMirroredRefusalIsMissing {
+    _mirror.required = YES;
     _mirror.given = @NO;
 
     XCTAssertTrue([OSPrivacyConsentController requiresUserPrivacyConsent]);
-    XCTAssertEqual([OSPrivacyConsentController consentGivenValue], OSPrivacyConsentValueFalse);
 }
 
-- (void)testUnreadableInfoPlistRequirementUsesTheMirroredGrant {
+- (void)testMirroredGrantLiftsAnInfoPlistRequirement {
     OSInfoPlistRequiresPrivacyConsent = YES;
-    _mirror.readable = NO;
-    XCTAssertTrue([OSPrivacyConsentController requiresUserPrivacyConsent]);
-
     _mirror.given = @YES;
-    XCTAssertFalse([OSPrivacyConsentController requiresUserPrivacyConsent]);
-}
-
-- (void)testAGrantMadeWhileNothingIsReadableIsNotMissing {
-    _mirror.readable = NO;
-
-    [OSPrivacyConsentController consentGranted:YES];
-    [self clearStoredPrivacyConsent];
 
     XCTAssertFalse([OSPrivacyConsentController requiresUserPrivacyConsent]);
 }
@@ -395,7 +346,7 @@ static BOOL OSInfoPlistRequiresPrivacyConsent = NO;
 
 - (void)testEveryWriteReachesTheMirror {
     [OSPrivacyConsentController setRequiresPrivacyConsent:YES];
-    XCTAssertEqualObjects(_mirror.required, @YES);
+    XCTAssertTrue(_mirror.required);
     XCTAssertNil(_mirror.given);
 
     [OSPrivacyConsentController consentGranted:NO];
@@ -405,24 +356,24 @@ static BOOL OSInfoPlistRequiresPrivacyConsent = NO;
     XCTAssertEqualObjects(_mirror.given, @YES);
 
     [OSPrivacyConsentController setRequiresPrivacyConsent:NO];
-    XCTAssertEqualObjects(_mirror.required, @NO);
+    XCTAssertFalse(_mirror.required);
     XCTAssertEqualObjects([self storedRequired], @NO);
 }
 
-- (void)testMirroredRequirementKeepsTheInfoPlistRequirementWhenCodeSaysNo {
-    OSInfoPlistRequiresPrivacyConsent = YES;
+- (void)testRequirementSetInCodeLeavesTheInfoPlistRequirementAlone {
+    _mirror.infoPlistRequired = YES;
     [self storeGiven:YES];
 
     [OSPrivacyConsentController setRequiresPrivacyConsent:NO];
 
-    XCTAssertEqualObjects(_mirror.required, @YES);
-    XCTAssertEqualObjects([self storedRequired], @NO);
+    XCTAssertFalse(_mirror.required);
+    XCTAssertTrue(_mirror.infoPlistRequired);
 }
 
 - (void)testRemoteRequirementReachesTheMirror {
     [[OSRemoteParamController sharedController] savePrivacyConsentRequired:YES];
 
-    XCTAssertEqualObjects(_mirror.required, @YES);
+    XCTAssertTrue(_mirror.required);
     XCTAssertEqualObjects([self storedRequired], @YES);
 }
 
@@ -431,32 +382,26 @@ static BOOL OSInfoPlistRequiresPrivacyConsent = NO;
 
     [OSPrivacyConsentController setRequiresPrivacyConsent:NO];
 
-    XCTAssertEqualObjects(_mirror.required, @YES);
+    XCTAssertTrue(_mirror.required);
     XCTAssertEqualObjects([self storedRequired], @YES);
 }
 
-- (void)testDroppingTheRequirementIsIgnoredWhileItCannotBeRead {
-    _mirror.readable = NO;
-
-    [OSPrivacyConsentController setRequiresPrivacyConsent:NO];
-
-    XCTAssertNil(_mirror.required);
-    XCTAssertNil([self storedRequired]);
-    XCTAssertEqual([OSPrivacyConsentController consentRequiredValue], OSPrivacyConsentValueUnknown);
-}
-
-- (void)testARequirementSetWhileUnreadableReadsBackFromTheMirror {
-    _mirror.readable = NO;
-
+- (void)testARequirementUserDefaultsDoesNotKeepReadsBackFromTheMirror {
     [OSPrivacyConsentController setRequiresPrivacyConsent:YES];
-    // A write to an unreadable UserDefaults may not be kept.
     [self clearStoredPrivacyConsent];
 
     XCTAssertTrue([OSPrivacyConsentController requiresUserPrivacyConsent]);
-    XCTAssertEqual([OSPrivacyConsentController consentRequiredValue], OSPrivacyConsentValueTrue);
 }
 
-#pragma mark Copying stored values to the mirror
+- (void)testAGrantUserDefaultsDoesNotKeepReadsBackFromTheMirror {
+    [OSPrivacyConsentController setRequiresPrivacyConsent:YES];
+    [OSPrivacyConsentController consentGranted:YES];
+    [self clearStoredPrivacyConsent];
+
+    XCTAssertFalse([OSPrivacyConsentController requiresUserPrivacyConsent]);
+}
+
+#pragma mark Copying to the mirror
 
 - (void)testCopyBackfillsAnInstallThatOnlyHasUserDefaults {
     [self storeRequired:YES];
@@ -464,24 +409,8 @@ static BOOL OSInfoPlistRequiresPrivacyConsent = NO;
 
     [OSPrivacyConsentController copyStoredStateToMirror];
 
-    XCTAssertEqualObjects(_mirror.required, @YES);
+    XCTAssertTrue(_mirror.required);
     XCTAssertEqualObjects(_mirror.given, @YES);
-}
-
-- (void)testCopyRecordsNotRequiredForAnAppThatNeverUsesConsent {
-    [OSPrivacyConsentController copyStoredStateToMirror];
-
-    XCTAssertEqualObjects(_mirror.required, @NO);
-    XCTAssertNil(_mirror.given);
-}
-
-- (void)testCopyRecordsARequirementFromTheInfoPlist {
-    OSInfoPlistRequiresPrivacyConsent = YES;
-
-    [OSPrivacyConsentController copyStoredStateToMirror];
-
-    XCTAssertEqualObjects(_mirror.required, @YES);
-    XCTAssertNil([self storedRequired]);
 }
 
 - (void)testCopyRecordsAStoredRefusal {
@@ -493,29 +422,52 @@ static BOOL OSInfoPlistRequiresPrivacyConsent = NO;
     XCTAssertEqualObjects(_mirror.given, @NO);
 }
 
-- (void)testCopyRemovesAMirroredGrantThatUserDefaultsDoesNotHold {
-    [self storeRequired:YES];
-    _mirror.given = @YES;
-
+- (void)testCopyRecordsNothingForAnAppThatNeverUsesConsent {
     [OSPrivacyConsentController copyStoredStateToMirror];
 
+    XCTAssertFalse(_mirror.required);
+    XCTAssertFalse(_mirror.infoPlistRequired);
     XCTAssertNil(_mirror.given);
-    XCTAssertTrue([OSPrivacyConsentController requiresUserPrivacyConsent]);
 }
 
-- (void)testCopyRestoresValuesSetWhileUserDefaultsWasUnreadable {
-    _mirror.readable = NO;
-    [OSPrivacyConsentController setRequiresPrivacyConsent:YES];
-    [OSPrivacyConsentController consentGranted:NO];
-    [self clearStoredPrivacyConsent];
+- (void)testCopyRecordsTheInfoPlistRequirement {
+    OSInfoPlistRequiresPrivacyConsent = YES;
 
-    _mirror.readable = YES;
     [OSPrivacyConsentController copyStoredStateToMirror];
 
-    XCTAssertEqualObjects([self storedRequired], @YES);
-    XCTAssertEqualObjects([self storedGiven], @NO);
-    XCTAssertEqualObjects(_mirror.required, @YES);
+    XCTAssertTrue(_mirror.infoPlistRequired);
+    XCTAssertFalse(_mirror.required);
+    XCTAssertNil([self storedRequired]);
+}
+
+- (void)testCopyDropsAnInfoPlistRequirementThatWasRemoved {
+    _mirror.infoPlistRequired = YES;
+
+    [OSPrivacyConsentController copyStoredStateToMirror];
+
+    XCTAssertFalse(_mirror.infoPlistRequired);
+    XCTAssertFalse([OSPrivacyConsentController requiresUserPrivacyConsent]);
+}
+
+- (void)testCopyDropsARequirementUserDefaultsTurnedOff {
+    [self storeRequired:NO];
+    _mirror.required = YES;
+
+    [OSPrivacyConsentController copyStoredStateToMirror];
+
+    XCTAssertFalse(_mirror.required);
+}
+
+/// A copy made before first unlock finds nothing in UserDefaults and must not erase what the mirror holds.
+- (void)testCopyKeepsMirroredValuesUserDefaultsDoesNotReturn {
+    _mirror.required = YES;
+    _mirror.given = @NO;
+
+    [OSPrivacyConsentController copyStoredStateToMirror];
+
+    XCTAssertTrue(_mirror.required);
     XCTAssertEqualObjects(_mirror.given, @NO);
+    XCTAssertTrue([OSPrivacyConsentController requiresUserPrivacyConsent]);
 }
 
 @end

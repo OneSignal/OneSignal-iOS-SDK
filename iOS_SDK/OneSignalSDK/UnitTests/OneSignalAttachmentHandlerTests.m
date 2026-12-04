@@ -95,7 +95,7 @@ static NSString * const OSTestRemoteMediaURL = @"https://media.example/image.jpg
 - (void)clearPrivacyConsent {
     [OneSignalUserDefaults.initShared removeValueForKey:OSUD_REQUIRES_USER_PRIVACY_CONSENT];
     [OneSignalUserDefaults.initShared removeValueForKey:GDPR_CONSENT_GRANTED];
-    [OSPrivacyConsentController.stateProvider mirrorConsentRequired:nil];
+    [OSPrivacyConsentController.stateProvider mirrorConsentRequired:NO];
     [OSPrivacyConsentController.stateProvider mirrorConsentGiven:nil];
 }
 
@@ -126,7 +126,7 @@ static NSString * const OSTestRemoteMediaURL = @"https://media.example/image.jpg
 }
 
 - (void)testRemoteMediaIsNotDownloadedForARequirementThatOnlyTheMirrorHolds {
-    [OSPrivacyConsentController.stateProvider mirrorConsentRequired:@YES];
+    [OSPrivacyConsentController.stateProvider mirrorConsentRequired:YES];
 
     [self addAttachmentsOfANotificationWithRemoteMedia];
 

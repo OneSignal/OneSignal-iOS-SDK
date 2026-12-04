@@ -40,11 +40,11 @@ final class OSPrivacyConsentMirrorTests: XCTestCase {
     }
 
     override func tearDown() {
-        OSPrivacyConsentMirror.isStoredConsentReadableOverride = nil
         OSPrivacyConsentController.stateProvider = installedProvider
         clearStoredValues()
         // The installed provider keeps its values in memory, so they are cleared through it as well.
-        installedProvider?.mirrorConsentRequired(nil)
+        installedProvider?.mirrorConsentRequired(false)
+        installedProvider?.mirrorInfoPlistConsentRequired(false)
         installedProvider?.mirrorConsentGiven(nil)
         super.tearDown()
     }
@@ -52,6 +52,7 @@ final class OSPrivacyConsentMirrorTests: XCTestCase {
     private func clearStoredValues() {
         OSResilientStorage.setStrings([
             OSResilientStorage.keyConsentRequired: "",
+            OSResilientStorage.keyConsentRequiredByInfoPlist: "",
             OSResilientStorage.keyConsentGiven: ""
         ])
         _ = OSResilientStorage.snapshot()
@@ -60,20 +61,43 @@ final class OSPrivacyConsentMirrorTests: XCTestCase {
     func testHoldsNothingUntilAValueIsMirrored() {
         let mirror = OSPrivacyConsentMirror()
 
-        XCTAssertNil(mirror.mirroredConsentRequired())
+        XCTAssertFalse(mirror.mirroredConsentRequired())
         XCTAssertNil(mirror.mirroredConsentGiven())
     }
 
-    func testStoresTrueAndFalseInResilientStorage() {
+    func testStoresTheValuesInResilientStorage() {
         let mirror = OSPrivacyConsentMirror()
 
         mirror.mirrorConsentRequired(true)
+        mirror.mirrorInfoPlistConsentRequired(true)
         mirror.mirrorConsentGiven(false)
 
         XCTAssertEqual(OSResilientStorage.string(forKey: OSResilientStorage.keyConsentRequired), "1")
+        XCTAssertEqual(OSResilientStorage.string(forKey: OSResilientStorage.keyConsentRequiredByInfoPlist), "1")
         XCTAssertEqual(OSResilientStorage.string(forKey: OSResilientStorage.keyConsentGiven), "0")
-        XCTAssertEqual(mirror.mirroredConsentRequired(), true)
+        XCTAssertTrue(mirror.mirroredConsentRequired())
         XCTAssertEqual(mirror.mirroredConsentGiven(), false)
+    }
+
+    func testANotRequiredValueRemovesTheKey() {
+        let mirror = OSPrivacyConsentMirror()
+        mirror.mirrorConsentRequired(true)
+
+        mirror.mirrorConsentRequired(false)
+
+        XCTAssertFalse(mirror.mirroredConsentRequired())
+        XCTAssertNil(OSResilientStorage.string(forKey: OSResilientStorage.keyConsentRequired))
+    }
+
+    func testEitherRequirementMakesConsentRequired() {
+        let mirror = OSPrivacyConsentMirror()
+
+        mirror.mirrorInfoPlistConsentRequired(true)
+        mirror.mirrorConsentRequired(false)
+        XCTAssertTrue(mirror.mirroredConsentRequired())
+
+        mirror.mirrorInfoPlistConsentRequired(false)
+        XCTAssertFalse(mirror.mirroredConsentRequired())
     }
 
     func testAnotherInstanceReadsWhatWasStored() {
@@ -82,11 +106,11 @@ final class OSPrivacyConsentMirrorTests: XCTestCase {
 
         let reader = OSPrivacyConsentMirror()
 
-        XCTAssertEqual(reader.mirroredConsentRequired(), true)
+        XCTAssertTrue(reader.mirroredConsentRequired())
         XCTAssertEqual(reader.mirroredConsentGiven(), true)
     }
 
-    func testNilRemovesTheValue() {
+    func testNilRemovesTheGrant() {
         let mirror = OSPrivacyConsentMirror()
         mirror.mirrorConsentGiven(true)
 
@@ -102,7 +126,7 @@ final class OSPrivacyConsentMirrorTests: XCTestCase {
         let mirror = OSPrivacyConsentMirror()
 
         mirror.mirrorConsentRequired(true)
-        mirror.mirrorConsentRequired(nil)
+        mirror.mirrorConsentRequired(false)
 
         XCTAssertEqual(OSResilientStorage.string(forKey: otherKey), "kept")
         OSResilientStorage.setString(nil, forKey: otherKey)
@@ -128,47 +152,5 @@ final class OSPrivacyConsentMirrorTests: XCTestCase {
 
     func testTheAppInstallsTheMirrorAtLoad() {
         XCTAssertTrue(installedProvider is OSPrivacyConsentMirror)
-    }
-
-    // MARK: - Readability of the shared UserDefaults file
-
-    func testAMissingFileCountsAsReadable() {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID().uuidString).plist")
-
-        XCTAssertTrue(OSPrivacyConsentMirror.isReadable(fileAt: url))
-    }
-
-    func testAFileThatOpensIsReadable() throws {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID().uuidString).plist")
-        try Data("stored".utf8).write(to: url)
-        defer { try? FileManager.default.removeItem(at: url) }
-
-        XCTAssertTrue(OSPrivacyConsentMirror.isReadable(fileAt: url))
-    }
-
-    /// Stands in for a file locked by data protection, which a simulator cannot produce.
-    func testAFileThatCannotBeOpenedIsUnreadable() throws {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID().uuidString).plist")
-        try Data("stored".utf8).write(to: url)
-        try FileManager.default.setAttributes([.posixPermissions: 0o000], ofItemAtPath: url.path)
-        defer {
-            try? FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: url.path)
-            try? FileManager.default.removeItem(at: url)
-        }
-
-        XCTAssertFalse(OSPrivacyConsentMirror.isReadable(fileAt: url))
-    }
-
-    func testTheSharedUserDefaultsFileIsReadableOnASimulator() {
-        OneSignalUserDefaults.initShared().saveBool(forKey: "consent_mirror_test_probe", withValue: true)
-        defer { OneSignalUserDefaults.initShared().removeValue(forKey: "consent_mirror_test_probe") }
-
-        XCTAssertTrue(OSPrivacyConsentMirror().isStoredConsentReadable())
-    }
-
-    func testTheOverrideReplacesTheFileCheck() {
-        OSPrivacyConsentMirror.isStoredConsentReadableOverride = { false }
-
-        XCTAssertFalse(OSPrivacyConsentMirror().isStoredConsentReadable())
     }
 }

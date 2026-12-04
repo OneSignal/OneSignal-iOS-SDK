@@ -53,6 +53,8 @@ final class IAMIntegrationTests: XCTestCase {
         OSMessagingController.removeInstance()
         OneSignalUserDefaults.initShared().removeValue(forKey: OSUD_REQUIRES_USER_PRIVACY_CONSENT)
         OneSignalUserDefaults.initShared().removeValue(forKey: GDPR_CONSENT_GRANTED)
+        OSPrivacyConsentController.stateProvider?.mirrorConsentRequired(false)
+        OSPrivacyConsentController.stateProvider?.mirrorConsentGiven(nil)
     }
 
     func testLanguageVariantSelection() throws {
