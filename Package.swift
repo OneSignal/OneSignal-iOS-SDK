@@ -121,53 +121,53 @@ let package = Package(
         ),
         .binaryTarget(
           name: "OneSignalFramework",
-          url: "https://github.com/OneSignal/OneSignal-iOS-SDK/releases/download/5.8.1/OneSignalFramework.xcframework.zip",
-          checksum: "fa4be464c4ad2da152a8f4e782c2374b8c18870a0f3946559c03e626360e6066"
+          url: "https://github.com/OneSignal/OneSignal-iOS-SDK/releases/download/5.8.2/OneSignalFramework.xcframework.zip",
+          checksum: "d3b7b3fa1410207c0c6ce281f5f32abc747e769d16cb0986d4c4ea0c13f96e4c"
         ),
         .binaryTarget(
           name: "OneSignalInAppMessages",
-          url: "https://github.com/OneSignal/OneSignal-iOS-SDK/releases/download/5.8.1/OneSignalInAppMessages.xcframework.zip",
-          checksum: "2891e9ca896e074b2f1ec43c4d37e79357de3f9cd92a92c954f6a4e9cb229151"
+          url: "https://github.com/OneSignal/OneSignal-iOS-SDK/releases/download/5.8.2/OneSignalInAppMessages.xcframework.zip",
+          checksum: "b68c15bafdda7198e6ee491fcd6d7e075997be565d78986475227faf3ac7b3b1"
         ),
         .binaryTarget(
           name: "OneSignalLocation",
-          url: "https://github.com/OneSignal/OneSignal-iOS-SDK/releases/download/5.8.1/OneSignalLocation.xcframework.zip",
-          checksum: "2d331b843592a7d31d76a29243d0cb8090603eca8994509f228398bb56f98dc7"
+          url: "https://github.com/OneSignal/OneSignal-iOS-SDK/releases/download/5.8.2/OneSignalLocation.xcframework.zip",
+          checksum: "c445b37d31dba30605b4354ad6af2fba3b79b6e31fd0cbfa82662f7990db721e"
         ),
         .binaryTarget(
           name: "OneSignalUser",
-          url: "https://github.com/OneSignal/OneSignal-iOS-SDK/releases/download/5.8.1/OneSignalUser.xcframework.zip",
-          checksum: "ecb18076d98491786fe066d193448321ec8c9e457fe100d2d4de71ca25fd322e"
+          url: "https://github.com/OneSignal/OneSignal-iOS-SDK/releases/download/5.8.2/OneSignalUser.xcframework.zip",
+          checksum: "264937fa8656e83707b77203baa3c31d6ba3c1dd8bf0831df06b9e053e58a258"
         ),
         .binaryTarget(
           name: "OneSignalNotifications",
-          url: "https://github.com/OneSignal/OneSignal-iOS-SDK/releases/download/5.8.1/OneSignalNotifications.xcframework.zip",
-          checksum: "766d1a0fcee322cfff1575b6642b5398dfc22c66f542db4bc36e01eb7966fbdb"
+          url: "https://github.com/OneSignal/OneSignal-iOS-SDK/releases/download/5.8.2/OneSignalNotifications.xcframework.zip",
+          checksum: "4f879d82160b91ac5ea83b13b3a51155148f8e4a5936537aa619cbf0eb1cae0c"
         ),
         .binaryTarget(
           name: "OneSignalExtension",
-          url: "https://github.com/OneSignal/OneSignal-iOS-SDK/releases/download/5.8.1/OneSignalExtension.xcframework.zip",
-          checksum: "30f62bdb7561abf948dbb8c4ce6052819b4eb855e2dd7ef5ad0ca605aaa92bc7"
+          url: "https://github.com/OneSignal/OneSignal-iOS-SDK/releases/download/5.8.2/OneSignalExtension.xcframework.zip",
+          checksum: "67da6adfc23a2d2cdcdc82a1ab6028f08ad18cc106f4ef171c289fd04a1ec43c"
         ),
         .binaryTarget(
           name: "OneSignalOutcomes",
-          url: "https://github.com/OneSignal/OneSignal-iOS-SDK/releases/download/5.8.1/OneSignalOutcomes.xcframework.zip",
-          checksum: "e173544ad49ed2f2e7021b4b65f707eba441bf92c1aa8736afc6c74f787c2abf"
+          url: "https://github.com/OneSignal/OneSignal-iOS-SDK/releases/download/5.8.2/OneSignalOutcomes.xcframework.zip",
+          checksum: "ced59938fb3e6c2fa36280ba6c65d3532c9f9f64bf9ec413807a75f00ceb3c51"
         ),
         .binaryTarget(
           name: "OneSignalOSCore",
-          url: "https://github.com/OneSignal/OneSignal-iOS-SDK/releases/download/5.8.1/OneSignalOSCore.xcframework.zip",
-          checksum: "d948fdcea945692e19c1c3d5c8507553f48e1203a042145d11515e5c643b6dbe"
+          url: "https://github.com/OneSignal/OneSignal-iOS-SDK/releases/download/5.8.2/OneSignalOSCore.xcframework.zip",
+          checksum: "e9ce8df306e5f0bff16befc0c18eaa62830867b7e4f2bcb70c8d74aa0e0428ce"
         ),
         .binaryTarget(
           name: "OneSignalCore",
-          url: "https://github.com/OneSignal/OneSignal-iOS-SDK/releases/download/5.8.1/OneSignalCore.xcframework.zip",
-          checksum: "a9d71b6f23f01ed21fde79f8019efb28d9a79a2ff3b78e89aaeb4af6fe772643"
+          url: "https://github.com/OneSignal/OneSignal-iOS-SDK/releases/download/5.8.2/OneSignalCore.xcframework.zip",
+          checksum: "7a071316a99033d01b15c8e7e22753b601a1653afaade2b8a6afef77f0fd5f92"
         ),
         .binaryTarget(
           name: "OneSignalLiveActivities",
-          url: "https://github.com/OneSignal/OneSignal-iOS-SDK/releases/download/5.8.1/OneSignalLiveActivities.xcframework.zip",
-          checksum: "3a6bd67aa01eece9f8faeea0a230acc9ea4572b4250df9a8ce4daa9e33e14d33"
+          url: "https://github.com/OneSignal/OneSignal-iOS-SDK/releases/download/5.8.2/OneSignalLiveActivities.xcframework.zip",
+          checksum: "99ead5b873759614764903e4f6b2b5f56c7b5a712fc59001493cb9086a601c38"
         )
     ]
 )
