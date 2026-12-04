@@ -1585,7 +1585,7 @@
     {
       "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/Source\/OSRemoteLoggingController.swift",
       "kind": "BooleanLiteral",
-      "offset": 13072,
+      "offset": 13254,
       "length": 5,
       "value": "false"
     },

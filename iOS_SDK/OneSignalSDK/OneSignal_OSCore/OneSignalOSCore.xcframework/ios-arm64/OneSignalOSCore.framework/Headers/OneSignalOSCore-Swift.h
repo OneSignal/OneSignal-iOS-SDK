@@ -654,6 +654,42 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _No
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
 @end
 
+/// Owns the persisted record of the current session. Nothing reads the record while
+/// <code>usesSessionsApi</code> is false, so with the flag off session behavior is unchanged.
+/// While in the foreground, a sessions API session reports its duration every <code>heartbeatInterval</code>
+/// of foreground time, so the backend keeps it open and a crash loses little of it.
+SWIFT_CLASS_NAMED("OSSessionService")
+@interface OSSessionService : NSObject
++ (void)onFocus;
++ (void)onUnfocus;
++ (void)onNotificationOpened:(NSString * _Nonnull)notificationId;
++ (void)reset;
+/// The stored record belongs to the previous app, so it must not outlive an app-id change.
++ (void)resetAndClearStoredRecord;
+/// A sessions API session reports its duration and attribution itself, so the legacy session
+/// duration outcome and <code>session_time</code> are not sent for it.
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) BOOL currentSessionUsesSessionsApi;)
++ (BOOL)currentSessionUsesSessionsApi SWIFT_WARN_UNUSED_RESULT;
+- (nonnull instancetype)init SWIFT_UNAVAILABLE;
++ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
+@end
+
+/// Decides whether a foreground starts a new session: the app must have been closed, and the SDK
+/// initialized, at least <code>threshold</code> seconds ago.
+SWIFT_CLASS_NAMED("OSSessionStartGate")
+@interface OSSessionStartGate : NSObject
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) OSSessionStartGate * _Nonnull shared;)
++ (OSSessionStartGate * _Nonnull)shared SWIFT_WARN_UNUSED_RESULT;
+- (void)recordInitialization;
+- (BOOL)shouldStartNewSession SWIFT_WARN_UNUSED_RESULT;
+/// Records a session start, unless <code>deduplicate</code> is set and a session started within the threshold.
+/// Recovery from a prewarm and the foreground that triggered it each start a session, in either
+/// order, so both pass <code>deduplicate</code> and the later one is skipped. Returns whether to start.
+- (BOOL)beginSessionStartWithDeduplicate:(BOOL)deduplicate SWIFT_WARN_UNUSED_RESULT;
+- (nonnull instancetype)init SWIFT_UNAVAILABLE;
++ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
+@end
+
 SWIFT_CLASS("_TtC15OneSignalOSCore20OSStubLiveActivities")
 @interface OSStubLiveActivities : NSObject <OSLiveActivities>
 + (Class _Nonnull)liveActivities SWIFT_WARN_UNUSED_RESULT;

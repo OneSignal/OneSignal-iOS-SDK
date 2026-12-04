@@ -509,6 +509,13 @@
       },
       {
         "kind": "Import",
+        "name": "OneSignalCore",
+        "printedName": "OneSignalCore",
+        "declKind": "Import",
+        "moduleName": "OneSignalOSCore"
+      },
+      {
+        "kind": "Import",
         "name": "OneSignalKMP",
         "printedName": "OneSignalKMP",
         "declKind": "Import",
@@ -1270,6 +1277,2316 @@
         "mangledName": "$s15OneSignalOSCore23OSDeviceGestureDetectorC",
         "moduleName": "OneSignalOSCore",
         "objc_name": "OSDeviceGestureDetector",
+        "declAttributes": [
+          "Final",
+          "AccessControl",
+          "ObjC",
+          "RawDocComment"
+        ],
+        "superclassUsr": "c:objc(cs)NSObject",
+        "hasMissingDesignatedInitializers": true,
+        "superclassNames": [
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObserving",
+            "printedName": "_KeyValueCodingAndObserving",
+            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
+            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObservingPublishing",
+            "printedName": "_KeyValueCodingAndObservingPublishing",
+            "usr": "s:10Foundation37_KeyValueCodingAndObservingPublishingP",
+            "mangledName": "$s10Foundation37_KeyValueCodingAndObservingPublishingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "OneSignalOSCore",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "OneSignalCore",
+        "printedName": "OneSignalCore",
+        "declKind": "Import",
+        "moduleName": "OneSignalOSCore"
+      },
+      {
+        "kind": "Import",
+        "name": "OneSignalKMP",
+        "printedName": "OneSignalKMP",
+        "declKind": "Import",
+        "moduleName": "OneSignalOSCore",
+        "declAttributes": [
+          "ImplementationOnly"
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "OSSessionUser",
+        "printedName": "OSSessionUser",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "identityModelId",
+            "printedName": "identityModelId",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:15OneSignalOSCore13OSSessionUserV15identityModelIdSSSgvp",
+            "mangledName": "$s15OneSignalOSCore13OSSessionUserV15identityModelIdSSSgvp",
+            "moduleName": "OneSignalOSCore",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:15OneSignalOSCore13OSSessionUserV15identityModelIdSSSgvg",
+                "mangledName": "$s15OneSignalOSCore13OSSessionUserV15identityModelIdSSSgvg",
+                "moduleName": "OneSignalOSCore",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "onesignalId",
+            "printedName": "onesignalId",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:15OneSignalOSCore13OSSessionUserV11onesignalIdSSSgvp",
+            "mangledName": "$s15OneSignalOSCore13OSSessionUserV11onesignalIdSSSgvp",
+            "moduleName": "OneSignalOSCore",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:15OneSignalOSCore13OSSessionUserV11onesignalIdSSSgvg",
+                "mangledName": "$s15OneSignalOSCore13OSSessionUserV11onesignalIdSSSgvg",
+                "moduleName": "OneSignalOSCore",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "pushSubscriptionId",
+            "printedName": "pushSubscriptionId",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:15OneSignalOSCore13OSSessionUserV18pushSubscriptionIdSSSgvp",
+            "mangledName": "$s15OneSignalOSCore13OSSessionUserV18pushSubscriptionIdSSSgvp",
+            "moduleName": "OneSignalOSCore",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:15OneSignalOSCore13OSSessionUserV18pushSubscriptionIdSSSgvg",
+                "mangledName": "$s15OneSignalOSCore13OSSessionUserV18pushSubscriptionIdSSSgvg",
+                "moduleName": "OneSignalOSCore",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(identityModelId:onesignalId:pushSubscriptionId:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OSSessionUser",
+                "printedName": "OneSignalOSCore.OSSessionUser",
+                "usr": "s:15OneSignalOSCore13OSSessionUserV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:15OneSignalOSCore13OSSessionUserV15identityModelId09onesignalH0016pushSubscriptionH0ACSSSg_A2Gtcfc",
+            "mangledName": "$s15OneSignalOSCore13OSSessionUserV15identityModelId09onesignalH0016pushSubscriptionH0ACSSSg_A2Gtcfc",
+            "moduleName": "OneSignalOSCore",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:15OneSignalOSCore13OSSessionUserV",
+        "mangledName": "$s15OneSignalOSCore13OSSessionUserV",
+        "moduleName": "OneSignalOSCore",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "OSSessionUserProvider",
+        "printedName": "OSSessionUserProvider",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "sessionCurrentUser",
+            "printedName": "sessionCurrentUser",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OSSessionUser",
+                "printedName": "OneSignalOSCore.OSSessionUser",
+                "usr": "s:15OneSignalOSCore13OSSessionUserV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:15OneSignalOSCore21OSSessionUserProviderP014sessionCurrentE0AA0dE0Vvp",
+            "mangledName": "$s15OneSignalOSCore21OSSessionUserProviderP014sessionCurrentE0AA0dE0Vvp",
+            "moduleName": "OneSignalOSCore",
+            "protocolReq": true,
+            "declAttributes": [
+              "RawDocComment"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OSSessionUser",
+                    "printedName": "OneSignalOSCore.OSSessionUser",
+                    "usr": "s:15OneSignalOSCore13OSSessionUserV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:15OneSignalOSCore21OSSessionUserProviderP014sessionCurrentE0AA0dE0Vvg",
+                "mangledName": "$s15OneSignalOSCore21OSSessionUserProviderP014sessionCurrentE0AA0dE0Vvg",
+                "moduleName": "OneSignalOSCore",
+                "genericSig": "<τ_0_0 where τ_0_0 : OneSignalOSCore.OSSessionUserProvider>",
+                "sugared_genericSig": "<Self where Self : OneSignalOSCore.OSSessionUserProvider>",
+                "protocolReq": true,
+                "reqNewWitnessTableEntry": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "sessionOnesignalId",
+            "printedName": "sessionOnesignalId(identityModelId:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:15OneSignalOSCore21OSSessionUserProviderP18sessionOnesignalId013identityModelI0SSSgSS_tF",
+            "mangledName": "$s15OneSignalOSCore21OSSessionUserProviderP18sessionOnesignalId013identityModelI0SSSgSS_tF",
+            "moduleName": "OneSignalOSCore",
+            "genericSig": "<τ_0_0 where τ_0_0 : OneSignalOSCore.OSSessionUserProvider>",
+            "sugared_genericSig": "<Self where Self : OneSignalOSCore.OSSessionUserProvider>",
+            "protocolReq": true,
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "sessionHeartbeat",
+            "printedName": "sessionHeartbeat(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "OSSessionRecord",
+                "printedName": "OneSignalOSCore.OSSessionRecord",
+                "usr": "s:15OneSignalOSCore15OSSessionRecordV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:15OneSignalOSCore21OSSessionUserProviderP16sessionHeartbeatyyAA0D6RecordVF",
+            "mangledName": "$s15OneSignalOSCore21OSSessionUserProviderP16sessionHeartbeatyyAA0D6RecordVF",
+            "moduleName": "OneSignalOSCore",
+            "genericSig": "<τ_0_0 where τ_0_0 : OneSignalOSCore.OSSessionUserProvider>",
+            "sugared_genericSig": "<Self where Self : OneSignalOSCore.OSSessionUserProvider>",
+            "protocolReq": true,
+            "declAttributes": [
+              "RawDocComment"
+            ],
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "sessionFirstFocused",
+            "printedName": "sessionFirstFocused(_:directAttributionId:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "OSSessionRecord",
+                "printedName": "OneSignalOSCore.OSSessionRecord",
+                "usr": "s:15OneSignalOSCore15OSSessionRecordV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:15OneSignalOSCore21OSSessionUserProviderP19sessionFirstFocused_19directAttributionIdyAA0D6RecordV_SSSgtF",
+            "mangledName": "$s15OneSignalOSCore21OSSessionUserProviderP19sessionFirstFocused_19directAttributionIdyAA0D6RecordV_SSSgtF",
+            "moduleName": "OneSignalOSCore",
+            "genericSig": "<τ_0_0 where τ_0_0 : OneSignalOSCore.OSSessionUserProvider>",
+            "sugared_genericSig": "<Self where Self : OneSignalOSCore.OSSessionUserProvider>",
+            "protocolReq": true,
+            "declAttributes": [
+              "RawDocComment"
+            ],
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Protocol",
+        "usr": "s:15OneSignalOSCore21OSSessionUserProviderP",
+        "mangledName": "$s15OneSignalOSCore21OSSessionUserProviderP",
+        "moduleName": "OneSignalOSCore",
+        "genericSig": "<τ_0_0 : AnyObject>",
+        "sugared_genericSig": "<Self : AnyObject>",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "OSSessionRecord",
+        "printedName": "OSSessionRecord",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "sessionId",
+            "printedName": "sessionId",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:15OneSignalOSCore15OSSessionRecordV9sessionIdSSvp",
+            "mangledName": "$s15OneSignalOSCore15OSSessionRecordV9sessionIdSSvp",
+            "moduleName": "OneSignalOSCore",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:15OneSignalOSCore15OSSessionRecordV9sessionIdSSvg",
+                "mangledName": "$s15OneSignalOSCore15OSSessionRecordV9sessionIdSSvg",
+                "moduleName": "OneSignalOSCore",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "startTime",
+            "printedName": "startTime",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Double",
+                "printedName": "Swift.Double",
+                "usr": "s:Sd"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:15OneSignalOSCore15OSSessionRecordV9startTimeSdvp",
+            "mangledName": "$s15OneSignalOSCore15OSSessionRecordV9startTimeSdvp",
+            "moduleName": "OneSignalOSCore",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:15OneSignalOSCore15OSSessionRecordV9startTimeSdvg",
+                "mangledName": "$s15OneSignalOSCore15OSSessionRecordV9startTimeSdvg",
+                "moduleName": "OneSignalOSCore",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "activeDuration",
+            "printedName": "activeDuration",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Double",
+                "printedName": "Swift.Double",
+                "usr": "s:Sd"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:15OneSignalOSCore15OSSessionRecordV14activeDurationSdvp",
+            "mangledName": "$s15OneSignalOSCore15OSSessionRecordV14activeDurationSdvp",
+            "moduleName": "OneSignalOSCore",
+            "declAttributes": [
+              "HasStorage",
+              "SetterAccess",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:15OneSignalOSCore15OSSessionRecordV14activeDurationSdvg",
+                "mangledName": "$s15OneSignalOSCore15OSSessionRecordV14activeDurationSdvg",
+                "moduleName": "OneSignalOSCore",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "usesSessionsApi",
+            "printedName": "usesSessionsApi",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:15OneSignalOSCore15OSSessionRecordV15usesSessionsApiSbvp",
+            "mangledName": "$s15OneSignalOSCore15OSSessionRecordV15usesSessionsApiSbvp",
+            "moduleName": "OneSignalOSCore",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:15OneSignalOSCore15OSSessionRecordV15usesSessionsApiSbvg",
+                "mangledName": "$s15OneSignalOSCore15OSSessionRecordV15usesSessionsApiSbvg",
+                "moduleName": "OneSignalOSCore",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "identityModelId",
+            "printedName": "identityModelId",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:15OneSignalOSCore15OSSessionRecordV15identityModelIdSSSgvp",
+            "mangledName": "$s15OneSignalOSCore15OSSessionRecordV15identityModelIdSSSgvp",
+            "moduleName": "OneSignalOSCore",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:15OneSignalOSCore15OSSessionRecordV15identityModelIdSSSgvg",
+                "mangledName": "$s15OneSignalOSCore15OSSessionRecordV15identityModelIdSSSgvg",
+                "moduleName": "OneSignalOSCore",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "onesignalId",
+            "printedName": "onesignalId",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:15OneSignalOSCore15OSSessionRecordV11onesignalIdSSSgvp",
+            "mangledName": "$s15OneSignalOSCore15OSSessionRecordV11onesignalIdSSSgvp",
+            "moduleName": "OneSignalOSCore",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "SetterAccess",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:15OneSignalOSCore15OSSessionRecordV11onesignalIdSSSgvg",
+                "mangledName": "$s15OneSignalOSCore15OSSessionRecordV11onesignalIdSSSgvg",
+                "moduleName": "OneSignalOSCore",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "subscriptionId",
+            "printedName": "subscriptionId",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:15OneSignalOSCore15OSSessionRecordV14subscriptionIdSSSgvp",
+            "mangledName": "$s15OneSignalOSCore15OSSessionRecordV14subscriptionIdSSSgvp",
+            "moduleName": "OneSignalOSCore",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "SetterAccess",
+              "AccessControl"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:15OneSignalOSCore15OSSessionRecordV14subscriptionIdSSSgvg",
+                "mangledName": "$s15OneSignalOSCore15OSSessionRecordV14subscriptionIdSSSgvg",
+                "moduleName": "OneSignalOSCore",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "lastUnfocusTime",
+            "printedName": "lastUnfocusTime",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Double?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:15OneSignalOSCore15OSSessionRecordV15lastUnfocusTimeSdSgvp",
+            "mangledName": "$s15OneSignalOSCore15OSSessionRecordV15lastUnfocusTimeSdSgvp",
+            "moduleName": "OneSignalOSCore",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "SetterAccess",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Double?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Double",
+                        "printedName": "Swift.Double",
+                        "usr": "s:Sd"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:15OneSignalOSCore15OSSessionRecordV15lastUnfocusTimeSdSgvg",
+                "mangledName": "$s15OneSignalOSCore15OSSessionRecordV15lastUnfocusTimeSdSgvg",
+                "moduleName": "OneSignalOSCore",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "lastFocusTime",
+            "printedName": "lastFocusTime",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Double?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:15OneSignalOSCore15OSSessionRecordV13lastFocusTimeSdSgvp",
+            "mangledName": "$s15OneSignalOSCore15OSSessionRecordV13lastFocusTimeSdSgvp",
+            "moduleName": "OneSignalOSCore",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "SetterAccess",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Double?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Double",
+                        "printedName": "Swift.Double",
+                        "usr": "s:Sd"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:15OneSignalOSCore15OSSessionRecordV13lastFocusTimeSdSgvg",
+                "mangledName": "$s15OneSignalOSCore15OSSessionRecordV13lastFocusTimeSdSgvg",
+                "moduleName": "OneSignalOSCore",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "lastHeartbeatDuration",
+            "printedName": "lastHeartbeatDuration",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Double?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:15OneSignalOSCore15OSSessionRecordV21lastHeartbeatDurationSdSgvp",
+            "mangledName": "$s15OneSignalOSCore15OSSessionRecordV21lastHeartbeatDurationSdSgvp",
+            "moduleName": "OneSignalOSCore",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "SetterAccess",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Double?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Double",
+                        "printedName": "Swift.Double",
+                        "usr": "s:Sd"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:15OneSignalOSCore15OSSessionRecordV21lastHeartbeatDurationSdSgvg",
+                "mangledName": "$s15OneSignalOSCore15OSSessionRecordV21lastHeartbeatDurationSdSgvg",
+                "moduleName": "OneSignalOSCore",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "lastHeartbeatTime",
+            "printedName": "lastHeartbeatTime",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Double?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:15OneSignalOSCore15OSSessionRecordV17lastHeartbeatTimeSdSgvp",
+            "mangledName": "$s15OneSignalOSCore15OSSessionRecordV17lastHeartbeatTimeSdSgvp",
+            "moduleName": "OneSignalOSCore",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "SetterAccess",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Double?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Double",
+                        "printedName": "Swift.Double",
+                        "usr": "s:Sd"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:15OneSignalOSCore15OSSessionRecordV17lastHeartbeatTimeSdSgvg",
+                "mangledName": "$s15OneSignalOSCore15OSSessionRecordV17lastHeartbeatTimeSdSgvg",
+                "moduleName": "OneSignalOSCore",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "awaitingFocus",
+            "printedName": "awaitingFocus",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Bool?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:15OneSignalOSCore15OSSessionRecordV13awaitingFocusSbSgvp",
+            "mangledName": "$s15OneSignalOSCore15OSSessionRecordV13awaitingFocusSbSgvp",
+            "moduleName": "OneSignalOSCore",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "SetterAccess",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Bool?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Bool",
+                        "printedName": "Swift.Bool",
+                        "usr": "s:Sb"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:15OneSignalOSCore15OSSessionRecordV13awaitingFocusSbSgvg",
+                "mangledName": "$s15OneSignalOSCore15OSSessionRecordV13awaitingFocusSbSgvg",
+                "moduleName": "OneSignalOSCore",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "reportedDuration",
+            "printedName": "reportedDuration",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Double",
+                "printedName": "Swift.Double",
+                "usr": "s:Sd"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:15OneSignalOSCore15OSSessionRecordV16reportedDurationSdvp",
+            "mangledName": "$s15OneSignalOSCore15OSSessionRecordV16reportedDurationSdvp",
+            "moduleName": "OneSignalOSCore",
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:15OneSignalOSCore15OSSessionRecordV16reportedDurationSdvg",
+                "mangledName": "$s15OneSignalOSCore15OSSessionRecordV16reportedDurationSdvg",
+                "moduleName": "OneSignalOSCore",
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "endTime",
+            "printedName": "endTime",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Double",
+                "printedName": "Swift.Double",
+                "usr": "s:Sd"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:15OneSignalOSCore15OSSessionRecordV7endTimeSdvp",
+            "mangledName": "$s15OneSignalOSCore15OSSessionRecordV7endTimeSdvp",
+            "moduleName": "OneSignalOSCore",
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:15OneSignalOSCore15OSSessionRecordV7endTimeSdvg",
+                "mangledName": "$s15OneSignalOSCore15OSSessionRecordV7endTimeSdvg",
+                "moduleName": "OneSignalOSCore",
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(from:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OSSessionRecord",
+                "printedName": "OneSignalOSCore.OSSessionRecord",
+                "usr": "s:15OneSignalOSCore15OSSessionRecordV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Decoder",
+                "printedName": "any Swift.Decoder",
+                "usr": "s:s7DecoderP"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:15OneSignalOSCore15OSSessionRecordV4fromACs7Decoder_p_tKcfc",
+            "mangledName": "$s15OneSignalOSCore15OSSessionRecordV4fromACs7Decoder_p_tKcfc",
+            "moduleName": "OneSignalOSCore",
+            "implicit": true,
+            "throwing": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Function",
+            "name": "encode",
+            "printedName": "encode(to:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Encoder",
+                "printedName": "any Swift.Encoder",
+                "usr": "s:s7EncoderP"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:15OneSignalOSCore15OSSessionRecordV6encode2toys7Encoder_p_tKF",
+            "mangledName": "$s15OneSignalOSCore15OSSessionRecordV6encode2toys7Encoder_p_tKF",
+            "moduleName": "OneSignalOSCore",
+            "implicit": true,
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "OSSessionRecord",
+                "printedName": "OneSignalOSCore.OSSessionRecord",
+                "usr": "s:15OneSignalOSCore15OSSessionRecordV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "OSSessionRecord",
+                "printedName": "OneSignalOSCore.OSSessionRecord",
+                "usr": "s:15OneSignalOSCore15OSSessionRecordV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:15OneSignalOSCore15OSSessionRecordV2eeoiySbAC_ACtFZ",
+            "mangledName": "$s15OneSignalOSCore15OSSessionRecordV2eeoiySbAC_ACtFZ",
+            "moduleName": "OneSignalOSCore",
+            "static": true,
+            "implicit": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:15OneSignalOSCore15OSSessionRecordV",
+        "mangledName": "$s15OneSignalOSCore15OSSessionRecordV",
+        "moduleName": "OneSignalOSCore",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Decodable",
+            "printedName": "Decodable",
+            "usr": "s:Se",
+            "mangledName": "$sSe"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Encodable",
+            "printedName": "Encodable",
+            "usr": "s:SE",
+            "mangledName": "$sSE"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "OSSessionStart",
+        "printedName": "OSSessionStart",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "started",
+            "printedName": "started",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OSSessionRecord",
+                "printedName": "OneSignalOSCore.OSSessionRecord",
+                "usr": "s:15OneSignalOSCore15OSSessionRecordV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:15OneSignalOSCore14OSSessionStartV7startedAA0D6RecordVvp",
+            "mangledName": "$s15OneSignalOSCore14OSSessionStartV7startedAA0D6RecordVvp",
+            "moduleName": "OneSignalOSCore",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OSSessionRecord",
+                    "printedName": "OneSignalOSCore.OSSessionRecord",
+                    "usr": "s:15OneSignalOSCore15OSSessionRecordV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:15OneSignalOSCore14OSSessionStartV7startedAA0D6RecordVvg",
+                "mangledName": "$s15OneSignalOSCore14OSSessionStartV7startedAA0D6RecordVvg",
+                "moduleName": "OneSignalOSCore",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "directAttributionId",
+            "printedName": "directAttributionId",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:15OneSignalOSCore14OSSessionStartV19directAttributionIdSSSgvp",
+            "mangledName": "$s15OneSignalOSCore14OSSessionStartV19directAttributionIdSSSgvp",
+            "moduleName": "OneSignalOSCore",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:15OneSignalOSCore14OSSessionStartV19directAttributionIdSSSgvg",
+                "mangledName": "$s15OneSignalOSCore14OSSessionStartV19directAttributionIdSSSgvg",
+                "moduleName": "OneSignalOSCore",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "ended",
+            "printedName": "ended",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "OneSignalOSCore.OSSessionRecord?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OSSessionRecord",
+                    "printedName": "OneSignalOSCore.OSSessionRecord",
+                    "usr": "s:15OneSignalOSCore15OSSessionRecordV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:15OneSignalOSCore14OSSessionStartV5endedAA0D6RecordVSgvp",
+            "mangledName": "$s15OneSignalOSCore14OSSessionStartV5endedAA0D6RecordVSgvp",
+            "moduleName": "OneSignalOSCore",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "OneSignalOSCore.OSSessionRecord?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "OSSessionRecord",
+                        "printedName": "OneSignalOSCore.OSSessionRecord",
+                        "usr": "s:15OneSignalOSCore15OSSessionRecordV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:15OneSignalOSCore14OSSessionStartV5endedAA0D6RecordVSgvg",
+                "mangledName": "$s15OneSignalOSCore14OSSessionStartV5endedAA0D6RecordVSgvg",
+                "moduleName": "OneSignalOSCore",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:15OneSignalOSCore14OSSessionStartV",
+        "mangledName": "$s15OneSignalOSCore14OSSessionStartV",
+        "moduleName": "OneSignalOSCore",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "OSSessionService",
+        "printedName": "OSSessionService",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "shared",
+            "printedName": "shared",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OSSessionService",
+                "printedName": "OneSignalOSCore.OSSessionService",
+                "usr": "c:@M@OneSignalOSCore@objc(cs)OSSessionService"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:15OneSignalOSCore16OSSessionServiceC6sharedACvpZ",
+            "mangledName": "$s15OneSignalOSCore16OSSessionServiceC6sharedACvpZ",
+            "moduleName": "OneSignalOSCore",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OSSessionService",
+                    "printedName": "OneSignalOSCore.OSSessionService",
+                    "usr": "c:@M@OneSignalOSCore@objc(cs)OSSessionService"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:15OneSignalOSCore16OSSessionServiceC6sharedACvgZ",
+                "mangledName": "$s15OneSignalOSCore16OSSessionServiceC6sharedACvgZ",
+                "moduleName": "OneSignalOSCore",
+                "static": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "onFocus",
+            "printedName": "onFocus()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OneSignalOSCore@objc(cs)OSSessionService(cm)onFocus",
+            "mangledName": "$s15OneSignalOSCore16OSSessionServiceC7onFocusyyFZ",
+            "moduleName": "OneSignalOSCore",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "onUnfocus",
+            "printedName": "onUnfocus()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OneSignalOSCore@objc(cs)OSSessionService(cm)onUnfocus",
+            "mangledName": "$s15OneSignalOSCore16OSSessionServiceC9onUnfocusyyFZ",
+            "moduleName": "OneSignalOSCore",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "onNotificationOpened",
+            "printedName": "onNotificationOpened(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OneSignalOSCore@objc(cs)OSSessionService(cm)onNotificationOpened:",
+            "mangledName": "$s15OneSignalOSCore16OSSessionServiceC20onNotificationOpenedyySSFZ",
+            "moduleName": "OneSignalOSCore",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "reset",
+            "printedName": "reset()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OneSignalOSCore@objc(cs)OSSessionService(cm)reset",
+            "mangledName": "$s15OneSignalOSCore16OSSessionServiceC5resetyyFZ",
+            "moduleName": "OneSignalOSCore",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "resetAndClearStoredRecord",
+            "printedName": "resetAndClearStoredRecord()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OneSignalOSCore@objc(cs)OSSessionService(cm)resetAndClearStoredRecord",
+            "mangledName": "$s15OneSignalOSCore16OSSessionServiceC25resetAndClearStoredRecordyyFZ",
+            "moduleName": "OneSignalOSCore",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Var",
+            "name": "currentSessionUsesSessionsApi",
+            "printedName": "currentSessionUsesSessionsApi",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@OneSignalOSCore@objc(cs)OSSessionService(cpy)currentSessionUsesSessionsApi",
+            "mangledName": "$s15OneSignalOSCore16OSSessionServiceC29currentSessionUsesSessionsApiSbvpZ",
+            "moduleName": "OneSignalOSCore",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@OneSignalOSCore@objc(cs)OSSessionService(cm)currentSessionUsesSessionsApi",
+                "mangledName": "$s15OneSignalOSCore16OSSessionServiceC29currentSessionUsesSessionsApiSbvgZ",
+                "moduleName": "OneSignalOSCore",
+                "static": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "currentRecord",
+            "printedName": "currentRecord",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "OneSignalOSCore.OSSessionRecord?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OSSessionRecord",
+                    "printedName": "OneSignalOSCore.OSSessionRecord",
+                    "usr": "s:15OneSignalOSCore15OSSessionRecordV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:15OneSignalOSCore16OSSessionServiceC13currentRecordAA0dG0VSgvp",
+            "mangledName": "$s15OneSignalOSCore16OSSessionServiceC13currentRecordAA0dG0VSgvp",
+            "moduleName": "OneSignalOSCore",
+            "declAttributes": [
+              "Final",
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "OneSignalOSCore.OSSessionRecord?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "OSSessionRecord",
+                        "printedName": "OneSignalOSCore.OSSessionRecord",
+                        "usr": "s:15OneSignalOSCore15OSSessionRecordV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:15OneSignalOSCore16OSSessionServiceC13currentRecordAA0dG0VSgvg",
+                "mangledName": "$s15OneSignalOSCore16OSSessionServiceC13currentRecordAA0dG0VSgvg",
+                "moduleName": "OneSignalOSCore",
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "setUserProvider",
+            "printedName": "setUserProvider(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "OSSessionUserProvider",
+                "printedName": "any OneSignalOSCore.OSSessionUserProvider",
+                "usr": "s:15OneSignalOSCore21OSSessionUserProviderP"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:15OneSignalOSCore16OSSessionServiceC15setUserProvideryyAA0dgH0_pF",
+            "mangledName": "$s15OneSignalOSCore16OSSessionServiceC15setUserProvideryyAA0dgH0_pF",
+            "moduleName": "OneSignalOSCore",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "refreshPinnedIds",
+            "printedName": "refreshPinnedIds()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:15OneSignalOSCore16OSSessionServiceC16refreshPinnedIdsyyF",
+            "mangledName": "$s15OneSignalOSCore16OSSessionServiceC16refreshPinnedIdsyyF",
+            "moduleName": "OneSignalOSCore",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "startNewSession",
+            "printedName": "startNewSession(userProvider:enqueue:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OSSessionStart",
+                "printedName": "OneSignalOSCore.OSSessionStart",
+                "usr": "s:15OneSignalOSCore14OSSessionStartV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "OSSessionUserProvider",
+                "printedName": "any OneSignalOSCore.OSSessionUserProvider",
+                "usr": "s:15OneSignalOSCore21OSSessionUserProviderP"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(OneSignalOSCore.OSSessionStart) -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OSSessionStart",
+                    "printedName": "OneSignalOSCore.OSSessionStart",
+                    "usr": "s:15OneSignalOSCore14OSSessionStartV"
+                  }
+                ],
+                "typeAttributes": [
+                  "noescape"
+                ],
+                "hasDefaultArg": true
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:15OneSignalOSCore16OSSessionServiceC15startNewSession12userProvider7enqueueAA0D5StartVAA0d4UserJ0_p_yAHXEtF",
+            "mangledName": "$s15OneSignalOSCore16OSSessionServiceC15startNewSession12userProvider7enqueueAA0D5StartVAA0d4UserJ0_p_yAHXEtF",
+            "moduleName": "OneSignalOSCore",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "DiscardableResult",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OSSessionService",
+                "printedName": "OneSignalOSCore.OSSessionService",
+                "usr": "c:@M@OneSignalOSCore@objc(cs)OSSessionService"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:@M@OneSignalOSCore@objc(cs)OSSessionService(im)init",
+            "mangledName": "$s15OneSignalOSCore16OSSessionServiceCACycfc",
+            "moduleName": "OneSignalOSCore",
+            "overriding": true,
+            "implicit": true,
+            "objc_name": "init",
+            "declAttributes": [
+              "Dynamic",
+              "ObjC",
+              "Override"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:@M@OneSignalOSCore@objc(cs)OSSessionService",
+        "mangledName": "$s15OneSignalOSCore16OSSessionServiceC",
+        "moduleName": "OneSignalOSCore",
+        "objc_name": "OSSessionService",
+        "declAttributes": [
+          "Final",
+          "AccessControl",
+          "ObjC",
+          "RawDocComment"
+        ],
+        "superclassUsr": "c:objc(cs)NSObject",
+        "hasMissingDesignatedInitializers": true,
+        "superclassNames": [
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObserving",
+            "printedName": "_KeyValueCodingAndObserving",
+            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
+            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObservingPublishing",
+            "printedName": "_KeyValueCodingAndObservingPublishing",
+            "usr": "s:10Foundation37_KeyValueCodingAndObservingPublishingP",
+            "mangledName": "$s10Foundation37_KeyValueCodingAndObservingPublishingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "OSSessionStartGate",
+        "printedName": "OSSessionStartGate",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "shared",
+            "printedName": "shared",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OSSessionStartGate",
+                "printedName": "OneSignalOSCore.OSSessionStartGate",
+                "usr": "c:@M@OneSignalOSCore@objc(cs)OSSessionStartGate"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@OneSignalOSCore@objc(cs)OSSessionStartGate(cpy)shared",
+            "mangledName": "$s15OneSignalOSCore18OSSessionStartGateC6sharedACvpZ",
+            "moduleName": "OneSignalOSCore",
+            "static": true,
+            "declAttributes": [
+              "HasInitialValue",
+              "Final",
+              "HasStorage",
+              "AccessControl",
+              "ObjC"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OSSessionStartGate",
+                    "printedName": "OneSignalOSCore.OSSessionStartGate",
+                    "usr": "c:@M@OneSignalOSCore@objc(cs)OSSessionStartGate"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@OneSignalOSCore@objc(cs)OSSessionStartGate(cm)shared",
+                "mangledName": "$s15OneSignalOSCore18OSSessionStartGateC6sharedACvgZ",
+                "moduleName": "OneSignalOSCore",
+                "static": true,
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "recordInitialization",
+            "printedName": "recordInitialization()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OneSignalOSCore@objc(cs)OSSessionStartGate(im)recordInitialization",
+            "mangledName": "$s15OneSignalOSCore18OSSessionStartGateC20recordInitializationyyF",
+            "moduleName": "OneSignalOSCore",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "shouldStartNewSession",
+            "printedName": "shouldStartNewSession()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OneSignalOSCore@objc(cs)OSSessionStartGate(im)shouldStartNewSession",
+            "mangledName": "$s15OneSignalOSCore18OSSessionStartGateC06shouldE10NewSessionSbyF",
+            "moduleName": "OneSignalOSCore",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "beginSessionStart",
+            "printedName": "beginSessionStart(deduplicate:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OneSignalOSCore@objc(cs)OSSessionStartGate(im)beginSessionStartWithDeduplicate:",
+            "mangledName": "$s15OneSignalOSCore18OSSessionStartGateC012beginSessionE011deduplicateS2b_tF",
+            "moduleName": "OneSignalOSCore",
+            "objc_name": "beginSessionStartWithDeduplicate:",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OSSessionStartGate",
+                "printedName": "OneSignalOSCore.OSSessionStartGate",
+                "usr": "c:@M@OneSignalOSCore@objc(cs)OSSessionStartGate"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:@M@OneSignalOSCore@objc(cs)OSSessionStartGate(im)init",
+            "mangledName": "$s15OneSignalOSCore18OSSessionStartGateCACycfc",
+            "moduleName": "OneSignalOSCore",
+            "overriding": true,
+            "implicit": true,
+            "objc_name": "init",
+            "declAttributes": [
+              "Dynamic",
+              "ObjC",
+              "Override"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:@M@OneSignalOSCore@objc(cs)OSSessionStartGate",
+        "mangledName": "$s15OneSignalOSCore18OSSessionStartGateC",
+        "moduleName": "OneSignalOSCore",
+        "objc_name": "OSSessionStartGate",
         "declAttributes": [
           "Final",
           "AccessControl",
@@ -2187,6 +4504,13 @@
         "kind": "Import",
         "name": "Foundation",
         "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "OneSignalOSCore"
+      },
+      {
+        "kind": "Import",
+        "name": "MachO",
+        "printedName": "MachO",
         "declKind": "Import",
         "moduleName": "OneSignalOSCore"
       },
@@ -6669,6 +8993,34 @@
               "AccessControl"
             ],
             "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "isInMissingRetryWindow",
+            "printedName": "isInMissingRetryWindow(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:15OneSignalOSCore17OSNewRecordsStateC22isInMissingRetryWindowySbSSF",
+            "mangledName": "$s15OneSignalOSCore17OSNewRecordsStateC22isInMissingRetryWindowySbSSF",
+            "moduleName": "OneSignalOSCore",
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Class",
@@ -9855,7 +12207,7 @@
           {
             "kind": "Constructor",
             "name": "init",
-            "printedName": "init(name:identityModelId:externalId:model:property:value:)",
+            "printedName": "init(name:identityModelId:externalId:model:property:value:timestamp:)",
             "children": [
               {
                 "kind": "TypeNominal",
@@ -9905,11 +12257,18 @@
                 "kind": "TypeNominal",
                 "name": "ProtocolComposition",
                 "printedName": "Any"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Date",
+                "printedName": "Foundation.Date",
+                "hasDefaultArg": true,
+                "usr": "s:10Foundation4DateV"
               }
             ],
             "declKind": "Constructor",
-            "usr": "s:15OneSignalOSCore7OSDeltaC4name15identityModelId08externalH05model8property5valueACSS_S2SSgAA7OSModelCSSyptcfc",
-            "mangledName": "$s15OneSignalOSCore7OSDeltaC4name15identityModelId08externalH05model8property5valueACSS_S2SSgAA7OSModelCSSyptcfc",
+            "usr": "s:15OneSignalOSCore7OSDeltaC4name15identityModelId08externalH05model8property5value9timestampACSS_S2SSgAA7OSModelCSSyp10Foundation4DateVtcfc",
+            "mangledName": "$s15OneSignalOSCore7OSDeltaC4name15identityModelId08externalH05model8property5value9timestampACSS_S2SSgAA7OSModelCSSyp10Foundation4DateVtcfc",
             "moduleName": "OneSignalOSCore",
             "declAttributes": [
               "AccessControl"
@@ -13350,63 +15709,63 @@
     {
       "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalOSCore\/Source\/Logging\/OneSignalLogHttpSender.swift",
       "kind": "IntegerLiteral",
-      "offset": 1477,
+      "offset": 1498,
       "length": 2,
       "value": "10"
     },
     {
       "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalOSCore\/Source\/Logging\/OneSignalLogHttpSender.swift",
       "kind": "IntegerLiteral",
-      "offset": 1704,
+      "offset": 1725,
       "length": 2,
       "value": "-1"
     },
     {
       "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalOSCore\/Source\/Logging\/OneSignalLogHttpSender.swift",
       "kind": "IntegerLiteral",
-      "offset": 1758,
+      "offset": 1779,
       "length": 2,
       "value": "-2"
     },
     {
       "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalOSCore\/Source\/Logging\/OneSignalLogHttpSender.swift",
       "kind": "IntegerLiteral",
-      "offset": 2162,
+      "offset": 2183,
       "length": 2,
       "value": "-3"
     },
     {
       "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalOSCore\/Source\/Logging\/OneSignalLogHttpSender.swift",
       "kind": "IntegerLiteral",
-      "offset": 2218,
+      "offset": 2239,
       "length": 3,
       "value": "500"
     },
     {
       "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalOSCore\/Source\/Logging\/OneSignalLogHttpSender.swift",
       "kind": "BooleanLiteral",
-      "offset": 2828,
+      "offset": 2849,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalOSCore\/Source\/Logging\/OneSignalLogHttpSender.swift",
       "kind": "BooleanLiteral",
-      "offset": 2954,
+      "offset": 2975,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalOSCore\/Source\/Logging\/OneSignalLogHttpSender.swift",
       "kind": "BooleanLiteral",
-      "offset": 3419,
+      "offset": 3440,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalOSCore\/Source\/Logging\/OneSignalLogHttpSender.swift",
       "kind": "BooleanLiteral",
-      "offset": 3545,
+      "offset": 3566,
       "length": 4,
       "value": "true"
     },
@@ -13593,6 +15952,62 @@
       "value": "\"no subscription ID yet\""
     },
     {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalOSCore\/Source\/OSSessionService.swift",
+      "kind": "IntegerLiteral",
+      "offset": 6040,
+      "length": 2,
+      "value": "30"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalOSCore\/Source\/OSSessionService.swift",
+      "kind": "IntegerLiteral",
+      "offset": 6045,
+      "length": 2,
+      "value": "60"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalOSCore\/Source\/OSSessionService.swift",
+      "kind": "BooleanLiteral",
+      "offset": 6804,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalOSCore\/Source\/OSSessionService.swift",
+      "kind": "BooleanLiteral",
+      "offset": 7261,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalOSCore\/Source\/OSSessionService.swift",
+      "kind": "IntegerLiteral",
+      "offset": 7409,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalOSCore\/Source\/OSSessionService.swift",
+      "kind": "BooleanLiteral",
+      "offset": 9682,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalOSCore\/Source\/OSSessionService.swift",
+      "kind": "IntegerLiteral",
+      "offset": 22490,
+      "length": 2,
+      "value": "30"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalOSCore\/Source\/OSSessionService.swift",
+      "kind": "IntegerLiteral",
+      "offset": 22664,
+      "length": 1,
+      "value": "0"
+    },
+    {
       "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalOSCore\/Source\/OSOperationRepo.swift",
       "kind": "StringLiteral",
       "offset": 2127,
@@ -13658,42 +16073,63 @@
     {
       "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalOSCore\/Source\/OSOperationRepo.swift",
       "kind": "BooleanLiteral",
-      "offset": 10435,
+      "offset": 10768,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalOSCore\/Source\/Logging\/OSLogCrashHandler.swift",
+      "kind": "IntegerLiteral",
+      "offset": 2324,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalOSCore\/Source\/Logging\/OSLogCrashHandler.swift",
+      "kind": "BooleanLiteral",
+      "offset": 2614,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalOSCore\/Source\/Logging\/OSLogCrashHandler.swift",
+      "kind": "IntegerLiteral",
+      "offset": 2845,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalOSCore\/Source\/Logging\/OSLogCrashHandler.swift",
       "kind": "StringLiteral",
-      "offset": 2048,
+      "offset": 3671,
       "length": 19,
       "value": "\"[OSConsoleLogger]\""
     },
     {
       "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalOSCore\/Source\/Logging\/OSLogCrashHandler.swift",
       "kind": "StringLiteral",
-      "offset": 2315,
+      "offset": 3938,
       "length": 4,
       "value": "\"%@\""
     },
     {
       "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalOSCore\/Source\/Logging\/OSLogCrashHandler.swift",
       "kind": "Array",
-      "offset": 3462,
+      "offset": 5085,
       "length": 349,
       "value": "[\"OneSignal\", \"OneSignalCore\", \"OneSignalExtension\", \"OneSignalFramework\", \"OneSignalInAppMessages\", \"OneSignalKMP\", \"OneSignalLiveActivities\", \"OneSignalLocation\", \"OneSignalNotifications\", \"OneSignalOSCore\", \"OneSignalOutcomes\", \"OneSignalUser\"]"
     },
     {
       "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalOSCore\/Source\/Logging\/OSLogCrashHandler.swift",
       "kind": "StringLiteral",
-      "offset": 3902,
+      "offset": 5525,
       "length": 41,
       "value": "\"com.onesignal.logger.handling-exception\""
     },
     {
       "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalOSCore\/Source\/Logging\/OSLogCrashHandler.swift",
       "kind": "BooleanLiteral",
-      "offset": 4201,
+      "offset": 5861,
       "length": 5,
       "value": "false"
     },
@@ -13847,7 +16283,7 @@
     {
       "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalOSCore\/Source\/OSNewRecordsState.swift",
       "kind": "BooleanLiteral",
-      "offset": 1922,
+      "offset": 2018,
       "length": 5,
       "value": "false"
     },

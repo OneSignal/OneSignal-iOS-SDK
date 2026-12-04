@@ -539,6 +539,10 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) OneSignalUse
 - (void)logout;
 @end
 
+@interface OneSignalUserManagerImpl (SWIFT_EXTENSION(OneSignalUser))
+- (void)startNewSession;
+@end
+
 @interface OneSignalUserManagerImpl (SWIFT_EXTENSION(OneSignalUser)) <OneSignalNotificationsDelegate>
 - (void)setNotificationTypes:(int32_t)notificationTypes;
 - (void)setPushToken:(NSString * _Nonnull)pushToken;
@@ -551,7 +555,6 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) OneSignalUse
 
 @class NSNumber;
 @interface OneSignalUserManagerImpl (SWIFT_EXTENSION(OneSignalUser))
-- (void)startNewSession;
 /// Time processors forward the session time to this method.
 - (void)sendSessionTime:(NSNumber * _Nonnull)sessionTime;
 /// App has been backgrounded. Run background tasks such to flush  the operation repo and hydrating models.
@@ -1166,6 +1169,10 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) OneSignalUse
 - (void)logout;
 @end
 
+@interface OneSignalUserManagerImpl (SWIFT_EXTENSION(OneSignalUser))
+- (void)startNewSession;
+@end
+
 @interface OneSignalUserManagerImpl (SWIFT_EXTENSION(OneSignalUser)) <OneSignalNotificationsDelegate>
 - (void)setNotificationTypes:(int32_t)notificationTypes;
 - (void)setPushToken:(NSString * _Nonnull)pushToken;
@@ -1178,7 +1185,6 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) OneSignalUse
 
 @class NSNumber;
 @interface OneSignalUserManagerImpl (SWIFT_EXTENSION(OneSignalUser))
-- (void)startNewSession;
 /// Time processors forward the session time to this method.
 - (void)sendSessionTime:(NSNumber * _Nonnull)sessionTime;
 /// App has been backgrounded. Run background tasks such to flush  the operation repo and hydrating models.

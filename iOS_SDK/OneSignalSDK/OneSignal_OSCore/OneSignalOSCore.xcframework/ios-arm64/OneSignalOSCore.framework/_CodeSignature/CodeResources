@@ -6,7 +6,7 @@
 	<dict>
 		<key>Headers/OneSignalOSCore-Swift.h</key>
 		<data>
-		izvOcANgl81b1u7AV0pq80RISvc=
+		qGkGcHvhDMelzvhazwrsjswjL4g=
 		</data>
 		<key>Headers/OneSignalOSCore.h</key>
 		<data>
@@ -18,19 +18,19 @@
 		</data>
 		<key>Modules/OneSignalOSCore.swiftmodule/arm64-apple-ios.abi.json</key>
 		<data>
-		K55GgvpIcjNruyESN8y4CApXmpU=
+		8D0N+jvfGzQMWXM/3kvL8aVRtEU=
 		</data>
 		<key>Modules/OneSignalOSCore.swiftmodule/arm64-apple-ios.private.swiftinterface</key>
 		<data>
-		M9uSfeEVhcl2wSFElJ+XNfpy6QY=
+		MXBmZCK11Ocxcb19ci+hnhdi3MY=
 		</data>
 		<key>Modules/OneSignalOSCore.swiftmodule/arm64-apple-ios.swiftdoc</key>
 		<data>
-		GkguehoF5GlzRKpgS5kmChJKLFU=
+		AGcoNtxP+bGqGAyrIPiPHPuWXFc=
 		</data>
 		<key>Modules/OneSignalOSCore.swiftmodule/arm64-apple-ios.swiftinterface</key>
 		<data>
-		U9ZQ3wJTXCc5DUWN6epzGyP+CYw=
+		OtTaciYONZ/FvMuTFQgAcEHvOMM=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -47,7 +47,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			uI82iSJa1262Eeb9pmMCYNnEY3wPREfA9AKy1Eh3QtQ=
+			Ix0Nxp2MwD6/rPSWP8apq2fq7tPm9wi6RoLNeoYlhSg=
 			</data>
 		</dict>
 		<key>Headers/OneSignalOSCore.h</key>
@@ -61,28 +61,28 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			6ur6oQTrC8JWe+P5wxujbBwam8XOH8XfwYcqpHZM5wo=
+			F83ZH36KBgMQrVKASOBI13F4q8ksQVe9SkFJSyypmCQ=
 			</data>
 		</dict>
 		<key>Modules/OneSignalOSCore.swiftmodule/arm64-apple-ios.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ICzV5p+tKQPIVohmetplsmujWSgcJSgu8YXwGIJ/XjY=
+			MatzJ8iqNHDpc8wiUxB3ho5r3WmvG4qZ0RsZjGwAF74=
 			</data>
 		</dict>
 		<key>Modules/OneSignalOSCore.swiftmodule/arm64-apple-ios.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			LvKOD0/mGMkfMcf/O83F5gcpWYSIR82AnwZ/vdfXDb0=
+			cyA2CrtJqfuhDe8eVCrDkDXXJ/8I24fYhireH+dyfbM=
 			</data>
 		</dict>
 		<key>Modules/OneSignalOSCore.swiftmodule/arm64-apple-ios.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			RNxJ5PK6nlrHcMaa7WimrnSPPU2qTgeKqhFw6JciPjw=
+			ORFZE5t1w8lAtDD0R1LkeMKmEkFs76yhiKBxE3dcsJQ=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>

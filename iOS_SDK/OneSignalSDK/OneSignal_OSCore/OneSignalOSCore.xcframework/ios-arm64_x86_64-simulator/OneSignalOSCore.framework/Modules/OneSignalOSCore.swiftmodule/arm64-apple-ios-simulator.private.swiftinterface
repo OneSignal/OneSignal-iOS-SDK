@@ -4,6 +4,7 @@
 // swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.3.3
 import Darwin
 import Foundation
+import MachO
 import Network
 import OneSignalCore
 @_exported import OneSignalOSCore
@@ -45,6 +46,90 @@ public protocol OSConsistencyKeyEnum : Swift.RawRepresentable where Self.RawValu
 @_hasMissingDesignatedInitializers @objc(OSDeviceGestureDetector) final public class OSDeviceGestureDetector : ObjectiveC.NSObject {
   @objc public static func start()
   @objc public static func reset()
+  @objc deinit
+}
+public struct OSSessionUser {
+  public let identityModelId: Swift.String?
+  public let onesignalId: Swift.String?
+  public let pushSubscriptionId: Swift.String?
+  public init(identityModelId: Swift.String?, onesignalId: Swift.String?, pushSubscriptionId: Swift.String?)
+}
+public protocol OSSessionUserProvider : AnyObject {
+  var sessionCurrentUser: OneSignalOSCore.OSSessionUser { get }
+  func sessionOnesignalId(identityModelId: Swift.String) -> Swift.String?
+  func sessionHeartbeat(_ record: OneSignalOSCore.OSSessionRecord)
+  func sessionFirstFocused(_ record: OneSignalOSCore.OSSessionRecord, directAttributionId: Swift.String?)
+}
+public struct OSSessionRecord : Swift.Codable, Swift.Equatable {
+  public let sessionId: Swift.String
+  public let startTime: Foundation.TimeInterval
+  public var activeDuration: Foundation.TimeInterval {
+    get
+  }
+  public let usesSessionsApi: Swift.Bool
+  public let identityModelId: Swift.String?
+  public var onesignalId: Swift.String? {
+    get
+  }
+  public var subscriptionId: Swift.String? {
+    get
+  }
+  public var lastUnfocusTime: Foundation.TimeInterval? {
+    get
+  }
+  public var lastFocusTime: Foundation.TimeInterval? {
+    get
+  }
+  public var lastHeartbeatDuration: Foundation.TimeInterval? {
+    get
+  }
+  public var lastHeartbeatTime: Foundation.TimeInterval? {
+    get
+  }
+  public var awaitingFocus: Swift.Bool? {
+    get
+  }
+  public var reportedDuration: Foundation.TimeInterval {
+    get
+  }
+  public var endTime: Foundation.TimeInterval {
+    get
+  }
+  public static func == (a: OneSignalOSCore.OSSessionRecord, b: OneSignalOSCore.OSSessionRecord) -> Swift.Bool
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct OSSessionStart {
+  public let started: OneSignalOSCore.OSSessionRecord
+  public let directAttributionId: Swift.String?
+  public let ended: OneSignalOSCore.OSSessionRecord?
+}
+@_hasMissingDesignatedInitializers @objc(OSSessionService) final public class OSSessionService : ObjectiveC.NSObject {
+  public static var shared: OneSignalOSCore.OSSessionService {
+    get
+  }
+  @objc public static func onFocus()
+  @objc public static func onUnfocus()
+  @objc public static func onNotificationOpened(_ notificationId: Swift.String)
+  @objc public static func reset()
+  @objc public static func resetAndClearStoredRecord()
+  @objc public static var currentSessionUsesSessionsApi: Swift.Bool {
+    @objc get
+  }
+  final public var currentRecord: OneSignalOSCore.OSSessionRecord? {
+    get
+  }
+  final public func setUserProvider(_ userProvider: any OneSignalOSCore.OSSessionUserProvider)
+  final public func refreshPinnedIds()
+  @discardableResult
+  final public func startNewSession(userProvider: any OneSignalOSCore.OSSessionUserProvider, enqueue: (OneSignalOSCore.OSSessionStart) -> Swift.Void = { _ in }) -> OneSignalOSCore.OSSessionStart
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(OSSessionStartGate) final public class OSSessionStartGate : ObjectiveC.NSObject {
+  @objc public static let shared: OneSignalOSCore.OSSessionStartGate
+  @objc final public func recordInitialization()
+  @objc final public func shouldStartNewSession() -> Swift.Bool
+  @objc final public func beginSessionStart(deduplicate: Swift.Bool) -> Swift.Bool
   @objc deinit
 }
 @_inheritsConvenienceInitializers @objc(OSInputGuard) final public class OSInputGuard : ObjectiveC.NSObject {
@@ -197,6 +282,7 @@ public class OSNewRecordsState {
   public init()
   public func add(_ key: Swift.String, _ overwrite: Swift.Bool = false)
   public func canAccess(_ key: Swift.String) -> Swift.Bool
+  public func isInMissingRetryWindow(_ key: Swift.String) -> Swift.Bool
   @objc deinit
 }
 @_hasMissingDesignatedInitializers final public class OSRequestRetryBackoff {
@@ -291,7 +377,7 @@ public protocol OSModelStoreChangedHandler {
   @objc override dynamic open var description: Swift.String {
     @objc get
   }
-  public init(name: Swift.String, identityModelId: Swift.String, externalId: Swift.String?, model: OneSignalOSCore.OSModel, property: Swift.String, value: Any)
+  public init(name: Swift.String, identityModelId: Swift.String, externalId: Swift.String?, model: OneSignalOSCore.OSModel, property: Swift.String, value: Any, timestamp: Foundation.Date = Date())
   @objc public func encode(with coder: Foundation.NSCoder)
   @objc required public init?(coder: Foundation.NSCoder)
   @objc deinit

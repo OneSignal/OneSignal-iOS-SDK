@@ -2,54 +2,54 @@
 triple:          'x86_64-apple-darwin'
 binary-path:     '/Users/runner/Library/Developer/Xcode/DerivedData/OneSignal-btyiuxasarxrmcazajaxhhgwtsud/Build/Intermediates.noindex/ArchiveIntermediates/OneSignalLocation/InstallationBuildProductsLocation/Library/Frameworks/OneSignalLocation.framework/Versions/A/OneSignalLocation'
 relocations:
-  - { offset: 0xE2BE1, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager locationListeners]', symObjAddr: 0x0, symBinAddr: 0xE10, symSize: 0x50 }
-  - { offset: 0xE2BFB, size: 0x8, addend: 0x0, symName: _foregroundSendLocationWaitTime, symObjAddr: 0x1AB8, symBinAddr: 0x2B80, symSize: 0x0 }
-  - { offset: 0xE2C1D, size: 0x8, addend: 0x0, symName: _requestLocationTimer, symObjAddr: 0xB9D8, symBinAddr: 0x5690, symSize: 0x0 }
-  - { offset: 0xE2C38, size: 0x8, addend: 0x0, symName: _initialLocationSent, symObjAddr: 0xB9E0, symBinAddr: 0x5698, symSize: 0x0 }
-  - { offset: 0xE2C55, size: 0x8, addend: 0x0, symName: _alertSettingsTag, symObjAddr: 0x1AC0, symBinAddr: 0x2B88, symSize: 0x0 }
-  - { offset: 0xE2C77, size: 0x8, addend: 0x0, symName: _locationManager, symObjAddr: 0xBA08, symBinAddr: 0x56C0, symSize: 0x0 }
-  - { offset: 0xE2CB6, size: 0x8, addend: 0x0, symName: _singleInstance, symObjAddr: 0xBA10, symBinAddr: 0x56C8, symSize: 0x0 }
-  - { offset: 0xE2CE3, size: 0x8, addend: 0x0, symName: _lastLocation, symObjAddr: 0xB9F8, symBinAddr: 0x56B0, symSize: 0x0 }
-  - { offset: 0xE2D62, size: 0x8, addend: 0x0, symName: _fcTask, symObjAddr: 0xBA00, symBinAddr: 0x56B8, symSize: 0x0 }
-  - { offset: 0xE2D7F, size: 0x8, addend: 0x0, symName: __locationListeners, symObjAddr: 0xB9E8, symBinAddr: 0x56A0, symSize: 0x0 }
-  - { offset: 0xE2D9A, size: 0x8, addend: 0x0, symName: __mutexObjectForLastLocation, symObjAddr: 0xB9F0, symBinAddr: 0x56A8, symSize: 0x0 }
-  - { offset: 0xE2DB5, size: 0x8, addend: 0x0, symName: _started, symObjAddr: 0xBA18, symBinAddr: 0x56D0, symSize: 0x0 }
-  - { offset: 0xE2DD2, size: 0x8, addend: 0x0, symName: _hasDelayed, symObjAddr: 0xBA19, symBinAddr: 0x56D1, symSize: 0x0 }
-  - { offset: 0xE2DEF, size: 0x8, addend: 0x0, symName: _fallbackToSettings, symObjAddr: 0xBA1A, symBinAddr: 0x56D2, symSize: 0x0 }
-  - { offset: 0xE2E61, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager locationListeners]', symObjAddr: 0x0, symBinAddr: 0xE10, symSize: 0x50 }
-  - { offset: 0xE2EB4, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager mutexObjectForLastLocation]', symObjAddr: 0x50, symBinAddr: 0xE60, symSize: 0x50 }
-  - { offset: 0xE2F07, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager sharedInstance]', symObjAddr: 0xA0, symBinAddr: 0xEB0, symSize: 0x89 }
-  - { offset: 0xE2F82, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager Location]', symObjAddr: 0x129, symBinAddr: 0xF39, symSize: 0x9 }
-  - { offset: 0xE2FB9, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager start]', symObjAddr: 0x132, symBinAddr: 0xF42, symSize: 0x71 }
-  - { offset: 0xE303F, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager setShared:]', symObjAddr: 0x1A3, symBinAddr: 0xFB3, symSize: 0x77 }
-  - { offset: 0xE30BA, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager startLocationSharedWithFlag:]', symObjAddr: 0x21A, symBinAddr: 0x102A, symSize: 0xEC }
-  - { offset: 0xE3186, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager requestPermission]', symObjAddr: 0x306, symBinAddr: 0x1116, symSize: 0x16 }
-  - { offset: 0xE31D8, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager promptLocationFallbackToSettings:completionHandler:]', symObjAddr: 0x31C, symBinAddr: 0x112C, symSize: 0x62 }
-  - { offset: 0xE326E, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager isShared]', symObjAddr: 0x37E, symBinAddr: 0x118E, symSize: 0x4C }
-  - { offset: 0xE32CD, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager lastLocation]', symObjAddr: 0x3CA, symBinAddr: 0x11DA, symSize: 0xD }
-  - { offset: 0xE3300, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager started]', symObjAddr: 0x3D7, symBinAddr: 0x11E7, symSize: 0xC }
-  - { offset: 0xE3333, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager clearLastLocation]', symObjAddr: 0x3E3, symBinAddr: 0x11F3, symSize: 0x4F }
-  - { offset: 0xE337A, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager getLocation:fallbackToSettings:withCompletionHandler:]', symObjAddr: 0x432, symBinAddr: 0x1242, symSize: 0x116 }
-  - { offset: 0xE34F0, size: 0x8, addend: 0x0, symName: '___81+[OneSignalLocationManager getLocation:fallbackToSettings:withCompletionHandler:]_block_invoke', symObjAddr: 0x548, symBinAddr: 0x1358, symSize: 0x2B }
-  - { offset: 0xE3547, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager onFocus:]', symObjAddr: 0x573, symBinAddr: 0x1383, symSize: 0x1C2 }
-  - { offset: 0xE3685, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager beginTask]', symObjAddr: 0x735, symBinAddr: 0x1545, symSize: 0x52 }
-  - { offset: 0xE36D8, size: 0x8, addend: 0x0, symName: '___37+[OneSignalLocationManager beginTask]_block_invoke', symObjAddr: 0x787, symBinAddr: 0x1597, symSize: 0x19 }
-  - { offset: 0xE370B, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager endTask]', symObjAddr: 0x7A0, symBinAddr: 0x15B0, symSize: 0x5D }
-  - { offset: 0xE3766, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager sendAndClearLocationListener:]', symObjAddr: 0x7FD, symBinAddr: 0x160D, symSize: 0x19E }
-  - { offset: 0xE38E8, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager sendCurrentAuthStatusToListeners]', symObjAddr: 0x99B, symBinAddr: 0x17AB, symSize: 0x61 }
-  - { offset: 0xE3985, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager internalGetLocation:fallbackToSettings:]', symObjAddr: 0x9FC, symBinAddr: 0x180C, symSize: 0x81 }
-  - { offset: 0xE3A4A, size: 0x8, addend: 0x0, symName: '___67+[OneSignalLocationManager internalGetLocation:fallbackToSettings:]_block_invoke', symObjAddr: 0xA7D, symBinAddr: 0x188D, symSize: 0x2AA }
-  - { offset: 0xE3C6E, size: 0x8, addend: 0x0, symName: '___67+[OneSignalLocationManager internalGetLocation:fallbackToSettings:]_block_invoke_2', symObjAddr: 0xD27, symBinAddr: 0x1B37, symSize: 0x395 }
-  - { offset: 0xE3F78, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s, symObjAddr: 0x10BC, symBinAddr: 0x1ECC, symSize: 0xF }
-  - { offset: 0xE3FAB, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s, symObjAddr: 0x10CB, symBinAddr: 0x1EDB, symSize: 0xF }
-  - { offset: 0xE3FD6, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager showLocationSettingsAlertController]', symObjAddr: 0x10DA, symBinAddr: 0x1EEA, symSize: 0x90 }
-  - { offset: 0xE4045, size: 0x8, addend: 0x0, symName: '___63+[OneSignalLocationManager showLocationSettingsAlertController]_block_invoke', symObjAddr: 0x116A, symBinAddr: 0x1F7A, symSize: 0xBB }
-  - { offset: 0xE40F9, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager backgroundTaskIsActive]', symObjAddr: 0x1225, symBinAddr: 0x2035, symSize: 0x25 }
-  - { offset: 0xE412D, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager requestLocation]', symObjAddr: 0x124A, symBinAddr: 0x205A, symSize: 0x123 }
-  - { offset: 0xE424A, size: 0x8, addend: 0x0, symName: '-[OneSignalLocationManager locationManager:didUpdateLocations:]', symObjAddr: 0x136D, symBinAddr: 0x217D, symSize: 0x3F2 }
-  - { offset: 0xE45DC, size: 0x8, addend: 0x0, symName: '-[OneSignalLocationManager locationManager:didFailWithError:]', symObjAddr: 0x175F, symBinAddr: 0x256F, symSize: 0xAF }
-  - { offset: 0xE468F, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager resetSendTimer]', symObjAddr: 0x180E, symBinAddr: 0x261E, symSize: 0x6B }
-  - { offset: 0xE46F8, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager sendLocation]', symObjAddr: 0x1879, symBinAddr: 0x2689, symSize: 0x1BF }
-  - { offset: 0xE4B75, size: 0x8, addend: 0x0, symName: _OneSignalLocationVersionString, symObjAddr: 0x0, symBinAddr: 0x2B40, symSize: 0x0 }
-  - { offset: 0xE4BAA, size: 0x8, addend: 0x0, symName: _OneSignalLocationVersionNumber, symObjAddr: 0x38, symBinAddr: 0x2B78, symSize: 0x0 }
+  - { offset: 0xE2C2A, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager locationListeners]', symObjAddr: 0x0, symBinAddr: 0xE10, symSize: 0x54 }
+  - { offset: 0xE2C44, size: 0x8, addend: 0x0, symName: _foregroundSendLocationWaitTime, symObjAddr: 0x1A80, symBinAddr: 0x2B50, symSize: 0x0 }
+  - { offset: 0xE2C66, size: 0x8, addend: 0x0, symName: _requestLocationTimer, symObjAddr: 0xB8B8, symBinAddr: 0x5690, symSize: 0x0 }
+  - { offset: 0xE2C81, size: 0x8, addend: 0x0, symName: _initialLocationSent, symObjAddr: 0xB8C0, symBinAddr: 0x5698, symSize: 0x0 }
+  - { offset: 0xE2C9E, size: 0x8, addend: 0x0, symName: _alertSettingsTag, symObjAddr: 0x1A88, symBinAddr: 0x2B58, symSize: 0x0 }
+  - { offset: 0xE2CC0, size: 0x8, addend: 0x0, symName: _locationManager, symObjAddr: 0xB8E8, symBinAddr: 0x56C0, symSize: 0x0 }
+  - { offset: 0xE2CFF, size: 0x8, addend: 0x0, symName: _singleInstance, symObjAddr: 0xB8F0, symBinAddr: 0x56C8, symSize: 0x0 }
+  - { offset: 0xE2D2C, size: 0x8, addend: 0x0, symName: _lastLocation, symObjAddr: 0xB8D8, symBinAddr: 0x56B0, symSize: 0x0 }
+  - { offset: 0xE2DAB, size: 0x8, addend: 0x0, symName: _fcTask, symObjAddr: 0xB8E0, symBinAddr: 0x56B8, symSize: 0x0 }
+  - { offset: 0xE2DC8, size: 0x8, addend: 0x0, symName: __locationListeners, symObjAddr: 0xB8C8, symBinAddr: 0x56A0, symSize: 0x0 }
+  - { offset: 0xE2DE3, size: 0x8, addend: 0x0, symName: __mutexObjectForLastLocation, symObjAddr: 0xB8D0, symBinAddr: 0x56A8, symSize: 0x0 }
+  - { offset: 0xE2DFE, size: 0x8, addend: 0x0, symName: _started, symObjAddr: 0xB8F8, symBinAddr: 0x56D0, symSize: 0x0 }
+  - { offset: 0xE2E1B, size: 0x8, addend: 0x0, symName: _hasDelayed, symObjAddr: 0xB8F9, symBinAddr: 0x56D1, symSize: 0x0 }
+  - { offset: 0xE2E38, size: 0x8, addend: 0x0, symName: _fallbackToSettings, symObjAddr: 0xB8FA, symBinAddr: 0x56D2, symSize: 0x0 }
+  - { offset: 0xE2EAA, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager locationListeners]', symObjAddr: 0x0, symBinAddr: 0xE10, symSize: 0x54 }
+  - { offset: 0xE2EFD, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager mutexObjectForLastLocation]', symObjAddr: 0x54, symBinAddr: 0xE64, symSize: 0x54 }
+  - { offset: 0xE2F50, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager sharedInstance]', symObjAddr: 0xA8, symBinAddr: 0xEB8, symSize: 0x8D }
+  - { offset: 0xE2FCB, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager Location]', symObjAddr: 0x135, symBinAddr: 0xF45, symSize: 0x9 }
+  - { offset: 0xE3002, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager start]', symObjAddr: 0x13E, symBinAddr: 0xF4E, symSize: 0x6D }
+  - { offset: 0xE3088, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager setShared:]', symObjAddr: 0x1AB, symBinAddr: 0xFBB, symSize: 0x6F }
+  - { offset: 0xE310B, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager startLocationSharedWithFlag:]', symObjAddr: 0x21A, symBinAddr: 0x102A, symSize: 0xD9 }
+  - { offset: 0xE31D7, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager requestPermission]', symObjAddr: 0x2F3, symBinAddr: 0x1103, symSize: 0x17 }
+  - { offset: 0xE322B, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager promptLocationFallbackToSettings:completionHandler:]', symObjAddr: 0x30A, symBinAddr: 0x111A, symSize: 0x63 }
+  - { offset: 0xE32C9, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager isShared]', symObjAddr: 0x36D, symBinAddr: 0x117D, symSize: 0x4C }
+  - { offset: 0xE3328, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager lastLocation]', symObjAddr: 0x3B9, symBinAddr: 0x11C9, symSize: 0xD }
+  - { offset: 0xE335B, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager started]', symObjAddr: 0x3C6, symBinAddr: 0x11D6, symSize: 0xC }
+  - { offset: 0xE338E, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager clearLastLocation]', symObjAddr: 0x3D2, symBinAddr: 0x11E2, symSize: 0x50 }
+  - { offset: 0xE33DD, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager getLocation:fallbackToSettings:withCompletionHandler:]', symObjAddr: 0x422, symBinAddr: 0x1232, symSize: 0x116 }
+  - { offset: 0xE3553, size: 0x8, addend: 0x0, symName: '___81+[OneSignalLocationManager getLocation:fallbackToSettings:withCompletionHandler:]_block_invoke', symObjAddr: 0x538, symBinAddr: 0x1348, symSize: 0x2C }
+  - { offset: 0xE35AA, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager onFocus:]', symObjAddr: 0x564, symBinAddr: 0x1374, symSize: 0x1A7 }
+  - { offset: 0xE36F0, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager beginTask]', symObjAddr: 0x70B, symBinAddr: 0x151B, symSize: 0x53 }
+  - { offset: 0xE374B, size: 0x8, addend: 0x0, symName: '___37+[OneSignalLocationManager beginTask]_block_invoke', symObjAddr: 0x75E, symBinAddr: 0x156E, symSize: 0x1A }
+  - { offset: 0xE377E, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager endTask]', symObjAddr: 0x778, symBinAddr: 0x1588, symSize: 0x5D }
+  - { offset: 0xE37D9, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager sendAndClearLocationListener:]', symObjAddr: 0x7D5, symBinAddr: 0x15E5, symSize: 0x19F }
+  - { offset: 0xE3963, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager sendCurrentAuthStatusToListeners]', symObjAddr: 0x974, symBinAddr: 0x1784, symSize: 0x62 }
+  - { offset: 0xE3A08, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager internalGetLocation:fallbackToSettings:]', symObjAddr: 0x9D6, symBinAddr: 0x17E6, symSize: 0x81 }
+  - { offset: 0xE3ACD, size: 0x8, addend: 0x0, symName: '___67+[OneSignalLocationManager internalGetLocation:fallbackToSettings:]_block_invoke', symObjAddr: 0xA57, symBinAddr: 0x1867, symSize: 0x2AA }
+  - { offset: 0xE3CF1, size: 0x8, addend: 0x0, symName: '___67+[OneSignalLocationManager internalGetLocation:fallbackToSettings:]_block_invoke_2', symObjAddr: 0xD01, symBinAddr: 0x1B11, symSize: 0x394 }
+  - { offset: 0xE4005, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s, symObjAddr: 0x1095, symBinAddr: 0x1EA5, symSize: 0x10 }
+  - { offset: 0xE403A, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s, symObjAddr: 0x10A5, symBinAddr: 0x1EB5, symSize: 0x10 }
+  - { offset: 0xE4065, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager showLocationSettingsAlertController]', symObjAddr: 0x10B5, symBinAddr: 0x1EC5, symSize: 0x91 }
+  - { offset: 0xE40DC, size: 0x8, addend: 0x0, symName: '___63+[OneSignalLocationManager showLocationSettingsAlertController]_block_invoke', symObjAddr: 0x1146, symBinAddr: 0x1F56, symSize: 0xBC }
+  - { offset: 0xE4190, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager backgroundTaskIsActive]', symObjAddr: 0x1202, symBinAddr: 0x2012, symSize: 0x25 }
+  - { offset: 0xE41C4, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager requestLocation]', symObjAddr: 0x1227, symBinAddr: 0x2037, symSize: 0x124 }
+  - { offset: 0xE42E9, size: 0x8, addend: 0x0, symName: '-[OneSignalLocationManager locationManager:didUpdateLocations:]', symObjAddr: 0x134B, symBinAddr: 0x215B, symSize: 0x3F2 }
+  - { offset: 0xE467B, size: 0x8, addend: 0x0, symName: '-[OneSignalLocationManager locationManager:didFailWithError:]', symObjAddr: 0x173D, symBinAddr: 0x254D, symSize: 0xA5 }
+  - { offset: 0xE472E, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager resetSendTimer]', symObjAddr: 0x17E2, symBinAddr: 0x25F2, symSize: 0x6C }
+  - { offset: 0xE4797, size: 0x8, addend: 0x0, symName: '+[OneSignalLocationManager sendLocation]', symObjAddr: 0x184E, symBinAddr: 0x265E, symSize: 0x1B3 }
+  - { offset: 0xE4C1C, size: 0x8, addend: 0x0, symName: _OneSignalLocationVersionString, symObjAddr: 0x0, symBinAddr: 0x2B10, symSize: 0x0 }
+  - { offset: 0xE4C51, size: 0x8, addend: 0x0, symName: _OneSignalLocationVersionNumber, symObjAddr: 0x38, symBinAddr: 0x2B48, symSize: 0x0 }
 ...
