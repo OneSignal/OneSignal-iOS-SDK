@@ -1,21 +1,10 @@
 <p align="center">
-  <img src="https://media.onesignal.com/cms/Website%20Layout/logo-red.svg"/>
+  <a href="https://onesignal.com"><img src="https://raw.githubusercontent.com/OneSignal/sdk-shared/main/assets/onesignal_logo_icon.png" alt="OneSignal" width="80"></a>
 </p>
 
-### OneSignal iOS SDK
-[![CocoaPods](https://img.shields.io/cocoapods/v/OneSignal.svg)](https://cocoapods.org/pods/OneSignal) [![Carthage compatible](https://img.shields.io/badge/Carthage-compatible-4BC51D.svg)](https://github.com/Carthage/Carthage) [![SwiftPM Compatible](https://img.shields.io/badge/SwiftPM-Compatible-brightgreen.svg)](https://goo.gl/E01ufX) [![Build Status](https://travis-ci.org/OneSignal/OneSignal-iOS-SDK.svg?branch=master)](https://travis-ci.org/OneSignal/OneSignal-iOS-SDK)
+<h1 align="center">OneSignal iOS SDK</h1>
 
----
-
-#### Migrating from v4 or earlier?
-
-See our [Migration Guide](MIGRATION_GUIDE.md) for detailed instructions on upgrading to v5.x.x.
-
----
-
-[OneSignal](https://www.onesignal.com) is a free email, sms, push notification, and in-app message service for mobile apps. This plugin makes it easy to integrate your native iOS app with OneSignal.
-
-<p align="center"><img src="https://github.com/user-attachments/assets/8e75f4c6-9ac5-468c-b47b-a111eedb628f" width="400" alt="iOS Notification"></p>
+<p align="center">Push notifications, in-app messages, and Live Activities for iOS apps.</p>
 
 #### Installation
 See OneSignal's [iOS Native SDK Setup Guide](https://documentation.onesignal.com/docs/ios-sdk-setup) for documentation.
