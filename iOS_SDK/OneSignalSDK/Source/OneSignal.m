@@ -197,6 +197,19 @@ static OneSignalReceiveReceiptsController* _receiveReceiptsController;
     [OneSignalUserManagerImpl.sharedInstance loginWithExternalId:externalId token:token];
 }
 
++ (void)login:(NSString * _Nonnull)externalId
+       profile:(OneSignalUserProfile * _Nullable)profile
+    completion:(void (^ _Nonnull)(OneSignalLoginResult * _Nonnull result))completion {
+    [self login:externalId profile:profile withToken:nil completion:completion];
+}
+
++ (void)login:(NSString * _Nonnull)externalId
+       profile:(OneSignalUserProfile * _Nullable)profile
+     withToken:(NSString * _Nullable)token
+    completion:(void (^ _Nonnull)(OneSignalLoginResult * _Nonnull result))completion {
+    [OneSignalUserManagerImpl.sharedInstance loginWithExternalId:externalId token:token profile:profile completion:completion];
+}
+
 + (void)addUserJwtInvalidatedListener:(id<OSUserJwtInvalidatedListener> _Nonnull)listener {
     [OneSignalUserManagerImpl.sharedInstance addUserJwtInvalidatedListener:listener];
 }

@@ -415,6 +415,9 @@ class OSUserExecutor {
                 // on its own, and the delayed retry below is what picks it up.
                 if self.auth.parkedForToken(request) {
                     awaitingToken = true
+                    // The request stays queued and goes out once the app supplies a token, but the caller of
+                    // an awaited login gets its one answer now rather than waiting on the app.
+                    (request as? OSRequestCreateUser)?.completeLogin(.failure(.unknown, "Identity Verification requires a JWT for this external ID. Pass one to login or call updateUserJwt."))
                     continue
                 }
                 OneSignalLog.onesignalLog(.LL_WARN, message: "OSUserExecutor.executePendingRequests() is blocked by unexecutable request \(request)")
@@ -451,9 +454,22 @@ class OSUserExecutor {
 // MARK: - Execution
 extension OSUserExecutor {
     // We will pass minimal properties to this request
-    func createUser(_ user: OSUserInternal) {
+    func createUser(
+        _ user: OSUserInternal,
+        profile: OneSignalUserProfile? = nil,
+        mergeOnesignalId: String? = nil,
+        completion: ((OneSignalLoginResult) -> Void)? = nil
+    ) {
         let originalPushToken = user.pushSubscriptionModel.address
-        let request = OSRequestCreateUser(identityModel: user.identityModel, propertiesModel: user.propertiesModel, pushSubscriptionModel: user.pushSubscriptionModel, originalPushToken: originalPushToken)
+        let request = OSRequestCreateUser(
+            identityModel: user.identityModel,
+            propertiesModel: user.propertiesModel,
+            pushSubscriptionModel: user.pushSubscriptionModel,
+            originalPushToken: originalPushToken,
+            profile: profile,
+            mergeOnesignalId: mergeOnesignalId
+        )
+        request.loginCompletion = completion
 
         appendToQueue(request)
 
@@ -463,8 +479,15 @@ extension OSUserExecutor {
     /**
      This Create User call expects an external ID and the Identity Model to hydrate with the OneSignal ID
      */
-    func createUser(aliasLabel: String, aliasId: String, identityModel: OSIdentityModel) {
-        let request = OSRequestCreateUser(aliasLabel: aliasLabel, aliasId: aliasId, identityModel: identityModel)
+    func createUser(
+        aliasLabel: String,
+        aliasId: String,
+        identityModel: OSIdentityModel,
+        profile: OneSignalUserProfile? = nil,
+        completion: ((OneSignalLoginResult) -> Void)? = nil
+    ) {
+        let request = OSRequestCreateUser(aliasLabel: aliasLabel, aliasId: aliasId, identityModel: identityModel, profile: profile)
+        request.loginCompletion = completion
         appendToQueue(request)
         executePendingRequests()
     }
@@ -472,6 +495,11 @@ extension OSUserExecutor {
     func executeCreateUserRequest(_ request: OSRequestCreateUser) {
         guard !request.sentToClient, !retryBackoff.isWaiting(request) else {
             return
+        }
+
+        // The merge is for requests sent unsigned. By now the requirement is known.
+        if request.mergedOnesignalId != nil, identityVerificationService.ivBehaviorActive {
+            request.abandonMerge()
         }
 
         if OneSignalUserManagerImpl.sharedInstance.currentUser(matching: request.identityModel.modelId) != nil {
@@ -485,9 +513,7 @@ extension OSUserExecutor {
             // Identified but not current: omit push so a parked Create User can't transfer the device
             // subscription after another login took it. Keep push for anonymous creates — the server
             // requires a subscription, and with IV off those requests don't sit behind a later user.
-            request.parameters?.removeValue(forKey: "subscriptions")
-            request.pushSubscriptionModel = nil
-            request.originalPushToken = nil
+            request.removePushSubscription()
         }
 
         guard request.prepareForExecution(newRecordsState: newRecordsState, auth: auth)
@@ -511,6 +537,7 @@ extension OSUserExecutor {
                 )
                 // Must follow the hydrate; see `dropIdentifyUsersThatCanNeverPrepare`.
                 self.removeFromQueue(request)
+                request.completeLogin(self.loginResult(for: request, response: response))
 
                 // If this user already exists and we logged into an external_id, fetch the user data
                 // Fetch the user only if its the current user and non-anonymous
@@ -541,12 +568,24 @@ extension OSUserExecutor {
             let responseType = OSNetworkingUtils.getResponseStatusType(error.code)
             if responseType == .unauthorized, self.auth.handleUnauthorized(request) {
                 OneSignalLog.onesignalLog(.LL_INFO, message: message)
+                // The request is held for a new token, so this answer is the awaited login's only one.
+                request.completeLogin(.failure(self.loginError(from: error)))
                 // Held rather than paused: `updateUserJwt` resumes work by flushing, which a paused Repo drops.
                 // Ordering does not need the pause — every Request for this user waits on an `onesignal_id`.
                 OneSignalLog.onesignalLog(.LL_DEBUG, message: "OSUserExecutor holding \(request) for a new token")
                 // A replacement token supplied while this was in flight has already released what it could;
                 // re-enter so that token is used now rather than waiting on another wake.
                 self.executePendingRequests()
+            } else if request.mergedOnesignalId != nil, self.serverRefusedMerge(error, responseType: responseType) {
+                OneSignalLog.onesignalLog(.LL_INFO, message: "\(message). Retrying without the anonymous onesignal_id")
+                request.abandonMerge()
+                self.dispatchQueue.async {
+                    request.sentToClient = false
+                    self._executePendingRequests()
+                }
+            } else if request.profileLogin, responseType != .retryable {
+                OneSignalLog.onesignalLog(.LL_ERROR, message: message)
+                self.failComposite(request, error: error)
             } else if responseType != .retryable {
                 OneSignalLog.onesignalLog(.LL_ERROR, message: message)
                 // A failed create user request would leave the SDK in a bad state
@@ -570,6 +609,74 @@ extension OSUserExecutor {
                 self.retryLater(request, error: error)
             }
         }
+    }
+
+    /// Only the anonymous id can be why Create User failed: a 404 means the server no longer has that user, and a
+    /// 409 that names `onesignal_id` means another user already owns it. Any other 4xx is the payload, so a second
+    /// request would fail the same way. A 409 with no readable detail is given the benefit of the doubt.
+    func serverRefusedMerge(_ error: OneSignalClientError, responseType: OSResponseStatusType) -> Bool {
+        switch responseType {
+        case .missing:
+            return true
+        case .conflict:
+            let details = OneSignalError.fromBackendResponse(httpStatus: error.code, response: error.response).details
+                .filter { $0.backendCode != nil || !conflictingAliases(of: $0).isEmpty }
+            return details.isEmpty || details.contains { conflictingAliases(of: $0)[OS_ONESIGNAL_ID] != nil }
+        default:
+            return false
+        }
+    }
+
+    private func conflictingAliases(of detail: OneSignalErrorDetail) -> [String: Any] {
+        return detail.meta?["conflicting_aliases"] as? [String: Any] ?? [:]
+    }
+
+    private func loginError(from error: OneSignalClientError) -> OneSignalError {
+        return OneSignalError.fromBackendResponse(httpStatus: error.code, response: error.response, fallbackMessage: error.message)
+    }
+
+    /**
+     A composite login the server rejected for good, such as a 409 on an alias another user owns. Retrying
+     would fail forever, so it is dropped rather than held for the next session, and the user it was
+     creating goes back to anonymous instead of staying half-logged-in under an `external_id` the server
+     never accepted.
+     */
+    private func failComposite(_ request: OSRequestCreateUser, error: OneSignalClientError) {
+        removeFromQueue(request)
+        request.completeLogin(.failure(loginError(from: error)))
+        OneSignalUserManagerImpl.sharedInstance.recoverFromFailedLogin(of: request.identityModel)
+        executePendingRequests()
+    }
+
+    /// The receipt for one login. Subscription IDs are matched by the address that was sent, and there is no
+    /// fallback to "the first subscription of that type": a user with several emails would be handed an
+    /// arbitrary one as though it were the one just added.
+    func loginResult(for request: OSRequestCreateUser, response: [AnyHashable: Any]) -> OneSignalLoginResult {
+        let identity = parseIdentityObjectResponse(response)
+        guard let onesignalId = identity?[OS_ONESIGNAL_ID] ?? request.identityModel.onesignalId,
+              let externalId = request.identityModel.externalId ?? identity?[OS_EXTERNAL_ID] else {
+            return .failure(.unknown, "Login response did not carry the OneSignal ID.")
+        }
+        let subscriptions = parseSubscriptionObjectResponse(response) ?? []
+        return .success(OneSignalLoginData(
+            onesignalId: onesignalId,
+            externalId: externalId,
+            emailSubscriptionId: subscriptionId(in: subscriptions, type: .email, address: request.profileEmail),
+            smsSubscriptionId: subscriptionId(in: subscriptions, type: .sms, address: request.profileSms)
+        ))
+    }
+
+    private func subscriptionId(in subscriptions: [[String: Any]], type: OSSubscriptionType, address: String?) -> String? {
+        guard let address, !address.isEmpty else {
+            return nil
+        }
+        let isCaseInsensitive = type == .email
+        return subscriptions.first { subscription in
+            guard subscription["type"] as? String == type.rawValue, let token = subscription["token"] as? String else {
+                return false
+            }
+            return isCaseInsensitive ? token.caseInsensitiveCompare(address) == .orderedSame : token == address
+        }?["id"] as? String
     }
 
     func fetchIdentityBySubscription(_ user: OSUserInternal) {

@@ -43,6 +43,10 @@
 /* End PBXAggregateTarget section */
 
 /* Begin PBXBuildFile section */
+		7B8553C18929CFF65DAE3431 /* CompositeLoginIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C74663397D375EF498CB7429 /* CompositeLoginIntegrationTests.swift */; };
+		BEB65BA9583CFB94B0E48083 /* OneSignalResultTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D158959E47DD1AD767348915 /* OneSignalResultTests.swift */; };
+		D45C81B6724A5C7285336552 /* OneSignalUserProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6217D1A4D70CBAA1C7A4B7A4 /* OneSignalUserProfile.swift */; };
+		D14A726EB616681CE865FDEC /* OneSignalResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FF53A708E0EB2845B185C04 /* OneSignalResult.swift */; };
 		03217239238278EB004F0E85 /* DelayedSelectors.m in Sources */ = {isa = PBXBuildFile; fileRef = 03217238238278EB004F0E85 /* DelayedSelectors.m */; };
 		03389F691FB548A0006537F0 /* OneSignalTrackFirebaseAnalyticsOverrider.m in Sources */ = {isa = PBXBuildFile; fileRef = 03389F681FB548A0006537F0 /* OneSignalTrackFirebaseAnalyticsOverrider.m */; };
 		03866CBD2378A33B0009C1D8 /* OutcomeIntegrationTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 03866CBC2378A33B0009C1D8 /* OutcomeIntegrationTests.m */; };
@@ -1414,6 +1418,10 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		C74663397D375EF498CB7429 /* CompositeLoginIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompositeLoginIntegrationTests.swift; sourceTree = "<group>"; };
+		D158959E47DD1AD767348915 /* OneSignalResultTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneSignalResultTests.swift; sourceTree = "<group>"; };
+		6217D1A4D70CBAA1C7A4B7A4 /* OneSignalUserProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneSignalUserProfile.swift; sourceTree = "<group>"; };
+		0FF53A708E0EB2845B185C04 /* OneSignalResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneSignalResult.swift; sourceTree = "<group>"; };
 		03217237238278EB004F0E85 /* DelayedSelectors.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DelayedSelectors.h; sourceTree = "<group>"; };
 		03217238238278EB004F0E85 /* DelayedSelectors.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DelayedSelectors.m; sourceTree = "<group>"; };
 		03389F671FB548A0006537F0 /* OneSignalTrackFirebaseAnalyticsOverrider.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OneSignalTrackFirebaseAnalyticsOverrider.h; sourceTree = "<group>"; };
@@ -2624,6 +2632,8 @@
 				5953656ACCC21358BC0CF2F0 /* OSIdentityModelTests.swift */,
 				B5809B47EB4F2478099697CE /* OSUserJwtRepoTests.swift */,
 				80DC5517E6EB5B26CF980CC5 /* UserJwtApiTests.swift */,
+				C74663397D375EF498CB7429 /* CompositeLoginIntegrationTests.swift */,
+				D158959E47DD1AD767348915 /* OneSignalResultTests.swift */,
 				54FC986DDF6546AB251EA0A7 /* XCTestCase+AsyncWork.swift */,
 				5663A0010000000000000002 /* OSUserExecutor+Snapshot.swift */,
 				3881024646E7F0DE05158442 /* DeltaOwnershipTests.swift */,
@@ -3040,6 +3050,8 @@
 				DE69E1A9282ED8790090BB3D /* UnitTestApp-Bridging-Header.h */,
 				3C0EF49D28A1DBCB00E5434B /* OSUserInternalImpl.swift */,
 				DE69E1AA282ED8790090BB3D /* OneSignalUserManagerImpl.swift */,
+				6217D1A4D70CBAA1C7A4B7A4 /* OneSignalUserProfile.swift */,
+				0FF53A708E0EB2845B185C04 /* OneSignalResult.swift */,
 				3C277D7D2BD76E0000857606 /* OSIdentityModelRepo.swift */,
 				3C2C7DC7288F3C020020F9AE /* OSSubscriptionModel.swift */,
 				3CE92279289FA88B001B1062 /* OSIdentityModelStoreListener.swift */,
@@ -4861,6 +4873,8 @@
 				B5FBED8247288744EB484CB5 /* OSIdentityModelTests.swift in Sources */,
 				2DB99C76F3532383C3B81D09 /* OSUserJwtRepoTests.swift in Sources */,
 				9224347AAE3E092B5743380D /* UserJwtApiTests.swift in Sources */,
+				7B8553C18929CFF65DAE3431 /* CompositeLoginIntegrationTests.swift in Sources */,
+				BEB65BA9583CFB94B0E48083 /* OneSignalResultTests.swift in Sources */,
 				AE95DD5B72F1D102F6D6062A /* XCTestCase+AsyncWork.swift in Sources */,
 				5663A0010000000000000001 /* OSUserExecutor+Snapshot.swift in Sources */,
 				99B1615D0132AFAA981A9AD3 /* DeltaOwnershipTests.swift in Sources */,
@@ -5068,6 +5082,8 @@
 			files = (
 				3CE795F928DB99B500736BD4 /* OSSubscriptionModelStoreListener.swift in Sources */,
 				DE69E1AC282ED87A0090BB3D /* OneSignalUserManagerImpl.swift in Sources */,
+				D45C81B6724A5C7285336552 /* OneSignalUserProfile.swift in Sources */,
+				D14A726EB616681CE865FDEC /* OneSignalResult.swift in Sources */,
 				3C9AD6CF2B228B7800BC1540 /* OSRequestAddAliases.swift in Sources */,
 				3C9AD6D32B228BB000BC1540 /* OSRequestUpdateProperties.swift in Sources */,
 				3C9AD6CD2B228B6300BC1540 /* OSRequestFetchUser.swift in Sources */,

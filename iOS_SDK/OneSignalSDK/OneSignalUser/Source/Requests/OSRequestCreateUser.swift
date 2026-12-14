@@ -28,6 +28,10 @@
 import OneSignalCore
 import OneSignalOSCore
 
+/// Marks a Create User built by a composite login, so it can be counted. Carries no user data.
+let OS_API_METHOD_HEADER = "OneSignal-API-Method"
+let OS_API_METHOD_LOGIN_WITH_PROFILE = "login_with_profile"
+
 /**
  This request will be made with the minimum information needed. The payload will contain an externalId or no identities.
  The push subscription may or may not have a token or suscriptionId already.
@@ -54,6 +58,35 @@ class OSRequestCreateUser: OneSignalRequest, OSUserRequest {
      */
     let addsNewRecords: Bool
 
+    /// Set when the request was built by `login(externalId:profile:)`, including an empty profile. It
+    /// marks the request with `OneSignal-API-Method` and, unlike the completion, survives a relaunch.
+    let profileLogin: Bool
+
+    /// The email and SMS subscriptions of a composite login, appended after the push subscription.
+    private(set) var profileSubscriptions: [[String: Any]] = []
+
+    /// The addresses sent in this request, used to find their subscription IDs in the response.
+    private(set) var profileEmail: String?
+    private(set) var profileSms: String?
+
+    /// The anonymous user's `onesignal_id`, sent so Create User attaches the external ID to that user.
+    /// Cleared if the server refuses the merge, after which the request goes out without it.
+    private(set) var mergedOnesignalId: String?
+
+    /// Answers the awaited `login`. Not encoded: a relaunch still sends the request but nobody is waiting.
+    var loginCompletion: ((OneSignalLoginResult) -> Void)?
+    private let loginCompletionLock = NSLock()
+
+    /// Answers the awaited `login` once. A later call, such as the response arriving after a token park
+    /// already answered, finds nobody waiting.
+    func completeLogin(_ result: OneSignalLoginResult) {
+        let completion = loginCompletionLock.withLock { () -> ((OneSignalLoginResult) -> Void)? in
+            defer { loginCompletion = nil }
+            return loginCompletion
+        }
+        completion?(result)
+    }
+
     /// See the ownership convention in `OSUserRequest.swift`.
     var ownerExternalId: String? { return identityModel.externalId }
 
@@ -78,6 +111,11 @@ class OSRequestCreateUser: OneSignalRequest, OSUserRequest {
         }
 
         _ = self.addPushSubscriptionIdToAdditionalHeaders()
+        if profileLogin {
+            var headers = self.additionalHeaders ?? [String: String]()
+            headers[OS_API_METHOD_HEADER] = OS_API_METHOD_LOGIN_WITH_PROFILE
+            self.additionalHeaders = headers
+        }
         self.path = "apps/\(appId)/users"
         return true
     }
@@ -88,30 +126,49 @@ class OSRequestCreateUser: OneSignalRequest, OSUserRequest {
             return
         }
         self.pushSubscriptionModel = pushSubscriptionModel
-        self.parameters?["subscriptions"] = [pushSubscriptionModel.jsonRepresentation()]
+        self.parameters?["subscriptions"] = [pushSubscriptionModel.jsonRepresentation()] + profileSubscriptions
         self.originalPushToken = pushSubscriptionModel.address
     }
 
-    init(identityModel: OSIdentityModel, propertiesModel: OSPropertiesModel, pushSubscriptionModel: OSSubscriptionModel, originalPushToken: String?) {
+    init(
+        identityModel: OSIdentityModel,
+        propertiesModel: OSPropertiesModel,
+        pushSubscriptionModel: OSSubscriptionModel,
+        originalPushToken: String?,
+        profile: OneSignalUserProfile? = nil,
+        mergeOnesignalId: String? = nil
+    ) {
         self.identityModel = identityModel
         self.pushSubscriptionModel = pushSubscriptionModel
         self.originalPushToken = originalPushToken
         self.addsNewRecords = true
+        self.profileLogin = profile != nil
+        self.profileSubscriptions = profile?.subscriptionObjects() ?? []
+        self.profileEmail = profile?.email
+        self.profileSms = profile?.sms
+        self.mergedOnesignalId = mergeOnesignalId
         self.stringDescription = "<OSRequestCreateUser with external_id: \(identityModel.externalId ?? "nil")>"
         super.init()
 
         var params: [String: Any] = [:]
 
         // Identity Object
-        params["identity"] = [:]
+        var identity: [String: String] = profile?.sendableAliases ?? [:]
         if let externalId = identityModel.externalId {
-            params["identity"] = [OS_EXTERNAL_ID: externalId]
+            identity[OS_EXTERNAL_ID] = externalId
         }
+        if let mergeOnesignalId {
+            identity[OS_ONESIGNAL_ID] = mergeOnesignalId
+        }
+        params["identity"] = identity
 
         // Properties Object
         var propertiesObject: [String: Any] = [:]
         propertiesObject["language"] = propertiesModel.language
         propertiesObject["timezone_id"] = propertiesModel.timezoneId
+        if let tags = profile?.tags, !tags.isEmpty {
+            propertiesObject["tags"] = tags
+        }
         params["properties"] = propertiesObject
 
         params["refresh_device_metadata"] = true
@@ -120,16 +177,49 @@ class OSRequestCreateUser: OneSignalRequest, OSUserRequest {
         self.method = POST
     }
 
-    init(aliasLabel: String, aliasId: String, identityModel: OSIdentityModel) {
+    init(aliasLabel: String, aliasId: String, identityModel: OSIdentityModel, profile: OneSignalUserProfile? = nil) {
         self.identityModel = identityModel
         self.addsNewRecords = false
+        self.profileLogin = profile != nil
+        self.profileSubscriptions = profile?.subscriptionObjects() ?? []
+        self.profileEmail = profile?.email
+        self.profileSms = profile?.sms
         self.stringDescription = "<OSRequestCreateUser with \(aliasLabel): \(aliasId)>"
         super.init()
-        self.parameters = [
-            "identity": [aliasLabel: aliasId],
+        var identity = profile?.sendableAliases ?? [:]
+        identity[aliasLabel] = aliasId
+        var params: [String: Any] = [
+            "identity": identity,
             "refresh_device_metadata": true
         ]
+        if let tags = profile?.tags, !tags.isEmpty {
+            params["properties"] = ["tags": tags]
+        }
+        if !profileSubscriptions.isEmpty {
+            params["subscriptions"] = profileSubscriptions
+        }
+        self.parameters = params
         self.method = POST
+    }
+
+    /// Takes the anonymous `onesignal_id` back out of the body once the server has refused the merge.
+    func abandonMerge() {
+        mergedOnesignalId = nil
+        if var identity = parameters?["identity"] as? [String: String] {
+            identity.removeValue(forKey: OS_ONESIGNAL_ID)
+            parameters?["identity"] = identity
+        }
+    }
+
+    /// Drops the push subscription from the body and keeps the composite login's own addresses.
+    func removePushSubscription() {
+        if profileSubscriptions.isEmpty {
+            parameters?.removeValue(forKey: "subscriptions")
+        } else {
+            parameters?["subscriptions"] = profileSubscriptions
+        }
+        pushSubscriptionModel = nil
+        originalPushToken = nil
     }
 
     func encode(with coder: NSCoder) {
@@ -137,6 +227,11 @@ class OSRequestCreateUser: OneSignalRequest, OSUserRequest {
         coder.encode(pushSubscriptionModel, forKey: "pushSubscriptionModel")
         coder.encode(originalPushToken, forKey: "originalPushToken")
         coder.encode(addsNewRecords, forKey: "addsNewRecords")
+        coder.encode(profileLogin, forKey: "profileLogin")
+        coder.encode(profileSubscriptions, forKey: "profileSubscriptions")
+        coder.encode(profileEmail, forKey: "profileEmail")
+        coder.encode(profileSms, forKey: "profileSms")
+        coder.encode(mergedOnesignalId, forKey: "mergedOnesignalId")
         coder.encode(parameters, forKey: "parameters")
         coder.encode(method.rawValue, forKey: "method") // Encodes as String
         coder.encode(timestamp, forKey: "timestamp")
@@ -159,6 +254,12 @@ class OSRequestCreateUser: OneSignalRequest, OSUserRequest {
         self.addsNewRecords = coder.containsValue(forKey: "addsNewRecords")
             ? coder.decodeBool(forKey: "addsNewRecords")
             : true
+        // Absent in a cache written before composite login: an identity-only request.
+        self.profileLogin = coder.containsValue(forKey: "profileLogin") && coder.decodeBool(forKey: "profileLogin")
+        self.profileSubscriptions = coder.decodeObject(forKey: "profileSubscriptions") as? [[String: Any]] ?? []
+        self.profileEmail = coder.decodeObject(forKey: "profileEmail") as? String
+        self.profileSms = coder.decodeObject(forKey: "profileSms") as? String
+        self.mergedOnesignalId = coder.decodeObject(forKey: "mergedOnesignalId") as? String
         self.stringDescription = "<OSRequestCreateUser with external_id: \(identityModel.externalId ?? "nil")>"
         super.init()
         self.parameters = parameters
