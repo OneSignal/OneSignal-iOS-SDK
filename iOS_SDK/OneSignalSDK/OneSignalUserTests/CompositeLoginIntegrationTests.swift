@@ -88,7 +88,7 @@ final class CompositeLoginIntegrationTests: XCTestCase {
         let requests = createUserRequests()
         XCTAssertEqual(requests.count, 1, "the whole profile travels in one Create User")
         let request = try XCTUnwrap(requests.first)
-        XCTAssertEqual(request.additionalHeaders?[OS_API_METHOD_HEADER], OS_API_METHOD_LOGIN_WITH_PROFILE)
+        XCTAssertEqual(request.additionalHeaders?[osApiMethodHeader], osApiMethodLoginWithProfile)
         let identity = try XCTUnwrap(request.parameters?["identity"] as? [String: String])
         XCTAssertEqual(identity[OS_ONESIGNAL_ID], anonUserOSID, "the anonymous user is merged, not abandoned")
         XCTAssertEqual(identity["crm"], "9")

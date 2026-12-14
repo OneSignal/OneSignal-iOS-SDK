@@ -29,8 +29,8 @@ import OneSignalCore
 import OneSignalOSCore
 
 /// Marks a Create User built by a composite login, so it can be counted. Carries no user data.
-let OS_API_METHOD_HEADER = "OneSignal-API-Method"
-let OS_API_METHOD_LOGIN_WITH_PROFILE = "login_with_profile"
+let osApiMethodHeader = "OneSignal-API-Method"
+let osApiMethodLoginWithProfile = "login_with_profile"
 
 /**
  This request will be made with the minimum information needed. The payload will contain an externalId or no identities.
@@ -113,7 +113,7 @@ class OSRequestCreateUser: OneSignalRequest, OSUserRequest {
         _ = self.addPushSubscriptionIdToAdditionalHeaders()
         if profileLogin {
             var headers = self.additionalHeaders ?? [String: String]()
-            headers[OS_API_METHOD_HEADER] = OS_API_METHOD_LOGIN_WITH_PROFILE
+            headers[osApiMethodHeader] = osApiMethodLoginWithProfile
             self.additionalHeaders = headers
         }
         self.path = "apps/\(appId)/users"

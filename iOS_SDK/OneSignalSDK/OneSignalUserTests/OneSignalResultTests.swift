@@ -240,8 +240,8 @@ final class OneSignalResultTests: XCTestCase {
         _ = composite.prepareForExecution(newRecordsState: state, auth: auth)
         _ = plain.prepareForExecution(newRecordsState: state, auth: auth)
 
-        XCTAssertEqual(composite.additionalHeaders?[OS_API_METHOD_HEADER], OS_API_METHOD_LOGIN_WITH_PROFILE)
-        XCTAssertNil(plain.additionalHeaders?[OS_API_METHOD_HEADER])
+        XCTAssertEqual(composite.additionalHeaders?[osApiMethodHeader], osApiMethodLoginWithProfile)
+        XCTAssertNil(plain.additionalHeaders?[osApiMethodHeader])
     }
 
     func testRequest_abandonMergeDropsOnlyTheAnonymousId() throws {
