@@ -69,9 +69,16 @@ class OSRequestCreateUser: OneSignalRequest, OSUserRequest {
     private(set) var profileEmail: String?
     private(set) var profileSms: String?
 
+    /// The anonymous user this login merges into, read when the request is sent. Its `onesignal_id` can
+    /// arrive after `login` is called, so it is not known at init.
+    private(set) var anonymousModelId: String?
+
     /// The anonymous user's `onesignal_id`, sent so Create User attaches the external ID to that user.
     /// Cleared if the server refuses the merge, after which the request goes out without it.
     private(set) var mergedOnesignalId: String?
+
+    /// False for a relogin, whose refusal leaves the user logged in; true when this request creates the identity.
+    let createsIdentity: Bool
 
     /// Answers the awaited `login`. Not encoded: a relaunch still sends the request but nobody is waiting.
     var loginCompletion: ((OneSignalLoginResult) -> Void)?
@@ -136,17 +143,18 @@ class OSRequestCreateUser: OneSignalRequest, OSUserRequest {
         pushSubscriptionModel: OSSubscriptionModel,
         originalPushToken: String?,
         profile: OneSignalUserProfile? = nil,
-        mergeOnesignalId: String? = nil
+        mergeFromModelId: String? = nil
     ) {
         self.identityModel = identityModel
         self.pushSubscriptionModel = pushSubscriptionModel
         self.originalPushToken = originalPushToken
         self.addsNewRecords = true
+        self.createsIdentity = true
         self.profileLogin = profile != nil
         self.profileSubscriptions = profile?.subscriptionObjects() ?? []
         self.profileEmail = profile?.email
         self.profileSms = profile?.sms
-        self.mergedOnesignalId = mergeOnesignalId
+        self.anonymousModelId = mergeFromModelId
         self.stringDescription = "<OSRequestCreateUser with external_id: \(identityModel.externalId ?? "nil")>"
         super.init()
 
@@ -156,9 +164,6 @@ class OSRequestCreateUser: OneSignalRequest, OSUserRequest {
         var identity: [String: String] = profile?.sendableAliases ?? [:]
         if let externalId = identityModel.externalId {
             identity[OS_EXTERNAL_ID] = externalId
-        }
-        if let mergeOnesignalId {
-            identity[OS_ONESIGNAL_ID] = mergeOnesignalId
         }
         params["identity"] = identity
 
@@ -180,6 +185,7 @@ class OSRequestCreateUser: OneSignalRequest, OSUserRequest {
     init(aliasLabel: String, aliasId: String, identityModel: OSIdentityModel, profile: OneSignalUserProfile? = nil) {
         self.identityModel = identityModel
         self.addsNewRecords = false
+        self.createsIdentity = false
         self.profileLogin = profile != nil
         self.profileSubscriptions = profile?.subscriptionObjects() ?? []
         self.profileEmail = profile?.email
@@ -202,8 +208,21 @@ class OSRequestCreateUser: OneSignalRequest, OSUserRequest {
         self.method = POST
     }
 
+    /// Puts the anonymous `onesignal_id` in the identity object. Once only: after `abandonMerge` there is nothing to attach.
+    func attachMerge(onesignalId: String) {
+        guard anonymousModelId != nil, mergedOnesignalId == nil else {
+            return
+        }
+        mergedOnesignalId = onesignalId
+        if var identity = parameters?["identity"] as? [String: String] {
+            identity[OS_ONESIGNAL_ID] = onesignalId
+            parameters?["identity"] = identity
+        }
+    }
+
     /// Takes the anonymous `onesignal_id` back out of the body once the server has refused the merge.
     func abandonMerge() {
+        anonymousModelId = nil
         mergedOnesignalId = nil
         if var identity = parameters?["identity"] as? [String: String] {
             identity.removeValue(forKey: OS_ONESIGNAL_ID)
@@ -231,7 +250,9 @@ class OSRequestCreateUser: OneSignalRequest, OSUserRequest {
         coder.encode(profileSubscriptions, forKey: "profileSubscriptions")
         coder.encode(profileEmail, forKey: "profileEmail")
         coder.encode(profileSms, forKey: "profileSms")
+        coder.encode(anonymousModelId, forKey: "anonymousModelId")
         coder.encode(mergedOnesignalId, forKey: "mergedOnesignalId")
+        coder.encode(createsIdentity, forKey: "createsIdentity")
         coder.encode(parameters, forKey: "parameters")
         coder.encode(method.rawValue, forKey: "method") // Encodes as String
         coder.encode(timestamp, forKey: "timestamp")
@@ -259,7 +280,11 @@ class OSRequestCreateUser: OneSignalRequest, OSUserRequest {
         self.profileSubscriptions = coder.decodeObject(forKey: "profileSubscriptions") as? [[String: Any]] ?? []
         self.profileEmail = coder.decodeObject(forKey: "profileEmail") as? String
         self.profileSms = coder.decodeObject(forKey: "profileSms") as? String
+        self.anonymousModelId = coder.decodeObject(forKey: "anonymousModelId") as? String
         self.mergedOnesignalId = coder.decodeObject(forKey: "mergedOnesignalId") as? String
+        self.createsIdentity = coder.containsValue(forKey: "createsIdentity")
+            ? coder.decodeBool(forKey: "createsIdentity")
+            : true
         self.stringDescription = "<OSRequestCreateUser with external_id: \(identityModel.externalId ?? "nil")>"
         super.init()
         self.parameters = parameters

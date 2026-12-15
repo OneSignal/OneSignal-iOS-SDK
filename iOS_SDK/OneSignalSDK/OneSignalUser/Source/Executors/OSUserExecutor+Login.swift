@@ -55,15 +55,15 @@ extension OSUserExecutor {
     }
 
     /**
-     A composite login the server rejected for good, such as a 409 on an alias another user owns. Retrying
-     would fail forever, so it is dropped rather than held for the next session, and the user it was
-     creating goes back to anonymous instead of staying half-logged-in under an `external_id` the server
-     never accepted.
+     A composite login the server rejected for good. Retrying would fail forever, so it is dropped. A login that
+     created the user returns it to anonymous. A relogin keeps the user it already had.
      */
     func failComposite(_ request: OSRequestCreateUser, error: OneSignalClientError) {
         removeFromQueue(request)
+        if request.createsIdentity {
+            OneSignalUserManagerImpl.sharedInstance.recoverFromFailedLogin(of: request.identityModel)
+        }
         request.completeLogin(.failure(loginError(from: error)))
-        OneSignalUserManagerImpl.sharedInstance.recoverFromFailedLogin(of: request.identityModel)
         executePendingRequests()
     }
 

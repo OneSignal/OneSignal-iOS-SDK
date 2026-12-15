@@ -55,7 +55,7 @@ import Foundation
 @objc public enum OneSignalErrorCode: Int {
     /// The SDK was used before initialization completed.
     case notInitialized
-    /// Device storage was locked, so the SDK could not read or write its own preferences. Never emitted on iOS.
+    /// Device storage was locked, so the SDK could not read or write its own preferences. `login` returns it while locked.
     case storageLocked
     /// A caller-supplied argument failed validation before any request was made.
     case invalidArgument

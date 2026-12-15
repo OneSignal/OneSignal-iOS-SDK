@@ -191,6 +191,78 @@ final class CompositeLoginIntegrationTests: XCTestCase {
         }
     }
 
+    func testRelogin_aRefusedProfileKeepsTheUserLoggedIn() throws {
+        startAnonymousUser()
+        stubCreate(createResponse())
+        _ = try XCTUnwrap(login(profile: OneSignalUserProfile(tags: ["plan": "pro"])))
+        XCTAssertEqual(manager.user.identityModel.externalId, userA_EUID)
+
+        let body: [String: Any] = ["errors": [["code": "user-2", "title": "alias taken", "meta": ["conflicting_aliases": ["crm": "9"]]]]]
+        client.setMockFailureResponseForRequest(
+            request: "<OSRequestCreateUser with external_id: \(userA_EUID)>",
+            error: OneSignalClientError(code: 409, message: "conflict", responseHeaders: nil, response: body, underlyingError: nil)
+        )
+        let result = try XCTUnwrap(login(profile: OneSignalUserProfile(aliases: ["crm": "9"])))
+        XCTAssertFalse(result.isSuccess)
+
+        XCTAssertEqual(manager.user.identityModel.externalId, userA_EUID, "a refused profile must not log out the current user")
+    }
+
+    func testLogin_completionSeesTheUserBackAsAnonymousWhenTheServerRefusesIt() throws {
+        startAnonymousUser()
+        let body: [String: Any] = ["errors": [["code": "user-2", "title": "alias taken", "meta": ["conflicting_aliases": ["crm": "9"]]]]]
+        client.setMockFailureResponseForRequest(
+            request: "<OSRequestCreateUser with external_id: \(userA_EUID)>",
+            error: OneSignalClientError(code: 409, message: "conflict", responseHeaders: nil, response: body, underlyingError: nil)
+        )
+        let done = expectation(description: "login completion")
+        var completionRan = false
+        var externalIdInCompletion: String?
+        manager.login(externalId: userA_EUID, token: nil, profile: OneSignalUserProfile(aliases: ["crm": "9"])) { _ in
+            completionRan = true
+            externalIdInCompletion = self.manager.user.identityModel.externalId
+            done.fulfill()
+        }
+        wait(for: [done], timeout: 10)
+
+        XCTAssertTrue(completionRan)
+        XCTAssertNil(externalIdInCompletion, "the caller must see the user already back to anonymous")
+    }
+
+    func testLogin_anEmptySuccessBodyStillCompletesTheLogin() throws {
+        startAnonymousUser()
+        client.setMockEmptySuccessForRequest(request: "<OSRequestCreateUser with external_id: \(userA_EUID)>")
+
+        let result = login(profile: OneSignalUserProfile(tags: ["plan": "pro"]))
+
+        XCTAssertNotNil(result, "an awaited login must answer even when the server returns an empty body")
+        XCTAssertEqual(result?.isSuccess, false, "with no body the SDK cannot name the OneSignal ID, so it reports that")
+    }
+
+    func testLogin_mergesTheAnonymousUserWhoseIdArrivesAfterLoginWasCalled() throws {
+        MockUserRequests.setDefaultCreateAnonUserResponses(with: client)
+        stubCreate(createResponse())
+        client.holdResponses = true
+        manager.start()
+        OneSignalCoreMocks.waitUntil("Anonymous user creation was not started") {
+            self.client.startedRequests.contains { $0 is OSRequestCreateUser }
+        }
+        let done = expectation(description: "login completion")
+        var captured: OneSignalLoginResult?
+        manager.login(externalId: userA_EUID, token: nil, profile: OneSignalUserProfile(tags: ["plan": "pro"])) { result in
+            captured = result
+            done.fulfill()
+        }
+        client.holdResponses = false
+        client.releaseHeldResponses()
+        wait(for: [done], timeout: 10)
+
+        XCTAssertTrue(captured?.isSuccess ?? false)
+        let request = try XCTUnwrap(createUserRequests().first)
+        let identity = try XCTUnwrap(request.parameters?["identity"] as? [String: String])
+        XCTAssertEqual(identity[OS_ONESIGNAL_ID], anonUserOSID, "the anonymous user was created before login was sent, so it is merged")
+    }
+
     func testLogin_aBadRequestIsTerminalAndReportedAsABackendError() throws {
         startAnonymousUser()
         client.setMockFailureResponseForRequest(
@@ -234,10 +306,13 @@ final class CompositeLoginIntegrationTests: XCTestCase {
         manager.operationRepo.flushAndWait()
 
         let patchPath = "apps/test-app-id/users/by/onesignal_id/\(userA_OSID)"
-        OneSignalCoreMocks.waitUntil("The batched update was not sent") {
-            self.client.executedRequests.contains { $0.path == patchPath && $0.parameters?["properties"] != nil }
+        let patchesSent = {
+            self.client.executedRequests.filter { $0.path == patchPath && $0.parameters?["properties"] != nil }
         }
-        let patches = client.executedRequests.filter { $0.path == patchPath && $0.parameters?["properties"] != nil }
+        OneSignalCoreMocks.waitUntil("The batched update was not sent") {
+            patchesSent().contains { ($0.parameters?["properties"] as? [String: Any])?["language"] != nil }
+        }
+        let patches = patchesSent()
         XCTAssertEqual(patches.count, 1)
         let properties = try XCTUnwrap(patches.first?.parameters?["properties"] as? [String: Any])
         XCTAssertEqual(properties["tags"] as? [String: String], ["a": "1", "b": "2"])

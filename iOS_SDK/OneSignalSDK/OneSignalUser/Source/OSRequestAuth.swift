@@ -66,6 +66,7 @@ protocol OSRequestAuthorizing: AnyObject {
      has yet to supply. Those fail before the two methods above run, so only a park may skip the retry.
      */
     func parkedForToken(_ request: OSUserRequest) -> Bool
+    func isParkedForToken(_ request: OSUserRequest) -> Bool
 
     /**
      Parks the token an unauthorized response rejected and clears `sentToClient` so the Request is
@@ -186,6 +187,10 @@ final class OSRequestAuth: OSRequestAuthorizing {
             parkedRequests.remove(request)
             return true
         }
+    }
+
+    func isParkedForToken(_ request: OSUserRequest) -> Bool {
+        return parkedRequestsLock.withLock { parkedRequests.contains(request) }
     }
 
     private func forgetPark(of request: OSUserRequest) {

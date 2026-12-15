@@ -179,6 +179,17 @@ final class OneSignalResultTests: XCTestCase {
         XCTAssertTrue(profile.subscriptionObjects().isEmpty)
     }
 
+    func testProfile_blankAddressIsNotInvalid() {
+        XCTAssertNil(OneSignalUserProfile(email: " ", sms: "").validationError())
+    }
+
+    func testProfile_reservedAliasWithAnEmptyValueIsNotInvalid() {
+        let profile = OneSignalUserProfile(aliases: ["external_id": ""])
+
+        XCTAssertNil(profile.validationError())
+        XCTAssertFalse(profile.hasFields)
+    }
+
     func testProfile_descriptionRedactsAddresses() {
         let text = OneSignalUserProfile(email: "secret@example.com", sms: "+15555550100").description
 
@@ -188,17 +199,21 @@ final class OneSignalResultTests: XCTestCase {
 
     // MARK: - Request
 
-    private func makeRequest(profile: OneSignalUserProfile?, merge: String? = nil) -> OSRequestCreateUser {
+    private func makeRequest(profile: OneSignalUserProfile?, merge: String? = nil, anonymousModel: Bool = false) -> OSRequestCreateUser {
         let identity = OSIdentityModel(aliases: [OS_EXTERNAL_ID: userA_EUID], changeNotifier: OSEventProducer())
         let push = OSSubscriptionModel(type: .push, address: "token", subscriptionId: nil, reachable: false, isDisabled: false, changeNotifier: OSEventProducer())
-        return OSRequestCreateUser(
+        let request = OSRequestCreateUser(
             identityModel: identity,
             propertiesModel: OSPropertiesModel(changeNotifier: OSEventProducer()),
             pushSubscriptionModel: push,
             originalPushToken: "token",
             profile: profile,
-            mergeOnesignalId: merge
+            mergeFromModelId: merge == nil && !anonymousModel ? nil : "anonymous-model"
         )
+        if let merge {
+            request.attachMerge(onesignalId: merge)
+        }
+        return request
     }
 
     func testRequest_bodyCarriesProfile() throws {
@@ -254,6 +269,19 @@ final class OneSignalResultTests: XCTestCase {
         XCTAssertNil(identity[OS_ONESIGNAL_ID])
         XCTAssertEqual(identity["crm"], "9")
         XCTAssertEqual(identity[OS_EXTERNAL_ID], userA_EUID)
+    }
+
+    func testRequest_mergeIsAttachedOnceAndNeverAfterAbandon() throws {
+        let request = makeRequest(profile: OneSignalUserProfile(tags: ["t": "1"]), anonymousModel: true)
+        XCTAssertNil(request.mergedOnesignalId, "nothing to merge into until the anonymous user has its ID")
+
+        request.attachMerge(onesignalId: anonUserOSID)
+        XCTAssertEqual(request.mergedOnesignalId, anonUserOSID)
+        XCTAssertEqual((request.parameters?["identity"] as? [String: String])?[OS_ONESIGNAL_ID], anonUserOSID)
+
+        request.abandonMerge()
+        request.attachMerge(onesignalId: anonUserOSID)
+        XCTAssertNil(request.mergedOnesignalId, "a refused merge is not retried with the ID")
     }
 
     func testRequest_removePushSubscriptionKeepsProfileAddresses() throws {

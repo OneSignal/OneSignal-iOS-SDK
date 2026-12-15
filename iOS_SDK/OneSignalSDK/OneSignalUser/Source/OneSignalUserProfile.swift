@@ -125,21 +125,21 @@ extension OneSignalUserProfile {
 
     /// Whether the profile carries anything to send. A blank address is treated as absent.
     var hasFields: Bool {
-        return !isBlank(email) || !isBlank(sms) || !tags.isEmpty || !aliases.isEmpty
+        return !isBlank(email) || !isBlank(sms) || !tags.isEmpty || !sendableAliases.isEmpty
     }
 
     /// The reason the profile cannot be sent, found before any request so a bad field costs no round trip.
     func validationError() -> String? {
-        if let email, !OneSignalUserProfile.isValidEmail(email) {
+        if let email, !isBlank(email), !OneSignalUserProfile.isValidEmail(email) {
             return "Invalid email address"
         }
-        if let sms, !OneSignalUserProfile.isValidPhoneNumber(sms) {
+        if let sms, !isBlank(sms), !OneSignalUserProfile.isValidPhoneNumber(sms) {
             return "Invalid SMS number"
         }
         if tags.contains(where: { isBadKey($0.key) }) {
             return "Tag keys must be non-empty"
         }
-        if aliases.contains(where: { isBadKey($0.key) || isBadKey($0.value) }) {
+        if sendableAliases.contains(where: { isBadKey($0.key) || isBadKey($0.value) }) {
             return "Alias labels and IDs must be non-empty"
         }
         return nil

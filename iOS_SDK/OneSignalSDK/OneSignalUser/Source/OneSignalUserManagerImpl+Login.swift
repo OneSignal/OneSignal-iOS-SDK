@@ -79,12 +79,12 @@ extension OneSignalUserManagerImpl {
             return
         }
 
-        // The anonymous user is merged only when the server has it and nothing needs a signature.
-        var mergeOnesignalId: String?
-        if let user = _user, user.isAnonymous, canPromoteAnonymousUser, let anonymousId = user.identityModel.onesignalId {
-            mergeOnesignalId = anonymousId
+        // The anonymous user is merged only when nothing needs a signature. Its ID is read when the request is sent.
+        var mergeFromModelId: String?
+        if let user = _user, user.isAnonymous, canPromoteAnonymousUser {
+            mergeFromModelId = user.identityModel.modelId
         }
-        _ = createNewUser(externalId: externalId, token: token, profile: profile, mergeOnesignalId: mergeOnesignalId, completion: completion)
+        _ = createNewUser(externalId: externalId, token: token, profile: profile, mergeFromModelId: mergeFromModelId, completion: completion)
     }
 
     /// Logging into the user who is already current. An empty profile has nothing to send once the OneSignal ID is

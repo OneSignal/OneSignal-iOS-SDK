@@ -35,6 +35,7 @@ public class MockOneSignalClient: NSObject, IOneSignalClient {
     // so every access goes through `lock`.
     private var mockResponses: [String: [String: Any]] = [:]
     private var mockFailureResponses: [String: OneSignalClientError] = [:]
+    private var emptySuccessRequests: Set<String> = []
     private var _lastHTTPRequest: OneSignalRequest?
     private var _networkRequestCount = 0
     private var _executedRequests: [OneSignalRequest] = []
@@ -97,6 +98,7 @@ public class MockOneSignalClient: NSObject, IOneSignalClient {
     public func reset() {
         lock.withLock {
             mockResponses = [:]
+            emptySuccessRequests = []
             _lastHTTPRequest = nil
             _networkRequestCount = 0
             _executedRequests.removeAll()
@@ -181,7 +183,9 @@ public class MockOneSignalClient: NSObject, IOneSignalClient {
             _executedRequests.append(request)
             _networkRequestCount += 1
             _lastHTTPRequest = request
-            if let response = mockResponses[stringifiedRequest] {
+            if emptySuccessRequests.contains(stringifiedRequest) {
+                return .success(nil)
+            } else if let response = mockResponses[stringifiedRequest] {
                 return .success(response)
             } else if let error = mockFailureResponses[stringifiedRequest] {
                 return .failure(error)
@@ -225,6 +229,7 @@ public class MockOneSignalClient: NSObject, IOneSignalClient {
         lock.withLock {
             mockResponses[request] = response
             mockFailureResponses.removeValue(forKey: request)
+            emptySuccessRequests.remove(request)
         }
     }
 
@@ -232,6 +237,16 @@ public class MockOneSignalClient: NSObject, IOneSignalClient {
         lock.withLock {
             mockFailureResponses[request] = error
             mockResponses.removeValue(forKey: request)
+            emptySuccessRequests.remove(request)
+        }
+    }
+
+    /// Answers `request` with a success that carries no body, as the real client does for an empty 2xx.
+    public func setMockEmptySuccessForRequest(request: String) {
+        lock.withLock {
+            emptySuccessRequests.insert(request)
+            mockResponses.removeValue(forKey: request)
+            mockFailureResponses.removeValue(forKey: request)
         }
     }
 }

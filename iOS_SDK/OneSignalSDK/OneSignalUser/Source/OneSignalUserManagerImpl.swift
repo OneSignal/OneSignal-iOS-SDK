@@ -447,16 +447,21 @@ public class OneSignalUserManagerImpl: NSObject, OneSignalUserManager {
         externalId: String?,
         token: String?,
         profile: OneSignalUserProfile? = nil,
-        mergeOnesignalId: String? = nil,
+        mergeFromModelId: String? = nil,
         completion: ((OneSignalLoginResult) -> Void)? = nil
     ) -> OSUserInternal {
         guard !OneSignalConfig.shouldAwaitAppIdAndLogMissingPrivacyConsent(forMethod: nil) else {
+            completion?(.failure(.unknown, "Privacy consent has not been granted."))
             return _mockUser
         }
 
         // Check if the existing user is the same one being logged in. If so, return.
         if let user = _user {
             guard user.identityModel.externalId != externalId || externalId == nil else {
+                if let externalId, let completion {
+                    loginAgain(user: user, externalId: externalId, token: token, profile: profile ?? OneSignalUserProfile(), completion: completion)
+                    return user
+                }
                 OneSignalLog.onesignalLog(.LL_VERBOSE, message: "OneSignalUserManager.createNewUser: not creating new user due to logging into the same user.)")
                 // Re-logging in is how an app hands over a replacement token, so take it and let anything
                 // held for want of one go out.
@@ -466,7 +471,6 @@ public class OneSignalUserManagerImpl: NSObject, OneSignalUserManager {
                 return user
             }
         }
-
         let pushSubscriptionModel = pushSubscriptionModelStore.getModel(key: OS_PUSH_SUBSCRIPTION_MODEL_KEY)
 
         // prepareForNewUser may be already called by logout, so we don't want to call it again. Also, there should be no need to call this method if there is no user.
@@ -478,7 +482,7 @@ public class OneSignalUserManagerImpl: NSObject, OneSignalUserManager {
         if let externalId = externalId {
             storeJwtOrRearmAsk(externalId: externalId, token: token)
         }
-        userExecutor!.createUser(newUser, profile: profile, mergeOnesignalId: mergeOnesignalId, completion: completion)
+        userExecutor!.createUser(newUser, profile: profile, mergeFromModelId: mergeFromModelId, completion: completion)
         return newUser
     }
 

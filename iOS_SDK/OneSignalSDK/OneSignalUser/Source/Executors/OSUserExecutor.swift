@@ -34,6 +34,8 @@ import OneSignalOSCore
  Can execute `OSRequestCreateUser`, `OSRequestIdentifyUser`, `OSRequestFetchUser`, `OSRequestFetchIdentityBySubscription`.
  */
 class OSUserExecutor {
+    static let tokenRequiredMessage = "Identity Verification requires a JWT for this external ID. Pass one to login or call updateUserJwt."
+
     var userRequestQueue: [OSUserRequest] = []
     private let newRecordsState: OSNewRecordsState
     private let identityVerificationService: OSIdentityVerificationService
@@ -402,6 +404,13 @@ class OSUserExecutor {
 
         OneSignalLog.onesignalLog(.LL_VERBOSE, message: "OSUserExecutor.executePendingRequests called with queue \(self.userRequestQueue)")
 
+        // A login parked on a token answers now, even if a request ahead of it is what blocks the loop below.
+        for case let createUser as OSRequestCreateUser in self.userRequestQueue where createUser.profileLogin {
+            if auth.isParkedForToken(createUser) {
+                createUser.completeLogin(.failure(.unknown, OSUserExecutor.tokenRequiredMessage))
+            }
+        }
+
         var awaitingToken = false
         var executed = false
 
@@ -417,7 +426,7 @@ class OSUserExecutor {
                     awaitingToken = true
                     // The request stays queued and goes out once the app supplies a token, but the caller of
                     // an awaited login gets its one answer now rather than waiting on the app.
-                    (request as? OSRequestCreateUser)?.completeLogin(.failure(.unknown, "Identity Verification requires a JWT for this external ID. Pass one to login or call updateUserJwt."))
+                    (request as? OSRequestCreateUser)?.completeLogin(.failure(.unknown, OSUserExecutor.tokenRequiredMessage))
                     continue
                 }
                 OneSignalLog.onesignalLog(.LL_WARN, message: "OSUserExecutor.executePendingRequests() is blocked by unexecutable request \(request)")
@@ -457,7 +466,7 @@ extension OSUserExecutor {
     func createUser(
         _ user: OSUserInternal,
         profile: OneSignalUserProfile? = nil,
-        mergeOnesignalId: String? = nil,
+        mergeFromModelId: String? = nil,
         completion: ((OneSignalLoginResult) -> Void)? = nil
     ) {
         let originalPushToken = user.pushSubscriptionModel.address
@@ -467,7 +476,7 @@ extension OSUserExecutor {
             pushSubscriptionModel: user.pushSubscriptionModel,
             originalPushToken: originalPushToken,
             profile: profile,
-            mergeOnesignalId: mergeOnesignalId
+            mergeFromModelId: mergeFromModelId
         )
         request.loginCompletion = completion
 
@@ -495,6 +504,11 @@ extension OSUserExecutor {
     func executeCreateUserRequest(_ request: OSRequestCreateUser) {
         guard !request.sentToClient, !retryBackoff.isWaiting(request) else {
             return
+        }
+
+        // The anonymous user's ID can arrive after `login` was called; the queue has reached this request, so it has come.
+        if let modelId = request.anonymousModelId, let onesignalId = getIdentityModel(modelId)?.onesignalId {
+            request.attachMerge(onesignalId: onesignalId)
         }
 
         // The merge is for requests sent unsigned. By now the requirement is known.
@@ -561,6 +575,7 @@ extension OSUserExecutor {
                 }
             } else {
                 self.removeFromQueue(request)
+                request.completeLogin(self.loginResult(for: request, response: [:]))
             }
             OneSignalUserManagerImpl.sharedInstance.operationRepo.paused = false
         } onFailure: { error in
@@ -578,8 +593,8 @@ extension OSUserExecutor {
                 self.executePendingRequests()
             } else if request.mergedOnesignalId != nil, self.serverRefusedMerge(error, responseType: responseType) {
                 OneSignalLog.onesignalLog(.LL_INFO, message: "\(message). Retrying without the anonymous onesignal_id")
-                request.abandonMerge()
                 self.dispatchQueue.async {
+                    request.abandonMerge()
                     request.sentToClient = false
                     self._executePendingRequests()
                 }
