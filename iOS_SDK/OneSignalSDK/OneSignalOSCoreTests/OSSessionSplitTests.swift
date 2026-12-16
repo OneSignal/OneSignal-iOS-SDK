@@ -463,3 +463,102 @@ extension OSSessionSplitTests {
         XCTAssertEqual(user.events, events)
     }
 }
+
+// MARK: - Login conflict
+
+extension OSSessionSplitTests {
+    /// An anonymous session whose create was sent, kept at a login to `model-b` that has no
+    /// `onesignal_id` yet.
+    private func loginAfterAnAnonymousCreateWasSent() -> OSSessionRecord {
+        user.externalId = nil
+        let first = startForegroundSession()
+        background()
+        service.onFocus()
+        advance(by: 60)
+        user.switchUser(identityModelId: "model-b", onesignalId: nil, externalId: "external-b")
+        service.onUserSwitched()
+        return first
+    }
+
+    private func resolveLogin(to onesignalId: String) {
+        user.onesignalId = onesignalId
+        service.refreshPinnedIds()
+    }
+
+    func testLoginThatResolvesToAnotherUserSplitsTheKeptSession() throws {
+        let first = loginAfterAnAnonymousCreateWasSent()
+        XCTAssertEqual(service.currentRecord?.loginIdentityModelId, "model-b")
+        advance(by: 30)
+
+        resolveLogin(to: "onesignal-existing")
+
+        let next = try XCTUnwrap(service.currentRecord)
+        XCTAssertNotEqual(next.sessionId, first.sessionId)
+        XCTAssertEqual(user.events, [
+            .create(sessionId: first.sessionId, directAttributionId: nil),
+            .end(sessionId: first.sessionId, duration: 90, endTime: wallNow),
+            .create(sessionId: next.sessionId, directAttributionId: nil)
+        ])
+        XCTAssertEqual(next.identityModelId, "model-b")
+        XCTAssertEqual(next.onesignalId, "onesignal-existing")
+        XCTAssertEqual(next.externalId, "external-b")
+        XCTAssertNil(next.loginIdentityModelId)
+    }
+
+    func testLoginThatIdentifiesTheAnonymousUserKeepsTheSession() {
+        let first = loginAfterAnAnonymousCreateWasSent()
+
+        resolveLogin(to: "onesignal-a")
+
+        XCTAssertEqual(service.currentRecord?.sessionId, first.sessionId)
+        XCTAssertNil(service.currentRecord?.loginIdentityModelId)
+        XCTAssertEqual(user.events, [.create(sessionId: first.sessionId, directAttributionId: nil)])
+
+        resolveLogin(to: "onesignal-existing")
+
+        XCTAssertEqual(service.currentRecord?.sessionId, first.sessionId)
+    }
+
+    func testLoginStillUnresolvedKeepsTheSession() {
+        let first = loginAfterAnAnonymousCreateWasSent()
+
+        service.refreshPinnedIds()
+
+        XCTAssertEqual(service.currentRecord?.sessionId, first.sessionId)
+        XCTAssertEqual(service.currentRecord?.loginIdentityModelId, "model-b")
+        XCTAssertEqual(user.events, [.create(sessionId: first.sessionId, directAttributionId: nil)])
+    }
+
+    func testLoginThatResolvesToAnotherUserInTheBackgroundStartsTheNextSessionOnTheNextFocus() throws {
+        let first = loginAfterAnAnonymousCreateWasSent()
+        background()
+        let backgroundTime = wallNow
+        advance(by: 10)
+
+        resolveLogin(to: "onesignal-existing")
+
+        XCTAssertEqual(user.events.last, .end(sessionId: first.sessionId, duration: 60, endTime: backgroundTime))
+        XCTAssertEqual(service.currentRecord?.splitPending, true)
+
+        service.onFocus()
+
+        let next = try XCTUnwrap(service.currentRecord)
+        XCTAssertNotEqual(next.sessionId, first.sessionId)
+        XCTAssertEqual(next.onesignalId, "onesignal-existing")
+        XCTAssertEqual(user.events.last, .create(sessionId: next.sessionId, directAttributionId: nil))
+    }
+
+    func testLoginResolvedAfterALaterSwitchChangesNothingMore() throws {
+        let first = loginAfterAnAnonymousCreateWasSent()
+        user.switchUser(identityModelId: "model-c", onesignalId: "onesignal-c", externalId: "external-c")
+        service.onUserSwitched()
+        let next = try XCTUnwrap(service.currentRecord)
+        XCTAssertNotEqual(next.sessionId, first.sessionId)
+        let events = user.events
+
+        service.refreshPinnedIds()
+
+        XCTAssertEqual(service.currentRecord?.sessionId, next.sessionId)
+        XCTAssertEqual(user.events, events)
+    }
+}
