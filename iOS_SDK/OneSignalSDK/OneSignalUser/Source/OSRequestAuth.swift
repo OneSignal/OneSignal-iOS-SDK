@@ -66,7 +66,8 @@ protocol OSRequestAuthorizing: AnyObject {
      has yet to supply. Those fail before the two methods above run, so only a park may skip the retry.
      */
     func parkedForToken(_ request: OSUserRequest) -> Bool
-    func isParkedForToken(_ request: OSUserRequest) -> Bool
+    /// Whether sending `request` now would need a token the SDK does not hold. Unlike a park, it needs no prepare.
+    func needsToken(_ request: OSUserRequest) -> Bool
 
     /**
      Parks the token an unauthorized response rejected and clears `sentToClient` so the Request is
@@ -189,8 +190,11 @@ final class OSRequestAuth: OSRequestAuthorizing {
         }
     }
 
-    func isParkedForToken(_ request: OSUserRequest) -> Bool {
-        return parkedRequestsLock.withLock { parkedRequests.contains(request) }
+    func needsToken(_ request: OSUserRequest) -> Bool {
+        guard ivBehaviorActive, !request.sendsUnsigned, let externalId = request.ownerExternalId else {
+            return false
+        }
+        return jwt.validJwt(externalId: externalId) == nil
     }
 
     private func forgetPark(of request: OSUserRequest) {

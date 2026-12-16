@@ -290,6 +290,25 @@ final class CompositeLoginIntegrationTests: XCTestCase {
         XCTAssertTrue(result.error?.first.message?.contains("JWT") ?? false)
     }
 
+    func testLogin_withIdentityVerificationOnAndNoTokenFailsEvenWhenTheRequestCannotBePreparedYet() throws {
+        OSCoreMocks.hydrateSharedJwtConfig(requiresUserAuth: true)
+        manager.start()
+        manager.pushSubscriptionModelStore.getModel(key: OS_PUSH_SUBSCRIPTION_MODEL_KEY)?.subscriptionId = "push-sub-id"
+        manager.newRecordsState.add("push-sub-id")
+        manager.newRecordsState.now = { Date.distantPast }
+        defer { manager.newRecordsState.now = { Date() } }
+        let done = expectation(description: "login completion")
+        var captured: OneSignalLoginResult?
+
+        manager.login(externalId: userA_EUID, token: nil, profile: OneSignalUserProfile(email: "a@example.com")) { result in
+            captured = result
+            done.fulfill()
+        }
+        wait(for: [done], timeout: 3)
+
+        XCTAssertTrue(captured?.error?.first.message?.contains("JWT") ?? false, "the answer must not wait for the request to become sendable")
+    }
+
     // MARK: - Batching
 
     func testLogin_changesAfterwardsAreBatchedIntoOnePatchWithoutRepeatingTheProfile() throws {

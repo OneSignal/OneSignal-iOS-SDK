@@ -404,11 +404,9 @@ class OSUserExecutor {
 
         OneSignalLog.onesignalLog(.LL_VERBOSE, message: "OSUserExecutor.executePendingRequests called with queue \(self.userRequestQueue)")
 
-        // A login parked on a token answers now, even if a request ahead of it is what blocks the loop below.
-        for case let createUser as OSRequestCreateUser in self.userRequestQueue where createUser.profileLogin {
-            if auth.isParkedForToken(createUser) {
-                createUser.completeLogin(.failure(.unknown, OSUserExecutor.tokenRequiredMessage))
-            }
+        // A login with no token answers now. A request ahead of it, or its own wait, can stop the loop before it is prepared.
+        for case let createUser as OSRequestCreateUser in self.userRequestQueue where createUser.profileLogin && auth.needsToken(createUser) {
+            createUser.completeLogin(.failure(.unknown, OSUserExecutor.tokenRequiredMessage))
         }
 
         var awaitingToken = false
