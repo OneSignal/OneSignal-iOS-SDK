@@ -102,6 +102,10 @@ public struct OSSessionRecord: Codable, Equatable {
     /// anonymous session's create was sent sets it without moving the session, so a later switch
     /// splits.
     public internal(set) var externalId: String?
+    /// Set when an anonymous session is kept at a switch: the identity model of the user switched to.
+    /// If that user's `onesignal_id` turns out to differ from the session's, the session splits rather
+    /// than go on reporting the abandoned anonymous user.
+    public internal(set) var loginIdentityModelId: String?
     /// Set while the session's create is not queued: until its first focus, and for an anonymous
     /// user until the first background, a heartbeat, or the session's end, so a login before then
     /// can move the session to that user.
@@ -291,6 +295,7 @@ public final class OSSessionService: NSObject {
     public func refreshPinnedIds() {
         let ids = pinnableIds()
         stateLock.withLock { fillPinnedIds(ids) }
+        splitIfLoginResolvedToAnotherUser()
     }
 
     /// Leaves any open foreground interval running: the tracker reports focus before the session
@@ -608,15 +613,71 @@ extension OSSessionService {
                 return UserSwitch(heldCreate: create, ended: nil, next: nil, provider: provider, split: false)
             }
             if current.externalId == nil {
+                OneSignalLog.onesignalLog(
+                    .LL_DEBUG,
+                    message: "OSSessionService keeping anonymous session \(current.sessionId) for identity model \(user.identityModelId ?? "nil")"
+                )
                 record?.externalId = user.externalId
+                record?.loginIdentityModelId = user.identityModelId
                 persist()
                 return nil
             }
             return takeSplit(for: user, now: now, wallNow: wallNow, identityVerificationRequired: identityVerificationRequired, provider: provider)
         }
-        guard let change else {
+        if let change {
+            apply(change)
+        }
+    }
+
+    /// Splits a session kept at an anonymous user's switch once the user switched to resolves to a
+    /// different `onesignal_id`: a login conflict, a login that creates a new user under Identity
+    /// Verification, or a new anonymous user after the current one was deleted. A login that
+    /// identifies the anonymous user keeps its `onesignal_id`, and the session stays whole.
+    private func splitIfLoginResolvedToAnotherUser() {
+        let pending: (generation: Int, provider: OSSessionUserProvider)? = stateLock.withLock {
+            guard let userProvider, record?.loginIdentityModelId != nil else {
+                return nil
+            }
+            return (userSwitchGeneration, userProvider)
+        }
+        guard let pending else {
             return
         }
+        let user = pending.provider.sessionCurrentUser
+        let identityVerificationRequired = pending.provider.sessionIdentityVerification == .on
+        let now = monotonicNow()
+        let wallNow = wallNow()
+        let change: UserSwitch? = stateLock.withLock {
+            // A switch since the read has handled the session for a newer user.
+            guard pending.generation == userSwitchGeneration, let current = record,
+                  let loginIdentityModelId = current.loginIdentityModelId, loginIdentityModelId == user.identityModelId,
+                  let loginOnesignalId = user.onesignalId, let sessionOnesignalId = current.onesignalId else {
+                return nil
+            }
+            guard loginOnesignalId != sessionOnesignalId, current.splitPending != true, isCurrentSession else {
+                OneSignalLog.onesignalLog(
+                    .LL_DEBUG, message: "OSSessionService keeping session \(current.sessionId) whole, its user resolved to \(loginOnesignalId)"
+                )
+                record?.loginIdentityModelId = nil
+                persist()
+                return nil
+            }
+            OneSignalLog.onesignalLog(
+                .LL_DEBUG,
+                message: "OSSessionService session \(current.sessionId) is for \(sessionOnesignalId), its user resolved to \(loginOnesignalId)"
+            )
+            // A focus that read the pending split's user before this split must read it again.
+            userSwitchGeneration += 1
+            return takeSplit(
+                for: user, now: now, wallNow: wallNow, identityVerificationRequired: identityVerificationRequired, provider: pending.provider
+            )
+        }
+        if let change {
+            apply(change)
+        }
+    }
+
+    private func apply(_ change: UserSwitch) {
         change.heldCreate?.send()
         if let ended = change.ended {
             change.provider.sessionEnd(ended)
@@ -926,56 +987,5 @@ extension OSSessionService {
             message: "OSSessionService checkpoint for session \(checkpoint.record.sessionId) with duration \(checkpoint.record.reportedDuration)"
         )
         checkpoint.provider?.sessionCheckpoint(checkpoint.record)
-    }
-}
-
-/// Decides whether a foreground starts a new session: the app must have been closed, and the SDK
-/// initialized, at least `threshold` seconds ago.
-@objc(OSSessionStartGate)
-public final class OSSessionStartGate: NSObject {
-    @objc public static let shared = OSSessionStartGate()
-    static let threshold: TimeInterval = 30
-
-    private let storage: OneSignalUserDefaults
-    private let now: () -> TimeInterval
-    private let lock = NSLock()
-    private var initializationTime: TimeInterval = 0
-    private var lastStartTime: TimeInterval?
-
-    init(
-        storage: OneSignalUserDefaults = .initStandard(),
-        now: @escaping () -> TimeInterval = { Date().timeIntervalSince1970 }
-    ) {
-        self.storage = storage
-        self.now = now
-        super.init()
-    }
-
-    @objc public func recordInitialization() {
-        let now = now()
-        lock.withLock { initializationTime = now }
-    }
-
-    @objc public func shouldStartNewSession() -> Bool {
-        let now = now()
-        let lastClosedTime = storage.getSavedDouble(forKey: OSUD_APP_LAST_CLOSED_TIME, defaultValue: 0)
-        let initializationTime = lock.withLock { self.initializationTime }
-        let elapsed = min(now - lastClosedTime, now - initializationTime)
-        OneSignalLog.onesignalLog(.LL_DEBUG, message: "OSSessionStartGate seconds since last closed or initialized: \(elapsed)")
-        return elapsed >= Self.threshold
-    }
-
-    /// Records a session start, unless `deduplicate` is set and a session started within the threshold.
-    /// Recovery from a prewarm and the foreground that triggered it each start a session, in either
-    /// order, so both pass `deduplicate` and the later one is skipped. Returns whether to start.
-    @objc public func beginSessionStart(deduplicate: Bool) -> Bool {
-        let now = now()
-        return lock.withLock {
-            if deduplicate, let lastStartTime, now - lastStartTime < Self.threshold {
-                return false
-            }
-            lastStartTime = now
-            return true
-        }
     }
 }
