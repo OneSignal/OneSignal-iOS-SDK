@@ -34,6 +34,8 @@ import OneSignalOSCore
  Can execute `OSRequestCreateUser`, `OSRequestIdentifyUser`, `OSRequestFetchUser`, `OSRequestFetchIdentityBySubscription`.
  */
 class OSUserExecutor {
+    static let tokenRequiredMessage = "Identity Verification requires a JWT for this external ID. Pass one to login or call updateUserJwt."
+
     var userRequestQueue: [OSUserRequest] = []
     private let newRecordsState: OSNewRecordsState
     private let identityVerificationService: OSIdentityVerificationService
@@ -402,6 +404,11 @@ class OSUserExecutor {
 
         OneSignalLog.onesignalLog(.LL_VERBOSE, message: "OSUserExecutor.executePendingRequests called with queue \(self.userRequestQueue)")
 
+        // A login with no token answers now. A request ahead of it, or its own wait, can stop the loop before it is prepared.
+        for case let createUser as OSRequestCreateUser in self.userRequestQueue where createUser.profileLogin && auth.needsToken(createUser) {
+            createUser.completeLogin(.failure(.unknown, OSUserExecutor.tokenRequiredMessage))
+        }
+
         var awaitingToken = false
         var executed = false
 
@@ -415,6 +422,9 @@ class OSUserExecutor {
                 // on its own, and the delayed retry below is what picks it up.
                 if self.auth.parkedForToken(request) {
                     awaitingToken = true
+                    // The request stays queued and goes out once the app supplies a token, but the caller of
+                    // an awaited login gets its one answer now rather than waiting on the app.
+                    (request as? OSRequestCreateUser)?.completeLogin(.failure(.unknown, OSUserExecutor.tokenRequiredMessage))
                     continue
                 }
                 OneSignalLog.onesignalLog(.LL_WARN, message: "OSUserExecutor.executePendingRequests() is blocked by unexecutable request \(request)")
@@ -451,9 +461,22 @@ class OSUserExecutor {
 // MARK: - Execution
 extension OSUserExecutor {
     // We will pass minimal properties to this request
-    func createUser(_ user: OSUserInternal) {
+    func createUser(
+        _ user: OSUserInternal,
+        profile: OneSignalUserProfile? = nil,
+        mergeFromModelId: String? = nil,
+        completion: ((OneSignalLoginResult) -> Void)? = nil
+    ) {
         let originalPushToken = user.pushSubscriptionModel.address
-        let request = OSRequestCreateUser(identityModel: user.identityModel, propertiesModel: user.propertiesModel, pushSubscriptionModel: user.pushSubscriptionModel, originalPushToken: originalPushToken)
+        let request = OSRequestCreateUser(
+            identityModel: user.identityModel,
+            propertiesModel: user.propertiesModel,
+            pushSubscriptionModel: user.pushSubscriptionModel,
+            originalPushToken: originalPushToken,
+            profile: profile,
+            mergeFromModelId: mergeFromModelId
+        )
+        request.loginCompletion = completion
 
         appendToQueue(request)
 
@@ -463,8 +486,15 @@ extension OSUserExecutor {
     /**
      This Create User call expects an external ID and the Identity Model to hydrate with the OneSignal ID
      */
-    func createUser(aliasLabel: String, aliasId: String, identityModel: OSIdentityModel) {
-        let request = OSRequestCreateUser(aliasLabel: aliasLabel, aliasId: aliasId, identityModel: identityModel)
+    func createUser(
+        aliasLabel: String,
+        aliasId: String,
+        identityModel: OSIdentityModel,
+        profile: OneSignalUserProfile? = nil,
+        completion: ((OneSignalLoginResult) -> Void)? = nil
+    ) {
+        let request = OSRequestCreateUser(aliasLabel: aliasLabel, aliasId: aliasId, identityModel: identityModel, profile: profile)
+        request.loginCompletion = completion
         appendToQueue(request)
         executePendingRequests()
     }
@@ -472,6 +502,16 @@ extension OSUserExecutor {
     func executeCreateUserRequest(_ request: OSRequestCreateUser) {
         guard !request.sentToClient, !retryBackoff.isWaiting(request) else {
             return
+        }
+
+        // The anonymous user's ID can arrive after `login` was called; the queue has reached this request, so it has come.
+        if let modelId = request.anonymousModelId, let onesignalId = getIdentityModel(modelId)?.onesignalId {
+            request.attachMerge(onesignalId: onesignalId)
+        }
+
+        // The merge is for requests sent unsigned. By now the requirement is known.
+        if request.mergedOnesignalId != nil, identityVerificationService.ivBehaviorActive {
+            request.abandonMerge()
         }
 
         if OneSignalUserManagerImpl.sharedInstance.currentUser(matching: request.identityModel.modelId) != nil {
@@ -485,9 +525,7 @@ extension OSUserExecutor {
             // Identified but not current: omit push so a parked Create User can't transfer the device
             // subscription after another login took it. Keep push for anonymous creates — the server
             // requires a subscription, and with IV off those requests don't sit behind a later user.
-            request.parameters?.removeValue(forKey: "subscriptions")
-            request.pushSubscriptionModel = nil
-            request.originalPushToken = nil
+            request.removePushSubscription()
         }
 
         guard request.prepareForExecution(newRecordsState: newRecordsState, auth: auth)
@@ -511,6 +549,7 @@ extension OSUserExecutor {
                 )
                 // Must follow the hydrate; see `dropIdentifyUsersThatCanNeverPrepare`.
                 self.removeFromQueue(request)
+                request.completeLogin(self.loginResult(for: request, response: response))
 
                 // If this user already exists and we logged into an external_id, fetch the user data
                 // Fetch the user only if its the current user and non-anonymous
@@ -534,6 +573,7 @@ extension OSUserExecutor {
                 }
             } else {
                 self.removeFromQueue(request)
+                request.completeLogin(self.loginResult(for: request, response: [:]))
             }
             OneSignalUserManagerImpl.sharedInstance.operationRepo.paused = false
         } onFailure: { error in
@@ -541,12 +581,24 @@ extension OSUserExecutor {
             let responseType = OSNetworkingUtils.getResponseStatusType(error.code)
             if responseType == .unauthorized, self.auth.handleUnauthorized(request) {
                 OneSignalLog.onesignalLog(.LL_INFO, message: message)
+                // The request is held for a new token, so this answer is the awaited login's only one.
+                request.completeLogin(.failure(self.loginError(from: error)))
                 // Held rather than paused: `updateUserJwt` resumes work by flushing, which a paused Repo drops.
                 // Ordering does not need the pause — every Request for this user waits on an `onesignal_id`.
                 OneSignalLog.onesignalLog(.LL_DEBUG, message: "OSUserExecutor holding \(request) for a new token")
                 // A replacement token supplied while this was in flight has already released what it could;
                 // re-enter so that token is used now rather than waiting on another wake.
                 self.executePendingRequests()
+            } else if request.mergedOnesignalId != nil, self.serverRefusedMerge(error, responseType: responseType) {
+                OneSignalLog.onesignalLog(.LL_INFO, message: "\(message). Retrying without the anonymous onesignal_id")
+                self.dispatchQueue.async {
+                    request.abandonMerge()
+                    request.sentToClient = false
+                    self._executePendingRequests()
+                }
+            } else if request.profileLogin, responseType != .retryable {
+                OneSignalLog.onesignalLog(.LL_ERROR, message: message)
+                self.failComposite(request, error: error)
             } else if responseType != .retryable {
                 OneSignalLog.onesignalLog(.LL_ERROR, message: message)
                 // A failed create user request would leave the SDK in a bad state

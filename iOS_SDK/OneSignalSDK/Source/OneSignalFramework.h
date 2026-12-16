@@ -53,6 +53,8 @@
 @protocol OSUser;
 @protocol OSLiveActivities;
 @protocol OSUserJwtInvalidatedListener;
+@class OneSignalUserProfile;
+@class OneSignalLoginResult;
 
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wstrict-prototypes"
@@ -77,6 +79,17 @@ NS_SWIFT_NAME(login(externalId:token:));
 + (void)removeUserJwtInvalidatedListener:(id<OSUserJwtInvalidatedListener> _Nonnull)listener NS_REFINED_FOR_SWIFT;
 + (void)updateUserJwt:(NSString * _Nonnull)externalId withToken:(NSString * _Nonnull)token
 NS_SWIFT_NAME(updateUserJwt(externalId:token:));
+/// Logs in and sends `profile` in the same request. Completes once with the outcome of that request,
+/// on any queue. From Swift: `let result = await OneSignal.login(externalId: "id", profile: profile)`.
++ (void)login:(NSString * _Nonnull)externalId
+       profile:(OneSignalUserProfile * _Nullable)profile
+    completion:(void (^ _Nonnull)(OneSignalLoginResult * _Nonnull result))completion
+NS_SWIFT_NAME(login(externalId:profile:completion:));
++ (void)login:(NSString * _Nonnull)externalId
+       profile:(OneSignalUserProfile * _Nullable)profile
+     withToken:(NSString * _Nullable)token
+    completion:(void (^ _Nonnull)(OneSignalLoginResult * _Nonnull result))completion
+NS_SWIFT_NAME(login(externalId:profile:token:completion:));
 + (void)logout;
 
 #pragma mark Notifications
