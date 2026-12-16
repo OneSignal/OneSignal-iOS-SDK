@@ -102,9 +102,9 @@ public struct OSSessionRecord: Codable, Equatable {
     /// anonymous session's create was sent sets it without moving the session, so a later switch
     /// splits.
     public internal(set) var externalId: String?
-    /// Set when an anonymous session is kept at a login: the identity model of the user logged into.
-    /// A login conflict resolves that user to another user's `onesignal_id`, and the session then
-    /// splits rather than go on reporting the abandoned anonymous user.
+    /// Set when an anonymous session is kept at a switch: the identity model of the user switched to.
+    /// If that user's `onesignal_id` turns out to differ from the session's, the session splits rather
+    /// than go on reporting the abandoned anonymous user.
     public internal(set) var loginIdentityModelId: String?
     /// Set while the session's create is not queued: until its first focus, and for an anonymous
     /// user until the first background, a heartbeat, or the session's end, so a login before then
@@ -613,6 +613,10 @@ extension OSSessionService {
                 return UserSwitch(heldCreate: create, ended: nil, next: nil, provider: provider, split: false)
             }
             if current.externalId == nil {
+                OneSignalLog.onesignalLog(
+                    .LL_DEBUG,
+                    message: "OSSessionService keeping anonymous session \(current.sessionId) for identity model \(user.identityModelId ?? "nil")"
+                )
                 record?.externalId = user.externalId
                 record?.loginIdentityModelId = user.identityModelId
                 persist()
@@ -625,9 +629,10 @@ extension OSSessionService {
         }
     }
 
-    /// Splits a session kept at an anonymous user's login once that login resolves to a different
-    /// `onesignal_id`, which only a login conflict does. A login that identifies the anonymous user
-    /// keeps its `onesignal_id`, and the session stays whole.
+    /// Splits a session kept at an anonymous user's switch once the user switched to resolves to a
+    /// different `onesignal_id`: a login conflict, a login that creates a new user under Identity
+    /// Verification, or a new anonymous user after the current one was deleted. A login that
+    /// identifies the anonymous user keeps its `onesignal_id`, and the session stays whole.
     private func splitIfLoginResolvedToAnotherUser() {
         let pending: (generation: Int, provider: OSSessionUserProvider)? = stateLock.withLock {
             guard let userProvider, record?.loginIdentityModelId != nil else {
@@ -650,12 +655,16 @@ extension OSSessionService {
                 return nil
             }
             guard loginOnesignalId != sessionOnesignalId, current.splitPending != true, isCurrentSession else {
+                OneSignalLog.onesignalLog(
+                    .LL_DEBUG, message: "OSSessionService keeping session \(current.sessionId) whole, its user resolved to \(loginOnesignalId)"
+                )
                 record?.loginIdentityModelId = nil
                 persist()
                 return nil
             }
             OneSignalLog.onesignalLog(
-                .LL_DEBUG, message: "OSSessionService login resolved to another user than session \(current.sessionId)'s"
+                .LL_DEBUG,
+                message: "OSSessionService session \(current.sessionId) is for \(sessionOnesignalId), its user resolved to \(loginOnesignalId)"
             )
             // A focus that read the pending split's user before this split must read it again.
             userSwitchGeneration += 1
