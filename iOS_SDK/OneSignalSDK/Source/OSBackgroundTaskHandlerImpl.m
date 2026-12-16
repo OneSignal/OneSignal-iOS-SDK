@@ -100,9 +100,6 @@ static const NSTimeInterval DEFAULT_BACKGROUND_TASK_TIME_LIMIT = 20;
     __block UIBackgroundTaskIdentifier trackedIdentifier = UIBackgroundTaskInvalid;
     __block BOOL expired = NO;
     UIBackgroundTaskIdentifier uiIdentifier = _beginTask(taskIdentifier, ^{
-        [OneSignalLog onesignalLog:ONE_S_LL_DEBUG
-                         message:[NSString stringWithFormat:
-                                  @"OSBackgroundTaskManagerImpl: expirationHandler called for %@", taskIdentifier]];
         _OSOpenBackgroundTask *expiredTask = nil;
         @synchronized (self->_tasks) {
             expired = YES;
@@ -111,7 +108,13 @@ static const NSTimeInterval DEFAULT_BACKGROUND_TASK_TIME_LIMIT = 20;
             }
         }
         if (expiredTask) {
-            [self finishOpenTask:expiredTask named:taskIdentifier];
+            [self endOpenTask:expiredTask];
+        }
+        [OneSignalLog onesignalLog:ONE_S_LL_DEBUG
+                         message:[NSString stringWithFormat:
+                                  @"OSBackgroundTaskManagerImpl: expirationHandler called for %@", taskIdentifier]];
+        if (expiredTask) {
+            [self logEndedUIIdentifier:expiredTask.uiIdentifier named:taskIdentifier];
         }
     });
     if (uiIdentifier == UIBackgroundTaskInvalid) {
@@ -137,7 +140,8 @@ static const NSTimeInterval DEFAULT_BACKGROUND_TASK_TIME_LIMIT = 20;
         }
     }
     if (alreadyExpired) {
-        [self finishUIIdentifier:uiIdentifier named:taskIdentifier];
+        _endTask(uiIdentifier);
+        [self logEndedUIIdentifier:uiIdentifier named:taskIdentifier];
     }
 }
 
@@ -148,7 +152,10 @@ static const NSTimeInterval DEFAULT_BACKGROUND_TASK_TIME_LIMIT = 20;
         [_tasks removeObjectForKey:taskIdentifier];
     }
     for (_OSOpenBackgroundTask *openTask in openTasks) {
-        [self finishOpenTask:openTask named:taskIdentifier];
+        [self endOpenTask:openTask];
+    }
+    for (_OSOpenBackgroundTask *openTask in openTasks) {
+        [self logEndedUIIdentifier:openTask.uiIdentifier named:taskIdentifier];
     }
 }
 
@@ -178,11 +185,12 @@ static const NSTimeInterval DEFAULT_BACKGROUND_TASK_TIME_LIMIT = 20;
         timedOutTask = [self removeOpenTaskLockedWithUIIdentifier:uiIdentifier named:taskIdentifier];
     }
     if (timedOutTask) {
+        [self endOpenTask:timedOutTask];
         [OneSignalLog onesignalLog:ONE_S_LL_DEBUG
                          message:[NSString stringWithFormat:
                                   @"OSBackgroundTaskManagerImpl: time limit reached for %@ with UIBackgroundTaskIdentifier %lu",
                                   taskIdentifier, (unsigned long)uiIdentifier]];
-        [self finishOpenTask:timedOutTask named:taskIdentifier];
+        [self logEndedUIIdentifier:uiIdentifier named:taskIdentifier];
     }
 }
 
@@ -202,20 +210,20 @@ static const NSTimeInterval DEFAULT_BACKGROUND_TASK_TIME_LIMIT = 20;
     return nil;
 }
 
-- (void)finishOpenTask:(_OSOpenBackgroundTask *)openTask named:(NSString *)taskIdentifier {
+- (void)endOpenTask:(_OSOpenBackgroundTask *)openTask {
     if (openTask.timeoutTimer) {
         dispatch_source_cancel(openTask.timeoutTimer);
         openTask.timeoutTimer = nil;
     }
-    [self finishUIIdentifier:openTask.uiIdentifier named:taskIdentifier];
+    _endTask(openTask.uiIdentifier);
 }
 
-- (void)finishUIIdentifier:(UIBackgroundTaskIdentifier)uiIdentifier named:(NSString *)taskIdentifier {
+// Call only after every task has ended. Log listeners run synchronously and can wait on a stalled main thread.
+- (void)logEndedUIIdentifier:(UIBackgroundTaskIdentifier)uiIdentifier named:(NSString *)taskIdentifier {
     [OneSignalLog onesignalLog:ONE_S_LL_DEBUG
                      message:[NSString stringWithFormat:
                               @"OSBackgroundTaskManagerImpl:endBackgroundTask: %@ with UIBackgroundTaskIdentifier %lu",
                               taskIdentifier, (unsigned long)uiIdentifier]];
-    _endTask(uiIdentifier);
 }
 
 @end

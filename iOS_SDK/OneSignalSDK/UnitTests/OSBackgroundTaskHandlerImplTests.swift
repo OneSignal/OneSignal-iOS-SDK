@@ -25,10 +25,31 @@
  THE SOFTWARE.
  */
 
+import OneSignalCore
 import OneSignalCoreMocks
 import OneSignalOSCore
 import UIKit
 import XCTest
+
+/// Holds each background thread that logs about `taskName`, like a listener waiting on a stalled main thread.
+private final class BlockingLogListener: NSObject, OSLogListener {
+    private let taskName: String
+    private let gate = DispatchSemaphore(value: 0)
+
+    init(taskName: String) {
+        self.taskName = taskName
+    }
+
+    func onLogEvent(_ event: OneSignalLogEvent) {
+        guard !Thread.isMainThread, event.entry.contains(taskName) else { return }
+        gate.wait()
+        gate.signal()
+    }
+
+    func release() {
+        gate.signal()
+    }
+}
 
 final class OSBackgroundTaskHandlerImplTests: XCTestCase {
     private final class FakeUIKitTasks {
@@ -198,5 +219,54 @@ final class OSBackgroundTaskHandlerImplTests: XCTestCase {
         Thread.sleep(forTimeInterval: 0.1)
 
         XCTAssertEqual(tasks.endedIds, [first])
+    }
+
+    private func blockLogging(about taskName: String) {
+        let listener = BlockingLogListener(taskName: taskName)
+        OneSignalLog.debug().__add(listener)
+        addTeardownBlock {
+            OneSignalLog.debug().__remove(listener)
+            listener.release()
+        }
+    }
+
+    func testTimeLimitEndsTaskWhileALogListenerIsBlocked() {
+        let tasks = FakeUIKitTasks()
+        let handler = makeHandler(timeLimit: 0.05, tasks: tasks)
+        blockLogging(about: "TIMED_OUT_TASK")
+
+        handler.beginBackgroundTask("TIMED_OUT_TASK")
+
+        OneSignalCoreMocks.waitUntil("The blocked log listener kept the task open") {
+            tasks.endedIds == [UIBackgroundTaskIdentifier(rawValue: 1)]
+        }
+    }
+
+    func testEndingANameEndsEveryTaskWhileALogListenerIsBlocked() {
+        let tasks = FakeUIKitTasks()
+        let handler = makeHandler(tasks: tasks)
+        blockLogging(about: "SHARED_LOGGED_TASK")
+
+        handler.beginBackgroundTask("SHARED_LOGGED_TASK")
+        handler.beginBackgroundTask("SHARED_LOGGED_TASK")
+        DispatchQueue.global().async { handler.endBackgroundTask("SHARED_LOGGED_TASK") }
+
+        OneSignalCoreMocks.waitUntil("The blocked log listener kept a task open") {
+            tasks.endedIds == [UIBackgroundTaskIdentifier(rawValue: 1), UIBackgroundTaskIdentifier(rawValue: 2)]
+        }
+    }
+
+    func testExpirationEndsTaskWhileALogListenerIsBlocked() {
+        let tasks = FakeUIKitTasks()
+        let handler = makeHandler(tasks: tasks)
+        let first = UIBackgroundTaskIdentifier(rawValue: 1)
+        blockLogging(about: "EXPIRED_TASK")
+
+        handler.beginBackgroundTask("EXPIRED_TASK")
+        DispatchQueue.global().async { tasks.expire(first) }
+
+        OneSignalCoreMocks.waitUntil("The blocked log listener kept the task open") {
+            tasks.endedIds == [first]
+        }
     }
 }

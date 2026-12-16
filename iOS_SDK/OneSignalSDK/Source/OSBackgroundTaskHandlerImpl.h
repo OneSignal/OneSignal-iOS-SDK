@@ -39,6 +39,7 @@ NS_ASSUME_NONNULL_BEGIN
                           endTask:(void (^)(UIBackgroundTaskIdentifier uiIdentifier))endTask NS_DESIGNATED_INITIALIZER;
 
 - (void)beginBackgroundTask:(NSString *)taskIdentifier;
+/// Ends every open task begun under this name. Use a unique name for a task that must end on its own.
 - (void)endBackgroundTask:(NSString *)taskIdentifier;
 - (void)setTaskInvalid:(NSString *)taskIdentifier;
 
