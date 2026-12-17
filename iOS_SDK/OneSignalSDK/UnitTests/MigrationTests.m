@@ -26,6 +26,219 @@
  */
 
 #import <XCTest/XCTest.h>
+#import <UserNotifications/UserNotifications.h>
+#import <objc/runtime.h>
+#import <OneSignalCore/OneSignalCore.h>
+#import <OneSignalExtension/OneSignalExtension.h>
+#import "OSMigrationController.h"
+
+@interface OSPrivacyConsentMigrationTests : XCTestCase
+@end
+
+@implementation OSPrivacyConsentMigrationTests {
+    NSUserDefaults *_extensionStandardUserDefaults;
+    NSDictionary<NSString *, id> *_originalSharedValues;
+    id _originalStandardGrant;
+}
+
+static NSString * const OSTestExtensionSuiteName = @"com.onesignal.tests.extension-standard-user-defaults";
+
++ (NSArray<NSString *> *)sharedKeysUnderTest {
+    return @[GDPR_CONSENT_GRANTED,
+             OSUD_REQUIRES_USER_PRIVACY_CONSENT,
+             OSUD_LEGACY_CACHED_SDK_VERSION_FOR_MIGRATION,
+             OSUD_CACHED_SDK_VERSION_FOR_CORE,
+             OSUD_CACHED_SDK_VERSION_FOR_OUTCOMES,
+             OSUD_CACHED_SDK_VERSION_FOR_IAM,
+             OSUD_RECEIVE_RECEIPTS_ENABLED,
+             OSUD_NSE_PROCESSED_NOTIFICATION_IDS];
+}
+
+- (void)setUp {
+    [super setUp];
+
+    OneSignalUserDefaults *sharedUserDefaults = OneSignalUserDefaults.initShared;
+    NSMutableDictionary<NSString *, id> *originalValues = [NSMutableDictionary new];
+    for (NSString *key in OSPrivacyConsentMigrationTests.sharedKeysUnderTest) {
+        originalValues[key] = [sharedUserDefaults getSavedObjectForKey:key defaultValue:nil];
+    }
+    _originalSharedValues = originalValues;
+    _originalStandardGrant = [OneSignalUserDefaults.initStandard getSavedObjectForKey:GDPR_CONSENT_GRANTED defaultValue:nil];
+    [OneSignalUserDefaults.initStandard removeValueForKey:GDPR_CONSENT_GRANTED];
+
+    _extensionStandardUserDefaults = [[NSUserDefaults alloc] initWithSuiteName:OSTestExtensionSuiteName];
+    [_extensionStandardUserDefaults removePersistentDomainForName:OSTestExtensionSuiteName];
+
+    [self emptyTheAppGroup];
+}
+
+- (void)tearDown {
+    [_extensionStandardUserDefaults removePersistentDomainForName:OSTestExtensionSuiteName];
+    [self restoreValue:_originalStandardGrant forKey:GDPR_CONSENT_GRANTED in:OneSignalUserDefaults.initStandard];
+    for (NSString *key in OSPrivacyConsentMigrationTests.sharedKeysUnderTest) {
+        [self restoreValue:_originalSharedValues[key] forKey:key in:OneSignalUserDefaults.initShared];
+    }
+
+    [super tearDown];
+}
+
+- (void)restoreValue:(id)value forKey:(NSString *)key in:(OneSignalUserDefaults *)userDefaults {
+    if (value) {
+        [userDefaults saveObjectForKey:key withValue:value];
+    } else {
+        [userDefaults removeValueForKey:key];
+    }
+}
+
+/*
+ SDK versions before 5.2.10 kept the grant in the app's standard UserDefaults and one version for every module.
+ */
+- (void)grantConsentOnSDKBelow50210 {
+    [OneSignalUserDefaults.initStandard saveBoolForKey:GDPR_CONSENT_GRANTED withValue:YES];
+    [OneSignalUserDefaults.initShared saveIntegerForKey:OSUD_LEGACY_CACHED_SDK_VERSION_FOR_MIGRATION withValue:50205];
+}
+
+/*
+ The App Group starts empty when an app adds it in a later update.
+ */
+- (void)emptyTheAppGroup {
+    for (NSString *key in OSPrivacyConsentMigrationTests.sharedKeysUnderTest) {
+        [OneSignalUserDefaults.initShared removeValueForKey:key];
+    }
+    [OneSignalUserDefaults.initShared saveBoolForKey:OSUD_REQUIRES_USER_PRIVACY_CONSENT withValue:YES];
+}
+
+- (void)launchApp {
+    [[OSMigrationController new] migrate];
+}
+
+/*
+ The extension is a separate process that shares the App Group suite with the app but has its own standard UserDefaults.
+ Here both run in one process, so a separate suite stands in for standard UserDefaults while the extension code runs.
+ */
+- (void)receiveNotificationInExtension {
+    UNMutableNotificationContent *content = [UNMutableNotificationContent new];
+    content.body = @"body";
+    content.userInfo = @{
+        @"aps": @{@"alert": @"body", @"mutable-content": @1},
+        @"custom": @{@"i": NSUUID.UUID.UUIDString}
+    };
+    UNNotificationRequest *request = [UNNotificationRequest requestWithIdentifier:NSUUID.UUID.UUIDString content:content trigger:nil];
+
+    NSUserDefaults *extensionStandardUserDefaults = _extensionStandardUserDefaults;
+    Method getStandardUserDefault = class_getInstanceMethod(OneSignalUserDefaults.class, NSSelectorFromString(@"getStandardUserDefault"));
+    IMP extensionImplementation = imp_implementationWithBlock(^NSUserDefaults *(OneSignalUserDefaults *userDefaults) {
+        return extensionStandardUserDefaults;
+    });
+    IMP appImplementation = method_setImplementation(getStandardUserDefault, extensionImplementation);
+    @try {
+        [OneSignalNotificationServiceExtensionHandler didReceiveNotificationExtensionRequest:request withMutableNotificationContent:nil];
+    } @finally {
+        method_setImplementation(getStandardUserDefault, appImplementation);
+        imp_removeBlock(extensionImplementation);
+    }
+}
+
+- (long)sharedVersionForKey:(NSString *)key {
+    return [OneSignalUserDefaults.initShared getSavedIntegerForKey:key defaultValue:0];
+}
+
+- (void)testGrantIsKeptWhenTheExtensionRunsBeforeTheApp {
+    [self grantConsentOnSDKBelow50210];
+
+    [self receiveNotificationInExtension];
+    [self launchApp];
+
+    XCTAssertTrue([OneSignalUserDefaults.initShared getSavedBoolForKey:GDPR_CONSENT_GRANTED defaultValue:NO]);
+    XCTAssertFalse([OSPrivacyConsentController requiresUserPrivacyConsent]);
+}
+
+- (void)testGrantIsKeptWhenTheAppRunsFirst {
+    [self grantConsentOnSDKBelow50210];
+
+    [self launchApp];
+
+    XCTAssertTrue([OneSignalUserDefaults.initShared getSavedBoolForKey:GDPR_CONSENT_GRANTED defaultValue:NO]);
+    XCTAssertFalse([OSPrivacyConsentController requiresUserPrivacyConsent]);
+    // An app that goes back to an SDK below 5.2.10 still reads the grant from here.
+    XCTAssertTrue([OneSignalUserDefaults.initStandard getSavedBoolForKey:GDPR_CONSENT_GRANTED defaultValue:NO]);
+}
+
+- (void)testGrantLostByAnEarlierUpdateIsRestoredOnLaunch {
+    [OneSignalUserDefaults.initStandard saveBoolForKey:GDPR_CONSENT_GRANTED withValue:YES];
+    [OneSignalUserDefaults.initShared saveIntegerForKey:OSUD_CACHED_SDK_VERSION_FOR_CORE withValue:50500];
+    XCTAssertTrue([OSPrivacyConsentController requiresUserPrivacyConsent]);
+
+    [self launchApp];
+
+    XCTAssertTrue([OneSignalUserDefaults.initShared getSavedBoolForKey:GDPR_CONSENT_GRANTED defaultValue:NO]);
+    XCTAssertFalse([OSPrivacyConsentController requiresUserPrivacyConsent]);
+}
+
+- (void)testOldGrantDoesNotOverwriteAWithdrawal {
+    for (NSNumber *cachedVersion in @[@50205, @50500]) {
+        [OneSignalUserDefaults.initStandard saveBoolForKey:GDPR_CONSENT_GRANTED withValue:YES];
+        [OneSignalUserDefaults.initShared saveBoolForKey:GDPR_CONSENT_GRANTED withValue:NO];
+        [OneSignalUserDefaults.initShared saveIntegerForKey:OSUD_CACHED_SDK_VERSION_FOR_CORE withValue:cachedVersion.integerValue];
+
+        [self launchApp];
+
+        XCTAssertFalse([OneSignalUserDefaults.initShared getSavedBoolForKey:GDPR_CONSENT_GRANTED defaultValue:YES], @"cached version %@", cachedVersion);
+        XCTAssertTrue([OSPrivacyConsentController requiresUserPrivacyConsent], @"cached version %@", cachedVersion);
+    }
+}
+
+- (void)testWithdrawnConsentDoesNotReturnWhenTheAppGroupStartsEmpty {
+    [self grantConsentOnSDKBelow50210];
+    [self launchApp];
+
+    [OSPrivacyConsentController consentGranted:NO];
+    [self emptyTheAppGroup];
+    [self launchApp];
+
+    XCTAssertTrue([OSPrivacyConsentController requiresUserPrivacyConsent]);
+}
+
+- (void)testConsentWithdrawnOnAnEarlierVersionDoesNotReturnWhenTheAppGroupStartsEmpty {
+    [OneSignalUserDefaults.initStandard saveBoolForKey:GDPR_CONSENT_GRANTED withValue:YES];
+    [OneSignalUserDefaults.initShared saveBoolForKey:GDPR_CONSENT_GRANTED withValue:NO];
+    [OneSignalUserDefaults.initShared saveIntegerForKey:OSUD_CACHED_SDK_VERSION_FOR_CORE withValue:50500];
+    [self launchApp];
+
+    [self emptyTheAppGroup];
+    [self launchApp];
+
+    XCTAssertTrue([OSPrivacyConsentController requiresUserPrivacyConsent]);
+}
+
+- (void)testConsentStaysMissingWhenItWasNeverGranted {
+    [OneSignalUserDefaults.initShared saveIntegerForKey:OSUD_LEGACY_CACHED_SDK_VERSION_FOR_MIGRATION withValue:50205];
+
+    [self receiveNotificationInExtension];
+    [self launchApp];
+
+    XCTAssertFalse([OneSignalUserDefaults.initShared keyExists:GDPR_CONSENT_GRANTED]);
+    XCTAssertTrue([OSPrivacyConsentController requiresUserPrivacyConsent]);
+}
+
+- (void)testOutcomesAndInAppMessagesKeepTheirOwnVersions {
+    [self grantConsentOnSDKBelow50210];
+    long currentVersion = ONESIGNAL_VERSION.intValue;
+
+    [self receiveNotificationInExtension];
+
+    XCTAssertFalse([OneSignalUserDefaults.initShared keyExists:OSUD_LEGACY_CACHED_SDK_VERSION_FOR_MIGRATION]);
+    XCTAssertEqual([self sharedVersionForKey:OSUD_CACHED_SDK_VERSION_FOR_OUTCOMES], currentVersion);
+    XCTAssertEqual([self sharedVersionForKey:OSUD_CACHED_SDK_VERSION_FOR_IAM], 50205);
+
+    [self launchApp];
+
+    XCTAssertEqual([self sharedVersionForKey:OSUD_CACHED_SDK_VERSION_FOR_OUTCOMES], currentVersion);
+    XCTAssertEqual([self sharedVersionForKey:OSUD_CACHED_SDK_VERSION_FOR_IAM], currentVersion);
+}
+
+@end
+
 // TODO: Commented out 🧪
 //#import "OSMigrationController.h"
 //#import "OSInfluenceDataRepository.h"
