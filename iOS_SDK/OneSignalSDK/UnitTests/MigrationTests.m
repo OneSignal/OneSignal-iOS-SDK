@@ -32,10 +32,21 @@
 #import <OneSignalExtension/OneSignalExtension.h>
 #import "OSMigrationController.h"
 
+@interface OSUnresponsiveClient : NSObject <IOneSignalClient>
+@end
+
+@implementation OSUnresponsiveClient
+
+- (void)executeRequest:(OneSignalRequest *)request onSuccess:(OSResultSuccessBlock)successBlock onFailure:(OSClientFailureBlock)failureBlock {
+}
+
+@end
+
 @interface OSPrivacyConsentMigrationTests : XCTestCase
 @end
 
 @implementation OSPrivacyConsentMigrationTests {
+    id<IOneSignalClient> _originalClient;
     NSUserDefaults *_extensionStandardUserDefaults;
     NSDictionary<NSString *, id> *_originalSharedValues;
     id _originalStandardGrant;
@@ -57,6 +68,9 @@ static NSString * const OSTestExtensionSuiteName = @"com.onesignal.tests.extensi
 - (void)setUp {
     [super setUp];
 
+    _originalClient = OneSignalCoreImpl.sharedClient;
+    [OneSignalCoreImpl setSharedClient:[OSUnresponsiveClient new]];
+
     OneSignalUserDefaults *sharedUserDefaults = OneSignalUserDefaults.initShared;
     NSMutableDictionary<NSString *, id> *originalValues = [NSMutableDictionary new];
     for (NSString *key in OSPrivacyConsentMigrationTests.sharedKeysUnderTest) {
@@ -73,6 +87,14 @@ static NSString * const OSTestExtensionSuiteName = @"com.onesignal.tests.extensi
 }
 
 - (void)tearDown {
+    // The extension sends its confirmed delivery from a block on the main queue, which must run before the client is restored.
+    XCTestExpectation *mainQueueDrained = [self expectationWithDescription:@"main queue drained"];
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [mainQueueDrained fulfill];
+    });
+    [self waitForExpectations:@[mainQueueDrained] timeout:5];
+    [OneSignalCoreImpl setSharedClient:_originalClient];
+
     [_extensionStandardUserDefaults removePersistentDomainForName:OSTestExtensionSuiteName];
     [self restoreValue:_originalStandardGrant forKey:GDPR_CONSENT_GRANTED in:OneSignalUserDefaults.initStandard];
     for (NSString *key in OSPrivacyConsentMigrationTests.sharedKeysUnderTest) {
@@ -147,6 +169,7 @@ static NSString * const OSTestExtensionSuiteName = @"com.onesignal.tests.extensi
     [self grantConsentOnSDKBelow50210];
 
     [self receiveNotificationInExtension];
+    XCTAssertFalse([OneSignalUserDefaults.initShared keyExists:GDPR_CONSENT_GRANTED], @"The extension must not see the app's standard UserDefaults");
     [self launchApp];
 
     XCTAssertTrue([OneSignalUserDefaults.initShared getSavedBoolForKey:GDPR_CONSENT_GRANTED defaultValue:NO]);
@@ -186,6 +209,17 @@ static NSString * const OSTestExtensionSuiteName = @"com.onesignal.tests.extensi
         XCTAssertFalse([OneSignalUserDefaults.initShared getSavedBoolForKey:GDPR_CONSENT_GRANTED defaultValue:YES], @"cached version %@", cachedVersion);
         XCTAssertTrue([OSPrivacyConsentController requiresUserPrivacyConsent], @"cached version %@", cachedVersion);
     }
+}
+
+- (void)testOldRefusalDoesNotOverwriteANewerGrant {
+    [OneSignalUserDefaults.initStandard saveBoolForKey:GDPR_CONSENT_GRANTED withValue:NO];
+    [OneSignalUserDefaults.initShared saveBoolForKey:GDPR_CONSENT_GRANTED withValue:YES];
+    [OneSignalUserDefaults.initShared saveIntegerForKey:OSUD_CACHED_SDK_VERSION_FOR_CORE withValue:50500];
+
+    [self launchApp];
+
+    XCTAssertTrue([OneSignalUserDefaults.initShared getSavedBoolForKey:GDPR_CONSENT_GRANTED defaultValue:NO]);
+    XCTAssertFalse([OSPrivacyConsentController requiresUserPrivacyConsent]);
 }
 
 - (void)testWithdrawnConsentDoesNotReturnWhenTheAppGroupStartsEmpty {
