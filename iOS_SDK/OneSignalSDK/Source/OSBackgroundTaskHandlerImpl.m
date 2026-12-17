@@ -81,6 +81,9 @@
         }
     });
     if (uiIdentifier == UIBackgroundTaskInvalid) {
+        [OneSignalLog onesignalLog:ONE_S_LL_WARN
+                         message:[NSString stringWithFormat:
+                                  @"OSBackgroundTaskManagerImpl: iOS did not start a background task for %@", taskIdentifier]];
         return;
     }
 
