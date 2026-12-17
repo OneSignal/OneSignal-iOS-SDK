@@ -58,13 +58,11 @@ final class OSBackgroundTaskHandlerImplTests: XCTestCase {
         private var _begunNames: [String] = []
         private var _expirationHandlers: [UIBackgroundTaskIdentifier: () -> Void] = [:]
         private var _endedIds: [UIBackgroundTaskIdentifier] = []
-        private var _endedOnMainThread: [Bool] = []
         var nextReturnedId: UIBackgroundTaskIdentifier?
         var expireSynchronously = false
 
         var begunNames: [String] { lock.withLock { _begunNames } }
         var endedIds: [UIBackgroundTaskIdentifier] { lock.withLock { _endedIds } }
-        var endedOnMainThread: [Bool] { lock.withLock { _endedOnMainThread } }
 
         func begin(_ name: String, expirationHandler: @escaping () -> Void) -> UIBackgroundTaskIdentifier {
             let taskId: UIBackgroundTaskIdentifier = lock.withLock {
@@ -84,24 +82,23 @@ final class OSBackgroundTaskHandlerImplTests: XCTestCase {
         }
 
         func end(_ taskId: UIBackgroundTaskIdentifier) {
-            lock.withLock {
-                _endedIds.append(taskId)
-                _endedOnMainThread.append(Thread.isMainThread)
-            }
+            lock.withLock { _endedIds.append(taskId) }
         }
 
         func expire(_ taskId: UIBackgroundTaskIdentifier) {
             let handler = lock.withLock { _expirationHandlers[taskId] }
             handler?()
         }
+
+        /// The handlers retain the object under test, so each test drops them when it ends.
+        func releaseExpirationHandlers() {
+            lock.withLock { _expirationHandlers.removeAll() }
+        }
     }
 
-    private func makeHandler(
-        timeLimit: TimeInterval = 60,
-        tasks: FakeUIKitTasks
-    ) -> OSBackgroundTaskHandlerImpl {
-        OSBackgroundTaskHandlerImpl(
-            timeLimit: timeLimit,
+    private func makeHandler(tasks: FakeUIKitTasks) -> OSBackgroundTaskHandlerImpl {
+        addTeardownBlock { tasks.releaseExpirationHandlers() }
+        return OSBackgroundTaskHandlerImpl(
             beginTask: { name, expirationHandler in
                 tasks.begin(name, expirationHandler: expirationHandler)
             },
@@ -124,11 +121,10 @@ final class OSBackgroundTaskHandlerImplTests: XCTestCase {
     func testBeginInvalidTaskIsIgnored() {
         let tasks = FakeUIKitTasks()
         tasks.nextReturnedId = .invalid
-        let handler = makeHandler(timeLimit: 0.05, tasks: tasks)
+        let handler = makeHandler(tasks: tasks)
 
         handler.beginBackgroundTask("TASK")
         handler.endBackgroundTask("TASK")
-        Thread.sleep(forTimeInterval: 0.1)
 
         XCTAssertTrue(tasks.endedIds.isEmpty)
     }
@@ -164,6 +160,19 @@ final class OSBackgroundTaskHandlerImplTests: XCTestCase {
         XCTAssertEqual(tasks.endedIds, [first, second])
     }
 
+    func testExpirationAfterATaskEndsDoesNotEndItAgain() {
+        let tasks = FakeUIKitTasks()
+        let handler = makeHandler(tasks: tasks)
+        let first = UIBackgroundTaskIdentifier(rawValue: 1)
+
+        handler.beginBackgroundTask("TASK")
+        handler.endBackgroundTask("TASK")
+        tasks.expire(first)
+        handler.endBackgroundTask("TASK")
+
+        XCTAssertEqual(tasks.endedIds, [first])
+    }
+
     func testSetTaskInvalidEndsOpenTasks() {
         let tasks = FakeUIKitTasks()
         let handler = makeHandler(tasks: tasks)
@@ -178,45 +187,14 @@ final class OSBackgroundTaskHandlerImplTests: XCTestCase {
         ])
     }
 
-    func testTaskEndsAtTimeLimitOffMainThread() {
-        let tasks = FakeUIKitTasks()
-        let handler = makeHandler(timeLimit: 0.05, tasks: tasks)
-        let first = UIBackgroundTaskIdentifier(rawValue: 1)
-
-        handler.beginBackgroundTask("STALLED_TASK")
-
-        OneSignalCoreMocks.waitUntil("Task was still open after its time limit") {
-            tasks.endedIds == [first]
-        }
-        XCTAssertEqual(tasks.endedOnMainThread, [false])
-
-        tasks.expire(first)
-        handler.endBackgroundTask("STALLED_TASK")
-
-        XCTAssertEqual(tasks.endedIds, [first])
-    }
-
-    func testEndingEarlyCancelsTimeLimitAndDoesNotDoubleEnd() {
-        let tasks = FakeUIKitTasks()
-        let handler = makeHandler(timeLimit: 0.05, tasks: tasks)
-        let first = UIBackgroundTaskIdentifier(rawValue: 1)
-
-        handler.beginBackgroundTask("FAST_TASK")
-        handler.endBackgroundTask("FAST_TASK")
-        Thread.sleep(forTimeInterval: 0.15)
-
-        XCTAssertEqual(tasks.endedIds, [first])
-    }
-
     func testExpirationBeforeTrackingStillEndsTaskOnce() {
         let tasks = FakeUIKitTasks()
         tasks.expireSynchronously = true
-        let handler = makeHandler(timeLimit: 0.05, tasks: tasks)
+        let handler = makeHandler(tasks: tasks)
         let first = UIBackgroundTaskIdentifier(rawValue: 1)
 
         handler.beginBackgroundTask("IMMEDIATE_EXPIRE")
         handler.endBackgroundTask("IMMEDIATE_EXPIRE")
-        Thread.sleep(forTimeInterval: 0.1)
 
         XCTAssertEqual(tasks.endedIds, [first])
     }
@@ -227,18 +205,6 @@ final class OSBackgroundTaskHandlerImplTests: XCTestCase {
         addTeardownBlock {
             OneSignalLog.debug().__remove(listener)
             listener.release()
-        }
-    }
-
-    func testTimeLimitEndsTaskWhileALogListenerIsBlocked() {
-        let tasks = FakeUIKitTasks()
-        let handler = makeHandler(timeLimit: 0.05, tasks: tasks)
-        blockLogging(about: "TIMED_OUT_TASK")
-
-        handler.beginBackgroundTask("TIMED_OUT_TASK")
-
-        OneSignalCoreMocks.waitUntil("The blocked log listener kept the task open") {
-            tasks.endedIds == [UIBackgroundTaskIdentifier(rawValue: 1)]
         }
     }
 

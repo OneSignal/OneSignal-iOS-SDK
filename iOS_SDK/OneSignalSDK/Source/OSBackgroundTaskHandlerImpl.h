@@ -34,8 +34,7 @@ NS_ASSUME_NONNULL_BEGIN
 @interface OSBackgroundTaskHandlerImpl : NSObject <OSBackgroundTaskHandler>
 
 - (instancetype)init;
-- (instancetype)initWithTimeLimit:(NSTimeInterval)timeLimit
-                        beginTask:(UIBackgroundTaskIdentifier (^)(NSString *taskIdentifier, void (^expirationHandler)(void)))beginTask
+- (instancetype)initWithBeginTask:(UIBackgroundTaskIdentifier (^)(NSString *taskIdentifier, void (^expirationHandler)(void)))beginTask
                           endTask:(void (^)(UIBackgroundTaskIdentifier uiIdentifier))endTask NS_DESIGNATED_INITIALIZER;
 
 - (void)beginBackgroundTask:(NSString *)taskIdentifier;
