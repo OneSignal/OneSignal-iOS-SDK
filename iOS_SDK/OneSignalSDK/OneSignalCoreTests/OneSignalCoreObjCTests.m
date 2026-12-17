@@ -148,14 +148,13 @@
 
 @interface OSFakePrivacyConsentStateProvider : NSObject <OSPrivacyConsentStateProvider>
 @property (nonatomic) BOOL required;
-@property (nonatomic) BOOL infoPlistRequired;
 @property (nonatomic, nullable) NSNumber *given;
 @end
 
 @implementation OSFakePrivacyConsentStateProvider
 
 - (BOOL)mirroredConsentRequired {
-    return self.required || self.infoPlistRequired;
+    return self.required;
 }
 
 - (NSNumber *)mirroredConsentGiven {
@@ -164,10 +163,6 @@
 
 - (void)mirrorConsentRequired:(BOOL)required {
     self.required = required;
-}
-
-- (void)mirrorInfoPlistConsentRequired:(BOOL)required {
-    self.infoPlistRequired = required;
 }
 
 - (void)mirrorConsentGiven:(NSNumber *)given {
@@ -191,6 +186,24 @@ static BOOL OSInfoPlistRequiresPrivacyConsent = NO;
 
 @end
 
+static BOOL OSAppGroupIsAvailable = NO;
+
+@interface NSFileManager (OSPrivacyConsentStateTests)
+@end
+
+@implementation NSFileManager (OSPrivacyConsentStateTests)
+
+/// The test host has no App Group, so the container is always missing without this.
+- (NSURL *)osPrivacyConsentTests_containerURLForSecurityApplicationGroupIdentifier:(NSString *)identifier {
+    return OSAppGroupIsAvailable ? self.temporaryDirectory : nil;
+}
+
+@end
+
+@interface OSPrivacyConsentController (OSPrivacyConsentStateTests)
++ (BOOL)infoPlistRequiresConsentForBundle:(NSBundle *)bundle;
+@end
+
 /*
  Before first unlock shared UserDefaults returns nothing for every key, so these tests model a
  locked device, and the extension, with empty UserDefaults and values held only by the copy.
@@ -201,29 +214,36 @@ static BOOL OSInfoPlistRequiresPrivacyConsent = NO;
 @implementation OSPrivacyConsentStateTests {
     id<OSPrivacyConsentStateProvider> _installedProvider;
     OSFakePrivacyConsentStateProvider *_mirror;
+    NSURL *_bundlesURL;
 }
 
-+ (void)exchangeInfoPlistRead {
++ (void)exchangeBundleAndContainerReads {
     Method original = class_getInstanceMethod(NSBundle.class, @selector(objectForInfoDictionaryKey:));
     Method replacement = class_getInstanceMethod(NSBundle.class, @selector(osPrivacyConsentTests_objectForInfoDictionaryKey:));
+    method_exchangeImplementations(original, replacement);
+    original = class_getInstanceMethod(NSFileManager.class, @selector(containerURLForSecurityApplicationGroupIdentifier:));
+    replacement = class_getInstanceMethod(NSFileManager.class, @selector(osPrivacyConsentTests_containerURLForSecurityApplicationGroupIdentifier:));
     method_exchangeImplementations(original, replacement);
 }
 
 - (void)setUp {
     [super setUp];
-    [OSPrivacyConsentStateTests exchangeInfoPlistRead];
+    [OSPrivacyConsentStateTests exchangeBundleAndContainerReads];
     OSInfoPlistRequiresPrivacyConsent = NO;
+    OSAppGroupIsAvailable = YES;
     [self clearStoredPrivacyConsent];
     _installedProvider = OSPrivacyConsentController.stateProvider;
     _mirror = [OSFakePrivacyConsentStateProvider new];
     OSPrivacyConsentController.stateProvider = _mirror;
+    _bundlesURL = [NSFileManager.defaultManager.temporaryDirectory URLByAppendingPathComponent:NSUUID.UUID.UUIDString];
 }
 
 - (void)tearDown {
     OSPrivacyConsentController.stateProvider = _installedProvider;
     [self clearStoredPrivacyConsent];
     OSInfoPlistRequiresPrivacyConsent = NO;
-    [OSPrivacyConsentStateTests exchangeInfoPlistRead];
+    [OSPrivacyConsentStateTests exchangeBundleAndContainerReads];
+    [NSFileManager.defaultManager removeItemAtURL:_bundlesURL error:nil];
     [super tearDown];
 }
 
@@ -292,17 +312,68 @@ static BOOL OSInfoPlistRequiresPrivacyConsent = NO;
     XCTAssertFalse([OSPrivacyConsentController requiresUserPrivacyConsent]);
 }
 
+#pragma mark The app's Info.plist, read from an extension
+
+/// Writes a bundle with an Info.plist at `path`, relative to a new temporary folder.
+- (NSBundle *)bundleAtPath:(NSString *)path infoPath:(NSString *)infoPath requiresConsent:(BOOL)requiresConsent {
+    NSURL *infoURL = [_bundlesURL URLByAppendingPathComponent:infoPath];
+    NSMutableDictionary *info = [@{@"CFBundleIdentifier": path.lastPathComponent} mutableCopy];
+    if (requiresConsent)
+        info[ONESIGNAL_REQUIRE_PRIVACY_CONSENT] = @YES;
+    [NSFileManager.defaultManager createDirectoryAtURL:infoURL.URLByDeletingLastPathComponent withIntermediateDirectories:YES attributes:nil error:nil];
+    XCTAssertTrue([info writeToURL:infoURL atomically:YES]);
+    return [NSBundle bundleWithURL:[_bundlesURL URLByAppendingPathComponent:path]];
+}
+
+- (void)testExtensionReadsTheRequirementOfTheAppThatContainsIt {
+    [self bundleAtPath:@"App.app" infoPath:@"App.app/Info.plist" requiresConsent:YES];
+    NSBundle *extension = [self bundleAtPath:@"App.app/PlugIns/NSE.appex" infoPath:@"App.app/PlugIns/NSE.appex/Info.plist" requiresConsent:NO];
+
+    XCTAssertTrue([OSPrivacyConsentController infoPlistRequiresConsentForBundle:extension]);
+}
+
+/// Without an App Group the extension can never see a grant, so the app's requirement would hold back media for everyone.
+- (void)testExtensionWithoutAnAppGroupIgnoresTheRequirementOfTheApp {
+    OSAppGroupIsAvailable = NO;
+    [self bundleAtPath:@"App.app" infoPath:@"App.app/Info.plist" requiresConsent:YES];
+    NSBundle *extension = [self bundleAtPath:@"App.app/PlugIns/NSE.appex" infoPath:@"App.app/PlugIns/NSE.appex/Info.plist" requiresConsent:NO];
+
+    XCTAssertFalse([OSPrivacyConsentController infoPlistRequiresConsentForBundle:extension]);
+}
+
+- (void)testExtensionReadsItsOwnRequirement {
+    [self bundleAtPath:@"App.app" infoPath:@"App.app/Info.plist" requiresConsent:NO];
+    NSBundle *extension = [self bundleAtPath:@"App.app/PlugIns/NSE.appex" infoPath:@"App.app/PlugIns/NSE.appex/Info.plist" requiresConsent:YES];
+
+    XCTAssertTrue([OSPrivacyConsentController infoPlistRequiresConsentForBundle:extension]);
+}
+
+- (void)testExtensionOfAnAppWithoutTheKeyDoesNotRequireConsent {
+    [self bundleAtPath:@"App.app" infoPath:@"App.app/Info.plist" requiresConsent:NO];
+    NSBundle *extension = [self bundleAtPath:@"App.app/PlugIns/NSE.appex" infoPath:@"App.app/PlugIns/NSE.appex/Info.plist" requiresConsent:NO];
+
+    XCTAssertFalse([OSPrivacyConsentController infoPlistRequiresConsentForBundle:extension]);
+}
+
+/// An App Clip sits inside the app but is an app of its own.
+- (void)testExtensionOfAnAppClipReadsTheAppClip {
+    [self bundleAtPath:@"App.app" infoPath:@"App.app/Info.plist" requiresConsent:YES];
+    [self bundleAtPath:@"App.app/AppClips/Clip.app" infoPath:@"App.app/AppClips/Clip.app/Info.plist" requiresConsent:NO];
+    NSBundle *extension = [self bundleAtPath:@"App.app/AppClips/Clip.app/PlugIns/NSE.appex" infoPath:@"App.app/AppClips/Clip.app/PlugIns/NSE.appex/Info.plist" requiresConsent:NO];
+
+    XCTAssertFalse([OSPrivacyConsentController infoPlistRequiresConsentForBundle:extension]);
+}
+
+- (void)testExtensionOutsideAnAppDoesNotRequireConsent {
+    NSBundle *extension = [self bundleAtPath:@"NSE.appex" infoPath:@"NSE.appex/Info.plist" requiresConsent:NO];
+
+    XCTAssertFalse([OSPrivacyConsentController infoPlistRequiresConsentForBundle:extension]);
+}
+
 #pragma mark Values only the copy holds
 
 - (void)testRequirementOnlyInTheMirrorIsMissing {
     _mirror.required = YES;
-
-    XCTAssertTrue([OSPrivacyConsentController requiresUserPrivacyConsent]);
-}
-
-/// The extension reads its own Info.plist, so the copy is where it finds the app's.
-- (void)testInfoPlistRequirementOnlyInTheMirrorIsMissing {
-    _mirror.infoPlistRequired = YES;
 
     XCTAssertTrue([OSPrivacyConsentController requiresUserPrivacyConsent]);
 }
@@ -358,16 +429,6 @@ static BOOL OSInfoPlistRequiresPrivacyConsent = NO;
     [OSPrivacyConsentController setRequiresPrivacyConsent:NO];
     XCTAssertFalse(_mirror.required);
     XCTAssertEqualObjects([self storedRequired], @NO);
-}
-
-- (void)testRequirementSetInCodeLeavesTheInfoPlistRequirementAlone {
-    _mirror.infoPlistRequired = YES;
-    [self storeGiven:YES];
-
-    [OSPrivacyConsentController setRequiresPrivacyConsent:NO];
-
-    XCTAssertFalse(_mirror.required);
-    XCTAssertTrue(_mirror.infoPlistRequired);
 }
 
 - (void)testRemoteRequirementReachesTheMirror {
@@ -426,27 +487,17 @@ static BOOL OSInfoPlistRequiresPrivacyConsent = NO;
     [OSPrivacyConsentController copyStoredStateToMirror];
 
     XCTAssertFalse(_mirror.required);
-    XCTAssertFalse(_mirror.infoPlistRequired);
     XCTAssertNil(_mirror.given);
 }
 
-- (void)testCopyRecordsTheInfoPlistRequirement {
+/// Copied, the requirement would outlive the key when an update removes it from the Info.plist.
+- (void)testCopyLeavesOutTheInfoPlistRequirement {
     OSInfoPlistRequiresPrivacyConsent = YES;
 
     [OSPrivacyConsentController copyStoredStateToMirror];
 
-    XCTAssertTrue(_mirror.infoPlistRequired);
     XCTAssertFalse(_mirror.required);
     XCTAssertNil([self storedRequired]);
-}
-
-- (void)testCopyDropsAnInfoPlistRequirementThatWasRemoved {
-    _mirror.infoPlistRequired = YES;
-
-    [OSPrivacyConsentController copyStoredStateToMirror];
-
-    XCTAssertFalse(_mirror.infoPlistRequired);
-    XCTAssertFalse([OSPrivacyConsentController requiresUserPrivacyConsent]);
 }
 
 - (void)testCopyDropsARequirementUserDefaultsTurnedOff {

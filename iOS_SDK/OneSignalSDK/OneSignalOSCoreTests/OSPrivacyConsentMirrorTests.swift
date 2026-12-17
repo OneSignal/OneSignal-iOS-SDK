@@ -44,7 +44,6 @@ final class OSPrivacyConsentMirrorTests: XCTestCase {
         clearStoredValues()
         // The installed provider keeps its values in memory, so they are cleared through it as well.
         installedProvider?.mirrorConsentRequired(false)
-        installedProvider?.mirrorInfoPlistConsentRequired(false)
         installedProvider?.mirrorConsentGiven(nil)
         super.tearDown()
     }
@@ -52,7 +51,6 @@ final class OSPrivacyConsentMirrorTests: XCTestCase {
     private func clearStoredValues() {
         OSResilientStorage.setStrings([
             OSResilientStorage.keyConsentRequired: "",
-            OSResilientStorage.keyConsentRequiredByInfoPlist: "",
             OSResilientStorage.keyConsentGiven: ""
         ])
         _ = OSResilientStorage.snapshot()
@@ -69,11 +67,9 @@ final class OSPrivacyConsentMirrorTests: XCTestCase {
         let mirror = OSPrivacyConsentMirror()
 
         mirror.mirrorConsentRequired(true)
-        mirror.mirrorInfoPlistConsentRequired(true)
         mirror.mirrorConsentGiven(false)
 
         XCTAssertEqual(OSResilientStorage.string(forKey: OSResilientStorage.keyConsentRequired), "1")
-        XCTAssertEqual(OSResilientStorage.string(forKey: OSResilientStorage.keyConsentRequiredByInfoPlist), "1")
         XCTAssertEqual(OSResilientStorage.string(forKey: OSResilientStorage.keyConsentGiven), "0")
         XCTAssertTrue(mirror.mirroredConsentRequired())
         XCTAssertEqual(mirror.mirroredConsentGiven(), false)
@@ -87,17 +83,6 @@ final class OSPrivacyConsentMirrorTests: XCTestCase {
 
         XCTAssertFalse(mirror.mirroredConsentRequired())
         XCTAssertNil(OSResilientStorage.string(forKey: OSResilientStorage.keyConsentRequired))
-    }
-
-    func testEitherRequirementMakesConsentRequired() {
-        let mirror = OSPrivacyConsentMirror()
-
-        mirror.mirrorInfoPlistConsentRequired(true)
-        mirror.mirrorConsentRequired(false)
-        XCTAssertTrue(mirror.mirroredConsentRequired())
-
-        mirror.mirrorInfoPlistConsentRequired(false)
-        XCTAssertFalse(mirror.mirroredConsentRequired())
     }
 
     func testAnotherInstanceReadsWhatWasStored() {

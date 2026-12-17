@@ -50,8 +50,6 @@ public final class OSResilientStorage: NSObject {
     @objc public static let keyHasPriorSession = "has_prior_session"
     /// "1" while `setConsentRequired` or remote params require privacy consent. Read and written through `OSPrivacyConsentMirror`.
     static let keyConsentRequired = "consent_required"
-    /// "1" while the app's Info.plist requires privacy consent, for the extension, which reads its own Info.plist.
-    static let keyConsentRequiredByInfoPlist = "consent_required_info_plist"
     /// The last value passed to `setConsentGiven`, stored as "1" / "0". Absent until the app sets one.
     static let keyConsentGiven = "consent_given"
 

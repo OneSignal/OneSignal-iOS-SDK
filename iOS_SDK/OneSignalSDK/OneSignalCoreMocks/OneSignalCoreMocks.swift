@@ -44,7 +44,6 @@ public class OneSignalCoreMocks: NSObject {
 
         // The copy of the consent values lives outside UserDefaults.
         OSPrivacyConsentController.stateProvider?.mirrorConsentRequired(false)
-        OSPrivacyConsentController.stateProvider?.mirrorInfoPlistConsentRequired(false)
         OSPrivacyConsentController.stateProvider?.mirrorConsentGiven(nil)
     }
 

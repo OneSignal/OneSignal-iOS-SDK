@@ -85,8 +85,21 @@ static id<OSPrivacyConsentStateProvider> _stateProvider;
     }
 }
 
-+ (BOOL)isRequiredByInfoPlist {
-    return [[[NSBundle mainBundle] objectForInfoDictionaryKey:ONESIGNAL_REQUIRE_PRIVACY_CONSENT] boolValue];
+/// An extension has its own Info.plist, so the key is also read from the app that contains it.
++ (BOOL)infoPlistRequiresConsentForBundle:(NSBundle *)bundle {
+    if ([[bundle objectForInfoDictionaryKey:ONESIGNAL_REQUIRE_PRIVACY_CONSENT] boolValue])
+        return YES;
+
+    NSURL *url = bundle.bundleURL;
+    if (![url.pathExtension isEqualToString:@"appex"])
+        return NO;
+    // Without an App Group the extension can never read a grant, so consent would always be missing.
+    if (![NSFileManager.defaultManager containerURLForSecurityApplicationGroupIdentifier:OneSignalUserDefaults.appGroupName])
+        return NO;
+    // The extension sits at a different depth on Mac Catalyst, so walk up to the app.
+    while (url.pathComponents.count > 1 && ![url.pathExtension isEqualToString:@"app"])
+        url = url.URLByDeletingLastPathComponent;
+    return [[[NSBundle bundleWithURL:url] objectForInfoDictionaryKey:ONESIGNAL_REQUIRE_PRIVACY_CONSENT] boolValue];
 }
 
 /// nil when shared UserDefaults holds no value, which is also what it returns before first unlock.
@@ -118,9 +131,8 @@ static id<OSPrivacyConsentStateProvider> _stateProvider;
 
 + (BOOL)requiresUserPrivacyConsent {
     id<OSPrivacyConsentStateProvider> provider = self.stateProvider;
-    // The copy is read even when UserDefaults says no, because UserDefaults returns nothing before
-    // first unlock and the extension cannot read the app's Info.plist.
-    BOOL required = [self isRequiredByInfoPlist]
+    // The copy is the fallback for UserDefaults, which returns nothing before first unlock.
+    BOOL required = [self infoPlistRequiresConsentForBundle:NSBundle.mainBundle]
         || [OneSignalUserDefaults.initShared getSavedBoolForKey:OSUD_REQUIRES_USER_PRIVACY_CONSENT defaultValue:NO]
         || [provider mirroredConsentRequired];
     if (!required)
@@ -143,7 +155,6 @@ static id<OSPrivacyConsentStateProvider> _stateProvider;
     if (!provider)
         return;
 
-    [provider mirrorInfoPlistConsentRequired:[self isRequiredByInfoPlist]];
     // A key UserDefaults does not return is left alone, since before first unlock it returns none.
     NSNumber *required = [self storedBoolForKey:OSUD_REQUIRES_USER_PRIVACY_CONSENT];
     if (required)

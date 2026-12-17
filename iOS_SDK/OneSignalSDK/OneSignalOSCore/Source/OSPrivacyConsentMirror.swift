@@ -39,11 +39,7 @@ public final class OSPrivacyConsentMirror: NSObject, OSPrivacyConsentStateProvid
         }
     }
 
-    private static let keys = [
-        OSResilientStorage.keyConsentRequired,
-        OSResilientStorage.keyConsentRequiredByInfoPlist,
-        OSResilientStorage.keyConsentGiven
-    ]
+    private static let keys = [OSResilientStorage.keyConsentRequired, OSResilientStorage.keyConsentGiven]
 
     /// Only the app writes these values, so the app can keep what it last read or wrote.
     /// An extension reads the file every time, because the app may have changed it.
@@ -56,9 +52,7 @@ public final class OSPrivacyConsentMirror: NSObject, OSPrivacyConsentStateProvid
     public func mirroredConsentRequired() -> Bool {
         lock.lock()
         defer { lock.unlock() }
-        let values = loadValues()
-        return values[OSResilientStorage.keyConsentRequired] == "1"
-            || values[OSResilientStorage.keyConsentRequiredByInfoPlist] == "1"
+        return loadValues()[OSResilientStorage.keyConsentRequired] == "1"
     }
 
     public func mirroredConsentGiven() -> NSNumber? {
@@ -72,10 +66,6 @@ public final class OSPrivacyConsentMirror: NSObject, OSPrivacyConsentStateProvid
 
     public func mirrorConsentRequired(_ required: Bool) {
         setValue(required ? "1" : nil, forKey: OSResilientStorage.keyConsentRequired)
-    }
-
-    public func mirrorInfoPlistConsentRequired(_ required: Bool) {
-        setValue(required ? "1" : nil, forKey: OSResilientStorage.keyConsentRequiredByInfoPlist)
     }
 
     public func mirrorConsentGiven(_ given: NSNumber?) {
