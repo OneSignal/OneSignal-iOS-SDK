@@ -884,6 +884,33 @@ extension OSLiveActivitiesExecutorTests {
         XCTAssertEqual(mockClient.executedRequests.count, 1)
     }
 
+    func testFailedRequestIsNotResentAfterANewTokenReplacesIt() throws {
+        /* Setup */
+        let mockClient = setUpSubscribedUser()
+        mockClient.holdResponses = true
+        let mockDispatchQueue = MockDispatchQueue()
+        let oldToken = OSRequestSetUpdateToken(key: "my-activity-id", token: "my-old-token")
+        let newToken = OSRequestSetUpdateToken(key: "my-activity-id", token: "my-new-token")
+        mockClient.setMockFailureResponseForRequest(request: String(describing: oldToken), error: failure(0))
+        mockClient.setMockResponseForRequest(request: String(describing: newToken), response: [String: Any]())
+        // Every failure waits 0 seconds, so the retry of the old token runs at once.
+        let backoff = OSRequestRetryBackoff(uptime: { 1_000 }, jitter: { 0 })
+        let executor = OSLiveActivitiesExecutor(requestDispatch: mockDispatchQueue, retryBackoff: backoff)
+        executor.append(oldToken)
+        executor.append(newToken)
+        drain(mockDispatchQueue)
+
+        /* When */
+        mockClient.releaseHeldResponses()
+        // Two appends, the drain, two responses, and the retry of the old token.
+        mockDispatchQueue.waitForDispatches(6)
+
+        /* Then */
+        XCTAssertEqual(mockClient.executedRequests.filter { $0 === oldToken }.count, 1)
+        XCTAssertEqual(mockClient.executedRequests.filter { $0 === newToken }.count, 1)
+        XCTAssertTrue(executor.updateTokens.items["my-activity-id"] === newToken)
+    }
+
     func testSubscriptionChangeResendsUpdateTokensButNotReceipts() throws {
         /* Setup */
         let mockClient = setUpSubscribedUser()
@@ -898,16 +925,19 @@ extension OSLiveActivitiesExecutorTests {
         OneSignalCoreMocks.waitUntil("The first requests did not succeed") {
             updateToken.requestSuccessful && receipt.requestSuccessful
         }
+        XCTAssertEqual(updateToken.parameters?["subscription_id"] as? String, "my-subscription-id")
 
         /* When */
-        let previous = OSPushSubscriptionState(id: "subscription-1", token: "push-token", optedIn: true)
-        let current = OSPushSubscriptionState(id: "subscription-2", token: "push-token", optedIn: true)
+        OneSignalUserDefaults.initShared().saveString(forKey: OSUD_PUSH_SUBSCRIPTION_ID, withValue: "my-new-subscription-id")
+        let previous = OSPushSubscriptionState(id: "my-subscription-id", token: "push-token", optedIn: true)
+        let current = OSPushSubscriptionState(id: "my-new-subscription-id", token: "push-token", optedIn: true)
         executor.onPushSubscriptionDidChange(state: OSPushSubscriptionChangedState(current: current, previous: previous))
 
         /* Then */
         OneSignalCoreMocks.waitUntil("The update token was not sent again") {
             mockClient.executedRequests.filter { $0 === updateToken }.count == 2
         }
+        XCTAssertEqual(updateToken.parameters?["subscription_id"] as? String, "my-new-subscription-id")
         drain(mockDispatchQueue)
         XCTAssertEqual(mockClient.executedRequests.filter { $0 === receipt }.count, 1)
         OneSignalCoreMocks.waitUntil("The update token was not marked successful again") {
