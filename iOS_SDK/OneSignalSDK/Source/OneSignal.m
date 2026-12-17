@@ -825,9 +825,11 @@ static BOOL ComputeInitialStorageReadable(void) {
         return;
     }
     // Try to init again using delayed params
-    [self initialize:_delayedInitParameters.appId withLaunchOptions:_delayedInitParameters.launchOptions];
+    DelayedConsentInitializationParameters *parameters = _delayedInitParameters;
+    // Cleared first, because an unlock skips the components it would start while this is set.
     delayedInitializationForPrivacyConsent = false;
     _delayedInitParameters = nil;
+    [self initialize:parameters.appId withLaunchOptions:parameters.launchOptions];
 }
 
 + (void)onConsentChangedFromMissing:(BOOL)wasMissing {
