@@ -149,6 +149,7 @@ static NSString * const OSTestExtensionSuiteName = @"com.onesignal.tests.extensi
 
     NSUserDefaults *extensionStandardUserDefaults = _extensionStandardUserDefaults;
     Method getStandardUserDefault = class_getInstanceMethod(OneSignalUserDefaults.class, NSSelectorFromString(@"getStandardUserDefault"));
+    XCTAssertTrue(getStandardUserDefault != NULL);
     IMP extensionImplementation = imp_implementationWithBlock(^NSUserDefaults *(OneSignalUserDefaults *userDefaults) {
         return extensionStandardUserDefaults;
     });
@@ -208,6 +209,7 @@ static NSString * const OSTestExtensionSuiteName = @"com.onesignal.tests.extensi
 
         XCTAssertFalse([OneSignalUserDefaults.initShared getSavedBoolForKey:GDPR_CONSENT_GRANTED defaultValue:YES], @"cached version %@", cachedVersion);
         XCTAssertTrue([OSPrivacyConsentController requiresUserPrivacyConsent], @"cached version %@", cachedVersion);
+        XCTAssertFalse([OneSignalUserDefaults.initStandard keyExists:GDPR_CONSENT_GRANTED], @"cached version %@", cachedVersion);
     }
 }
 
