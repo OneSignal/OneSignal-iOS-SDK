@@ -108,7 +108,7 @@ Both the App ID and (optional) REST API key live in a single `Secrets.plist` nex
 ```
 
 - `ONESIGNAL_APP_ID` — optional. Falls back to the shared example app in `SecretsConfig.defaultAppId` when missing.
-- `ONESIGNAL_API_KEY` — optional, only needed for Live Activity **Update** / **End**. Without it, those buttons disable themselves and the section shows a hint.
+- `ONESIGNAL_API_KEY` — optional, only needed for Live Activity **Update** / **End**. Without it, those buttons disable themselves and the section shows a hint. The sample push buttons also send it as `Authorization: Key …`, which any app that requires authentication to send push notifications through the API needs.
 
 > The widget renders `DefaultLiveActivityAttributes` (provided by the SDK), so the Activity ID + Order # you type into the demo flows through to the same widget regardless of whether the update came from `OneSignal.LiveActivities` locally or from the REST `/live_activities/{id}/notifications` endpoint.
 
