@@ -46,8 +46,9 @@ final class OSUserJwtRepoTests: XCTestCase {
     private var identityModelRepo: OSIdentityModelRepo!
     private var repo: OSUserJwtRepo!
     private var listener: RecordingListener!
-    /// Deliveries the repo has dispatched and not yet run.
+    /// Deliveries the repo has dispatched and not yet run. Locked: concurrent tests dispatch from many threads.
     private var queued: [() -> Void] = []
+    private let queuedLock = NSLock()
     private var deferDeliveries = false
 
     private var asked: [String] { listener.told }
@@ -62,15 +63,17 @@ final class OSUserJwtRepoTests: XCTestCase {
                 delivery()
                 return
             }
-            self.queued.append(delivery)
+            self.queuedLock.withLock { self.queued.append(delivery) }
         }
         listener = RecordingListener()
         repo.addListener(listener)
     }
 
     private func runQueuedDeliveries() {
-        let deliveries = queued
-        queued = []
+        let deliveries = queuedLock.withLock { () -> [() -> Void] in
+            defer { queued = [] }
+            return queued
+        }
         deliveries.forEach { $0() }
     }
 
@@ -303,5 +306,22 @@ final class OSUserJwtRepoTests: XCTestCase {
         repo.addListener(late)
 
         XCTAssertEqual(late.told, ["user-a"])
+    }
+
+    /// Racing adds, removes and asks leave one membership: once the last remove returns, nothing reaches the listener.
+    func testConcurrentRemoveAndReAddEndingRemovedDeliversNothing() {
+        repo.askForToken(externalId: "user-a")
+        let late = RecordingListener()
+        deferDeliveries = true
+
+        DispatchQueue.concurrentPerform(iterations: 200) { iteration in
+            repo.addListener(late)
+            repo.askForToken(externalId: "user-\(iteration)")
+            repo.removeListener(late)
+        }
+        repo.removeListener(late)
+        runQueuedDeliveries()
+
+        XCTAssertTrue(late.told.isEmpty)
     }
 }
