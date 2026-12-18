@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Step 1: Extract version from podspec
+  # Step 1: Extract version from Package.swift
   get-version:
     if: |
       github.event.pull_request.merged == true &&
@@ -34,10 +34,10 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.base.ref }}
 
-      - name: Extract release version from podspec
+      - name: Extract release version from Package.swift
         id: extract_version
         run: |
-          VERSION=$(grep -E "s.version\s*=" OneSignal.podspec | sed -E 's/.*"(.*)".*/\1/')
+          VERSION=$(sed -nE 's#.*releases/download/([^/]+)/.*#\1#p' Package.swift | head -1)
           echo "version=$VERSION" >> $GITHUB_OUTPUT
           echo "Extracted version: $VERSION"
 
@@ -48,10 +48,14 @@ jobs:
     with:
       version: ${{ needs.get-version.outputs.version }}
 
-  # Step 3: Upload the 10 xcframework zips to the release
+  # Step 3: Upload the xcframework zips built by "Create Release PRs" to the release
   upload-assets:
     needs: [get-version, create-release]
     runs-on: ubuntu-latest
+
+    permissions:
+      actions: read
+      contents: write
 
     env:
       VERSION: ${{ needs.get-version.outputs.version }}
@@ -69,21 +73,40 @@ jobs:
           echo "📦 Uploading assets for version: $VERSION"
           echo "============================================"
 
+      - name: Download xcframework zips
+        run: |
+          ARTIFACT="xcframework-zips-$VERSION"
+          RUN_ID=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=$ARTIFACT" \
+            --jq '[.artifacts[] | select(.expired == false)] | sort_by(.created_at) | last | .workflow_run.id // empty')
+          if [[ -z "$RUN_ID" ]]; then
+            echo "::error::Artifact $ARTIFACT not found or expired. Re-run Create Release PRs for $VERSION."
+            exit 1
+          fi
+          echo "Downloading $ARTIFACT from run $RUN_ID"
+          gh run download "$RUN_ID" --repo "${{ github.repository }}" --name "$ARTIFACT" --dir zips
+
+      - name: Verify zips match Package.swift checksums
+        run: |
+          set -e
+          ZIPS=$(find zips -name '*.xcframework.zip')
+          if [[ $(echo "$ZIPS" | wc -l) -ne $(grep -c 'binaryTarget(' Package.swift) ]]; then
+            echo "::error::Zip count does not match the binary targets in Package.swift"
+            exit 1
+          fi
+          for ZIP in $ZIPS; do
+            NAME=$(basename "$ZIP")
+            ACTUAL=$(sha256sum "$ZIP" | cut -d' ' -f1)
+            EXPECTED=$(grep -A1 "releases/download/$VERSION/$NAME\"" Package.swift | sed -nE 's/.*checksum: "([0-9a-f]+)".*/\1/p')
+            if [[ "$ACTUAL" != "$EXPECTED" ]]; then
+              echo "::error::$NAME checksum $ACTUAL does not match Package.swift ($EXPECTED)"
+              exit 1
+            fi
+            echo "✓ $NAME"
+          done
+
       - name: Upload xcframework zips to release
         run: |
-          cd iOS_SDK/OneSignalSDK
-
-          gh release upload "$VERSION" \
-            OneSignal_Core/OneSignalCore.xcframework.zip \
-            OneSignal_Extension/OneSignalExtension.xcframework.zip \
-            OneSignal_XCFramework/OneSignalFramework.xcframework.zip \
-            OneSignal_InAppMessages/OneSignalInAppMessages.xcframework.zip \
-            OneSignal_LiveActivities/OneSignalLiveActivities.xcframework.zip \
-            OneSignal_Location/OneSignalLocation.xcframework.zip \
-            OneSignal_Notifications/OneSignalNotifications.xcframework.zip \
-            OneSignal_OSCore/OneSignalOSCore.xcframework.zip \
-            OneSignal_Outcomes/OneSignalOutcomes.xcframework.zip \
-            OneSignal_User/OneSignalUser.xcframework.zip
+          find zips -name '*.xcframework.zip' -print0 | xargs -0 gh release upload "$VERSION"
 
           echo "✅ All xcframework zips uploaded successfully!"
           echo "🔗 https://github.com/${{ github.repository }}/releases/tag/$VERSION"

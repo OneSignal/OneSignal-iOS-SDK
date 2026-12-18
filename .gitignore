@@ -24,3 +24,6 @@ examples/demo/App/Secrets.plist
 examples/demo/Local.xcconfig
 examples/demo/scripts/retry/.state/
 examples/demo/scripts/retry/__pycache__/
+
+# Release build output, published as GitHub release assets
+iOS_SDK/OneSignalSDK/OneSignal_*/

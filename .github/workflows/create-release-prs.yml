@@ -93,7 +93,6 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: ${{ needs.prep.outputs.release_branch }}
-          fetch-depth: 0
           submodules: recursive
 
       - name: Setup Git User
@@ -102,7 +101,7 @@ jobs:
       - name: Extract Current Version
         id: extract_version
         run: |
-          CURRENT_VERSION=$(grep -E "s.version\s*=" OneSignal.podspec | sed -E 's/.*"(.*)".*/\1/')
+          CURRENT_VERSION=$(sed -nE 's#.*releases/download/([^/]+)/.*#\1#p' Package.swift | head -1)
           echo "current_version=$CURRENT_VERSION" >> $GITHUB_OUTPUT
           echo "Current version: $CURRENT_VERSION"
 
@@ -130,7 +129,7 @@ jobs:
           p12-file-base64: ${{ secrets.CERTIFICATES_P12 }}
           p12-password: ${{ secrets.CERTIFICATES_P12_PASSWORD }}
 
-      - name: Update Version in SDK and Podspec Files
+      - name: Update Version in SDK
         run: |
           cd iOS_SDK/OneSignalSDK
           chmod +x ./update_version.sh
@@ -189,11 +188,6 @@ jobs:
           echo "All XCFrameworks verified: intact and signed by OneSignal (J3J28YJX9L)."
         shell: bash
 
-      - name: Commit Build and Push Changes
-        run: |
-          git commit -am "chore: build binaries"
-          git push origin $RELEASE_BRANCH
-
       - name: Update Swift Package
         run: |
           cd iOS_SDK/OneSignalSDK
@@ -201,9 +195,17 @@ jobs:
           ./update_swift_package.sh $VERSION
         shell: bash
 
+      - name: Upload XCFramework Zips
+        uses: actions/upload-artifact@v7
+        with:
+          name: xcframework-zips-${{ env.VERSION }}
+          path: iOS_SDK/OneSignalSDK/OneSignal_*/*.xcframework.zip
+          if-no-files-found: error
+          retention-days: 90
+
       - name: Commit Swift Package and Push Changes
         run: |
-          git add .
+          git add Package.swift
           git commit -m "chore: update Swift package"
           git push origin $RELEASE_BRANCH
 
