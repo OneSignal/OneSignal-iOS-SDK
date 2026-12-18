@@ -612,12 +612,9 @@ static BOOL ComputeInitialStorageReadable(void) {
             atomic_store(&gProtectedDataAvailable, YES);
             // Copies what a locked +init could not read, so the extension has it before the next launch.
             [OSPrivacyConsentController copyStoredStateToMirror];
-            BOOL shouldRecover = YES;
-            if (!atomic_compare_exchange_strong(&gObserverShouldRecover, &shouldRecover, NO)) {
-                return;
-            }
-            // An init held for privacy consent starts these components itself once consent is given.
-            if (delayedInitializationForPrivacyConsent) {
+            BOOL shouldRecover = atomic_exchange(&gObserverShouldRecover, NO);
+            // An init held for privacy consent starts every component itself once it runs.
+            if ([OneSignal initializeIfPrivacyConsentBecameReadable] || delayedInitializationForPrivacyConsent || !shouldRecover) {
                 return;
             }
             [OneSignalLog onesignalLog:ONE_S_LL_DEBUG message:@"Device storage became readable; starting deferred OneSignal components"];
@@ -824,12 +821,24 @@ static BOOL ComputeInitialStorageReadable(void) {
         [self onConsentChangedFromMissing:wasMissing];
         return;
     }
-    // Try to init again using delayed params
+    [self initializeWithDelayedParameters];
+}
+
++ (void)initializeWithDelayedParameters {
     DelayedConsentInitializationParameters *parameters = _delayedInitParameters;
     // Cleared first, because an unlock skips the components it would start while this is set.
     delayedInitializationForPrivacyConsent = false;
     _delayedInitParameters = nil;
     [self initialize:parameters.appId withLaunchOptions:parameters.launchOptions];
+}
+
+/// A locked launch holds init when it cannot read the stored grant. Runs that init once the grant reads as given,
+/// and returns YES if it did.
++ (BOOL)initializeIfPrivacyConsentBecameReadable {
+    if (!delayedInitializationForPrivacyConsent || _delayedInitParameters == nil || [OSPrivacyConsentController requiresUserPrivacyConsent])
+        return NO;
+    [self initializeWithDelayedParameters];
+    return YES;
 }
 
 + (void)onConsentChangedFromMissing:(BOOL)wasMissing {

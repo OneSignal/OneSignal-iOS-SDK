@@ -204,10 +204,42 @@ final class OneSignalPrivacyConsentTests: XCTestCase {
         drainMainQueue()
 
         storeConsent(required: true, given: false)
-        NotificationCenter.default.post(name: UIApplication.protectedDataDidBecomeAvailableNotification, object: nil)
-        drainMainQueue()
+        postUnlock()
 
         XCTAssertEqual(mirror?.mirroredConsentRequired(), true)
         XCTAssertEqual(mirror?.mirroredConsentGiven(), false)
+    }
+
+    private func postUnlock() {
+        NotificationCenter.default.post(name: UIApplication.protectedDataDidBecomeAvailableNotification, object: nil)
+        drainMainQueue()
+    }
+
+    /// The grant was stored in an earlier session, but the device had not been unlocked when the app launched.
+    func testUnlockRunsInitializeHeldForAGrantThatCouldNotBeRead() {
+        OneSignal.setConsentRequired(true)
+        OneSignal.initialize(appId, withLaunchOptions: nil)
+        drainMainQueue()
+        XCTAssertTrue(client.startedRequests.isEmpty)
+
+        OneSignalUserDefaults.initShared().saveBool(forKey: GDPR_CONSENT_GRANTED, withValue: true)
+        postUnlock()
+        XCTAssertEqual(paramsRequestCount, 1)
+
+        postUnlock()
+        XCTAssertEqual(paramsRequestCount, 1)
+    }
+
+    func testUnlockKeepsInitializeHeldWhileConsentIsMissing() {
+        OneSignal.setConsentRequired(true)
+        OneSignal.initialize(appId, withLaunchOptions: nil)
+        drainMainQueue()
+
+        postUnlock()
+        XCTAssertTrue(client.startedRequests.isEmpty)
+
+        OneSignal.setConsentGiven(true)
+        drainMainQueue()
+        XCTAssertEqual(paramsRequestCount, 1)
     }
 }
