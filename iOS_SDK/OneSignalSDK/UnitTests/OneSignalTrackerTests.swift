@@ -44,9 +44,12 @@ private final class FakeUserProvider: OSSessionUserProvider {
 }
 
 private final class RecordingTaskHandler: OSBackgroundTaskHandler {
-    private(set) var begunTasks: [String] = []
+    private let lock = NSLock()
+    private var begun: [String] = []
 
-    func beginBackgroundTask(_ taskIdentifier: String) { begunTasks.append(taskIdentifier) }
+    var begunSessionTasks: [String] { lock.withLock { begun.filter { $0.hasPrefix(SESSION_OUTCOMES_TASK) } } }
+
+    func beginBackgroundTask(_ taskIdentifier: String) { lock.withLock { begun.append(taskIdentifier) } }
     func endBackgroundTask(_ taskIdentifier: String) {}
     func setTaskInvalid(_ taskIdentifier: String) {}
 }
@@ -151,7 +154,7 @@ final class OneSignalTrackerTests: XCTestCase {
 
     /// The processors begin this task as they send the session's time.
     private var sentSessionTime: Bool {
-        taskHandler.begunTasks.contains(SESSION_OUTCOMES_TASK)
+        !taskHandler.begunSessionTasks.isEmpty
     }
 
     private var unsentActiveTime: Double? {
@@ -265,6 +268,6 @@ final class OneSignalNewSessionTests: XCTestCase {
         OneSignal.startNewSessionInternal(false)
 
         XCTAssertEqual(OSSessionService.shared.currentRecord?.usesSessionsApi, true)
-        XCTAssertTrue(taskHandler.begunTasks.contains(SESSION_OUTCOMES_TASK))
+        XCTAssertFalse(taskHandler.begunSessionTasks.isEmpty)
     }
 }

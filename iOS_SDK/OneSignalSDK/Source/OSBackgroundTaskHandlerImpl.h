@@ -26,8 +26,22 @@
  */
 
 #import <Foundation/Foundation.h>
+#import <UIKit/UIKit.h>
 #import <OneSignalOSCore/OneSignalOSCore-Swift.h>
+
+NS_ASSUME_NONNULL_BEGIN
 
 @interface OSBackgroundTaskHandlerImpl : NSObject <OSBackgroundTaskHandler>
 
+- (instancetype)init;
+- (instancetype)initWithBeginTask:(UIBackgroundTaskIdentifier (^)(NSString *taskIdentifier, void (^expirationHandler)(void)))beginTask
+                          endTask:(void (^)(UIBackgroundTaskIdentifier uiIdentifier))endTask NS_DESIGNATED_INITIALIZER;
+
+- (void)beginBackgroundTask:(NSString *)taskIdentifier;
+/// Ends every open task begun under this name. Use a unique name for a task that must end on its own.
+- (void)endBackgroundTask:(NSString *)taskIdentifier;
+- (void)setTaskInvalid:(NSString *)taskIdentifier;
+
 @end
+
+NS_ASSUME_NONNULL_END
