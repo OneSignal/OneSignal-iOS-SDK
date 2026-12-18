@@ -39,15 +39,25 @@ final class OSUserJwtInvalidatedListeners {
     )
     private let lock = NSLock()
     private var everRegistered = false
+    // Mirrors the observer's membership, which OSObservable does not expose.
+    private let registered = NSHashTable<AnyObject>.weakObjects()
 
     func add(_ listener: OSUserJwtInvalidatedListener) {
         // Observer first, so an ask that lands between the two is heard rather than logged as a lost listener.
         observer.addObserver(listener)
-        lock.withLock { everRegistered = true }
+        lock.withLock {
+            registered.add(listener)
+            everRegistered = true
+        }
     }
 
     func remove(_ listener: OSUserJwtInvalidatedListener) {
         observer.removeObserver(listener)
+        lock.withLock { registered.remove(listener) }
+    }
+
+    func contains(_ listener: OSUserJwtInvalidatedListener) -> Bool {
+        return lock.withLock { registered.contains(listener) }
     }
 
     func notify(externalId: String) {
@@ -123,17 +133,21 @@ extension OneSignalUserManagerImpl {
     @objc
     public func addUserJwtInvalidatedListener(_ listener: OSUserJwtInvalidatedListener) {
         self.userJwtInvalidatedListeners.add(listener)
-        let pending = userJwtRepo.pendingTokenAsks()
+        let pending = userJwtRepo.pendingTokenAskNumbers()
         guard !pending.isEmpty else {
             return
         }
-        // Same queue as OSObservable; skip any ask answered between registration and delivery.
-        DispatchQueue.main.async { [weak self] in
-            guard let self else {
+        // Same queue as OSObservable. Skip a listener removed before delivery, and any ask answered in
+        // between: a re-ask carries a new number and reaches this listener through the observer instead.
+        DispatchQueue.main.async { [weak self, weak listener] in
+            guard let self, let listener, self.userJwtInvalidatedListeners.contains(listener) else {
                 return
             }
-            let stillPending = Set(self.userJwtRepo.pendingTokenAsks())
-            for externalId in pending where stillPending.contains(externalId) {
+            let stillPending = self.userJwtRepo.pendingTokenAskNumbers()
+            for (externalId, askNumber) in pending where stillPending[externalId] == askNumber {
+                guard self.userJwtInvalidatedListeners.contains(listener) else {
+                    return
+                }
                 listener.onUserJwtInvalidated(event: OSUserJwtInvalidatedEvent(externalId: externalId))
             }
         }

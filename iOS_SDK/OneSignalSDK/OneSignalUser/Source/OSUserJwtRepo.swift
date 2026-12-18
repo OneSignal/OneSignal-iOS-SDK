@@ -57,13 +57,16 @@ final class OSUserJwtRepo: OSUserJwtProviding {
 
     let lock = NSLock()
     /**
-     External IDs the app has already been asked to re-sign.
+     External IDs the app has already been asked to re-sign, each with the number of its ask. A replay
+     compares numbers so it neither repeats an ask that was answered and asked again, nor delivers one
+     that was answered.
 
      In memory only. A model decoded at launch can already hold the invalid sentinel, leaving nothing
      to transition, so a fresh session has to be able to ask again — otherwise an app that was asked
      in a previous run is never told it still owes a token.
      */
-    var askedForToken: Set<String> = []
+    var askedForToken: [String: Int] = [:]
+    private var lastAskNumber = 0
 
     init(identityModelRepo: OSIdentityModelRepo, notifyInvalidated: @escaping (String) -> Void) {
         self.identityModelRepo = identityModelRepo
@@ -92,13 +95,21 @@ final class OSUserJwtRepo: OSUserJwtProviding {
         guard identityModelRepo.updateJwtToken(externalId: externalId, token: token) else {
             return false
         }
-        lock.withLock { _ = askedForToken.remove(externalId) }
+        lock.withLock { _ = askedForToken.removeValue(forKey: externalId) }
         return true
     }
 
     @discardableResult
     func askForToken(externalId: String) -> Bool {
-        guard lock.withLock({ askedForToken.insert(externalId).inserted }) else {
+        let asked = lock.withLock { () -> Bool in
+            guard askedForToken[externalId] == nil else {
+                return false
+            }
+            lastAskNumber += 1
+            askedForToken[externalId] = lastAskNumber
+            return true
+        }
+        guard asked else {
             return false
         }
         notifyInvalidated(externalId)
@@ -107,7 +118,12 @@ final class OSUserJwtRepo: OSUserJwtProviding {
 
     /// External IDs asked and not yet answered. A stored token or a `login` as that user clears the entry.
     func pendingTokenAsks() -> [String] {
-        return lock.withLock { Array(askedForToken) }
+        return lock.withLock { Array(askedForToken.keys) }
+    }
+
+    /// Pending asks keyed by external ID, each with its ask number.
+    func pendingTokenAskNumbers() -> [String: Int] {
+        return lock.withLock { askedForToken }
     }
 
     /**
@@ -116,7 +132,7 @@ final class OSUserJwtRepo: OSUserJwtProviding {
      before a logout silenced every later token-less login as the same user for the rest of the session.
      */
     func clearAsk(externalId: String) {
-        lock.withLock { _ = askedForToken.remove(externalId) }
+        lock.withLock { _ = askedForToken.removeValue(forKey: externalId) }
     }
 
     @discardableResult
