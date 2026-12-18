@@ -1,7 +1,7 @@
 name: Publish Release to SPM
 
 # Creates the tagged release in the OneSignal-XCFramework repository for SPM.
-# CocoaPods trunk became read-only on Dec 2, 2026 (noon ET), so podspecs are no longer pushed.
+# CocoaPods trunk became read-only on Dec 2, 2026 (noon ET), so SPM is the only distribution.
 # Run this AFTER the release PR has been merged and the GitHub release has been created.
 
 on:
@@ -35,7 +35,6 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: ${{ github.event.inputs.ref }}
-          fetch-depth: 0
 
       - name: Detect current branch
         id: detect_branch
@@ -48,10 +47,10 @@ jobs:
           echo "branch=$BRANCH" >> $GITHUB_OUTPUT
           echo "Detected branch: $BRANCH"
 
-      - name: Extract release version from podspec
+      - name: Extract release version from Package.swift
         id: extract_version
         run: |
-          VERSION=$(grep -E "s.version\s*=" OneSignal.podspec | sed -E 's/.*"(.*)".*/\1/')
+          VERSION=$(sed -nE 's#.*releases/download/([^/]+)/.*#\1#p' Package.swift | head -1)
           echo "version=$VERSION" >> $GITHUB_OUTPUT
           echo "Extracted version: $VERSION"
 

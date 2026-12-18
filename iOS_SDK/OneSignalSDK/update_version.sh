@@ -2,7 +2,7 @@
 set -e
 
 # Script to update the SDK version across the codebase
-# Updates: .podspec files and ONESIGNAL_VERSION
+# Updates: ONESIGNAL_VERSION
 # Usage: ./update_version.sh <version>
 
 if [ -z "$1" ]; then
@@ -14,7 +14,6 @@ fi
 VERSION=$1
 
 WORKING_DIR=$(pwd)
-REPO_ROOT="${WORKING_DIR}/../.."
 
 # Validate version format (supports X.Y.Z or X.Y.Z-suffix)
 if ! [[ $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+(-.*)?$ ]]; then
@@ -44,29 +43,9 @@ convert_to_numeric() {
 
 VERSION_NUMERIC=$(convert_to_numeric "$VERSION")
 
-ONESIGNAL_PODSPEC="${REPO_ROOT}/OneSignal.podspec"
-ONESIGNAL_XCFRAMEWORK_PODSPEC="${REPO_ROOT}/OneSignalXCFramework.podspec"
 ONESIGNAL_COMMON_DEFINES="${WORKING_DIR}/OneSignalCore/Source/OneSignalCommonDefines.h"
 
 echo "Updating version to ${VERSION}..."
-
-# Update OneSignal.podspec
-if [ -f "$ONESIGNAL_PODSPEC" ]; then
-    sed -i '' "s/s\.version[[:space:]]*=[[:space:]]*\"[^\"]*\"/s.version          = \"${VERSION}\"/" "$ONESIGNAL_PODSPEC"
-    echo "✓ Updated OneSignal.podspec"
-else
-    echo "Error: OneSignal.podspec not found at ${ONESIGNAL_PODSPEC}"
-    exit 1
-fi
-
-# Update OneSignalXCFramework.podspec
-if [ -f "$ONESIGNAL_XCFRAMEWORK_PODSPEC" ]; then
-    sed -i '' "s/s\.version[[:space:]]*=[[:space:]]*\"[^\"]*\"/s.version          = \"${VERSION}\"/" "$ONESIGNAL_XCFRAMEWORK_PODSPEC"
-    echo "✓ Updated OneSignalXCFramework.podspec"
-else
-    echo "Error: OneSignalXCFramework.podspec not found at ${ONESIGNAL_XCFRAMEWORK_PODSPEC}"
-    exit 1
-fi
 
 # Update OneSignalCommonDefines.h
 if [ -f "$ONESIGNAL_COMMON_DEFINES" ]; then
