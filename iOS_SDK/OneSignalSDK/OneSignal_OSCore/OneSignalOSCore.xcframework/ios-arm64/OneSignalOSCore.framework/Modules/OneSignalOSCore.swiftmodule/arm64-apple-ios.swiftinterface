@@ -239,6 +239,15 @@ extension OneSignalOSCore.OSModelStore : OneSignalOSCore.OSModelChangedHandler {
   @objc override dynamic public init()
   @objc deinit
 }
+@_inheritsConvenienceInitializers @objc(OSPrivacyConsentMirror) final public class OSPrivacyConsentMirror : ObjectiveC.NSObject, OneSignalCore.OSPrivacyConsentStateProvider {
+  @objc public static func install()
+  @objc final public func mirroredConsentRequired() -> Swift.Bool
+  @objc final public func mirroredConsentGiven() -> Foundation.NSNumber?
+  @objc final public func mirrorConsentRequired(_ required: Swift.Bool)
+  @objc final public func mirrorConsentGiven(_ given: Foundation.NSNumber?)
+  @objc override dynamic public init()
+  @objc deinit
+}
 @objc open class OSModel : ObjectiveC.NSObject, Foundation.NSCoding {
   final public let modelId: Swift.String
   public var changeNotifier: OneSignalOSCore.OSEventProducer<any OneSignalOSCore.OSModelChangedHandler>

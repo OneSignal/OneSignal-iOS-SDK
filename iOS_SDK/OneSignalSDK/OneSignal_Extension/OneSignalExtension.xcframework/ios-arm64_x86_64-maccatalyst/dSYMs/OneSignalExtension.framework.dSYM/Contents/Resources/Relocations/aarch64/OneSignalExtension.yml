@@ -2,79 +2,79 @@
 triple:          'arm64-apple-darwin'
 binary-path:     '/Users/runner/Library/Developer/Xcode/DerivedData/OneSignal-btyiuxasarxrmcazajaxhhgwtsud/Build/Intermediates.noindex/ArchiveIntermediates/OneSignalExtension/InstallationBuildProductsLocation/Library/Frameworks/OneSignalExtension.framework/Versions/A/OneSignalExtension'
 relocations:
-  - { offset: 0xDF83A, size: 0x8, addend: 0x0, symName: '+[OSRequestReceiveReceipts withPlayerId:notificationId:appId:]', symObjAddr: 0x0, symBinAddr: 0xEE8, symSize: 0x190 }
-  - { offset: 0xDF85A, size: 0x8, addend: 0x0, symName: '+[OSRequestReceiveReceipts withPlayerId:notificationId:appId:]', symObjAddr: 0x0, symBinAddr: 0xEE8, symSize: 0x190 }
-  - { offset: 0xDF965, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationServiceExtensionHandler didReceiveNotificationExtensionRequest:withMutableNotificationContent:]', symObjAddr: 0x0, symBinAddr: 0x1078, symSize: 0x2C }
-  - { offset: 0xDF978, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationServiceExtensionHandler addProcessedNotificationId:]', symObjAddr: 0x9F4, symBinAddr: 0x1A6C, symSize: 0x174 }
-  - { offset: 0xDF9A2, size: 0x8, addend: 0x0, symName: '_addProcessedNotificationId:.processedInThisProcess', symObjAddr: 0x5B68, symBinAddr: 0xD2D0, symSize: 0x0 }
-  - { offset: 0xDF9B8, size: 0x8, addend: 0x0, symName: '_addProcessedNotificationId:.once', symObjAddr: 0x5B70, symBinAddr: 0xD2D8, symSize: 0x0 }
-  - { offset: 0xDFA3A, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationServiceExtensionHandler didReceiveNotificationExtensionRequest:withMutableNotificationContent:]', symObjAddr: 0x0, symBinAddr: 0x1078, symSize: 0x2C }
-  - { offset: 0xDFA8D, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationServiceExtensionHandler didReceiveNotificationExtensionRequest:withMutableNotificationContent:withContentHandler:]', symObjAddr: 0x2C, symBinAddr: 0x10A4, symSize: 0x258 }
-  - { offset: 0xDFBD4, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationServiceExtensionHandler userInfoWithCollapseId:identifier:]', symObjAddr: 0x284, symBinAddr: 0x12FC, symSize: 0x118 }
-  - { offset: 0xDFC37, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationServiceExtensionHandler serviceExtensionTimeWillExpireRequest:withMutableNotificationContent:]', symObjAddr: 0x39C, symBinAddr: 0x1414, symSize: 0xEC }
-  - { offset: 0xDFC9E, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationServiceExtensionHandler addActionButtonsToExtentionRequest:withNotification:withMutableNotificationContent:]', symObjAddr: 0x488, symBinAddr: 0x1500, symSize: 0x10C }
-  - { offset: 0xDFCFD, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationServiceExtensionHandler onNotificationReceived:withBlockingTask:]', symObjAddr: 0x594, symBinAddr: 0x160C, symSize: 0x2F0 }
-  - { offset: 0xDFDF6, size: 0x8, addend: 0x0, symName: '___88+[OneSignalNotificationServiceExtensionHandler onNotificationReceived:withBlockingTask:]_block_invoke', symObjAddr: 0x884, symBinAddr: 0x18FC, symSize: 0x80 }
-  - { offset: 0xDFE5F, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s, symObjAddr: 0x904, symBinAddr: 0x197C, symSize: 0x2C }
-  - { offset: 0xDFE88, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s, symObjAddr: 0x930, symBinAddr: 0x19A8, symSize: 0x2C }
-  - { offset: 0xDFEA7, size: 0x8, addend: 0x0, symName: '___88+[OneSignalNotificationServiceExtensionHandler onNotificationReceived:withBlockingTask:]_block_invoke.49', symObjAddr: 0x95C, symBinAddr: 0x19D4, symSize: 0x98 }
-  - { offset: 0xDFF4B, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationServiceExtensionHandler addProcessedNotificationId:].cold.1', symObjAddr: 0xBFC, symBinAddr: 0x4130, symSize: 0x24 }
-  - { offset: 0xDFF79, size: 0x8, addend: 0x0, symName: '___75+[OneSignalNotificationServiceExtensionHandler addProcessedNotificationId:]_block_invoke', symObjAddr: 0xB68, symBinAddr: 0x1BE0, symSize: 0x30 }
-  - { offset: 0xDFFA0, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationServiceExtensionHandler appendNotificationId:toProcessedIds:]', symObjAddr: 0xB98, symBinAddr: 0x1C10, symSize: 0x64 }
-  - { offset: 0xE02CE, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationCategoryController sharedInstance]', symObjAddr: 0x0, symBinAddr: 0x1C74, symSize: 0x48 }
-  - { offset: 0xE02DC, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationCategoryController sharedInstance]', symObjAddr: 0x0, symBinAddr: 0x1C74, symSize: 0x48 }
-  - { offset: 0xE0306, size: 0x8, addend: 0x0, symName: _sharedInstance.sharedInstance, symObjAddr: 0x39D0, symBinAddr: 0xD2E0, symSize: 0x0 }
-  - { offset: 0xE031C, size: 0x8, addend: 0x0, symName: _sharedInstance.once, symObjAddr: 0x39D8, symBinAddr: 0xD2E8, symSize: 0x0 }
-  - { offset: 0xE03B0, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationCategoryController sharedInstance].cold.1', symObjAddr: 0x69C, symBinAddr: 0x4154, symSize: 0x24 }
-  - { offset: 0xE03DE, size: 0x8, addend: 0x0, symName: '___57+[OneSignalNotificationCategoryController sharedInstance]_block_invoke', symObjAddr: 0x48, symBinAddr: 0x1CBC, symSize: 0x30 }
-  - { offset: 0xE0405, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationCategoryController saveCategoryId:]', symObjAddr: 0x78, symBinAddr: 0x1CEC, symSize: 0xD8 }
-  - { offset: 0xE0458, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationCategoryController existingRegisteredCategoryIds]', symObjAddr: 0x150, symBinAddr: 0x1DC4, symSize: 0x80 }
-  - { offset: 0xE048B, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationCategoryController pruneCategories:]', symObjAddr: 0x1D0, symBinAddr: 0x1E44, symSize: 0x208 }
-  - { offset: 0xE053C, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationCategoryController registerNotificationCategoryForNotificationId:]', symObjAddr: 0x3D8, symBinAddr: 0x204C, symSize: 0xC8 }
-  - { offset: 0xE0593, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationCategoryController existingCategories]', symObjAddr: 0x4A0, symBinAddr: 0x2114, symSize: 0x128 }
-  - { offset: 0xE0655, size: 0x8, addend: 0x0, symName: ___Block_byref_object_copy_, symObjAddr: 0x5C8, symBinAddr: 0x223C, symSize: 0x10 }
-  - { offset: 0xE067A, size: 0x8, addend: 0x0, symName: ___Block_byref_object_dispose_, symObjAddr: 0x5D8, symBinAddr: 0x224C, symSize: 0x18 }
-  - { offset: 0xE0699, size: 0x8, addend: 0x0, symName: '___61-[OneSignalNotificationCategoryController existingCategories]_block_invoke', symObjAddr: 0x5F0, symBinAddr: 0x2264, symSize: 0x44 }
-  - { offset: 0xE0714, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40r, symObjAddr: 0x634, symBinAddr: 0x22A8, symSize: 0x38 }
-  - { offset: 0xE073D, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40r, symObjAddr: 0x66C, symBinAddr: 0x22E0, symSize: 0x30 }
-  - { offset: 0xE0975, size: 0x8, addend: 0x0, symName: '-[DirectDownloadDelegate URLSession:dataTask:didReceiveData:]', symObjAddr: 0x0, symBinAddr: 0x2310, symSize: 0x80 }
-  - { offset: 0xE0983, size: 0x8, addend: 0x0, symName: '+[OneSignalAttachmentHandler randomStringWithLength:]', symObjAddr: 0x14A0, symBinAddr: 0x37B0, symSize: 0x94 }
-  - { offset: 0xE0AFE, size: 0x8, addend: 0x0, symName: '-[DirectDownloadDelegate URLSession:dataTask:didReceiveData:]', symObjAddr: 0x0, symBinAddr: 0x2310, symSize: 0x80 }
-  - { offset: 0xE0B69, size: 0x8, addend: 0x0, symName: '-[DirectDownloadDelegate URLSession:dataTask:didReceiveResponse:completionHandler:]', symObjAddr: 0x80, symBinAddr: 0x2390, symSize: 0x88 }
-  - { offset: 0xE0BF8, size: 0x8, addend: 0x0, symName: '-[DirectDownloadDelegate URLSession:didBecomeInvalidWithError:]', symObjAddr: 0x108, symBinAddr: 0x2418, symSize: 0x60 }
-  - { offset: 0xE0C47, size: 0x8, addend: 0x0, symName: '-[DirectDownloadDelegate URLSession:task:didCompleteWithError:]', symObjAddr: 0x168, symBinAddr: 0x2478, symSize: 0x60 }
-  - { offset: 0xE0CA2, size: 0x8, addend: 0x0, symName: '-[DirectDownloadDelegate initWithFilePath:]', symObjAddr: 0x1C8, symBinAddr: 0x24D8, symSize: 0x11C }
-  - { offset: 0xE0CE9, size: 0x8, addend: 0x0, symName: '-[DirectDownloadDelegate error]', symObjAddr: 0x2E4, symBinAddr: 0x25F4, symSize: 0x1C }
-  - { offset: 0xE0D24, size: 0x8, addend: 0x0, symName: '-[DirectDownloadDelegate response]', symObjAddr: 0x300, symBinAddr: 0x2610, symSize: 0x1C }
-  - { offset: 0xE0D5F, size: 0x8, addend: 0x0, symName: '-[DirectDownloadDelegate isDone]', symObjAddr: 0x31C, symBinAddr: 0x262C, symSize: 0xC }
-  - { offset: 0xE0D96, size: 0x8, addend: 0x0, symName: '-[DirectDownloadDelegate .cxx_destruct]', symObjAddr: 0x328, symBinAddr: 0x2638, symSize: 0x40 }
-  - { offset: 0xE0DC9, size: 0x8, addend: 0x0, symName: '+[NSURLSession(DirectDownload) downloadItemAtURL:toFile:error:]', symObjAddr: 0x368, symBinAddr: 0x2678, symSize: 0x208 }
-  - { offset: 0xE0E7C, size: 0x8, addend: 0x0, symName: '+[OneSignalAttachmentHandler addActionButtons:toNotificationContent:]', symObjAddr: 0x570, symBinAddr: 0x2880, symSize: 0x478 }
-  - { offset: 0xE0F8B, size: 0x8, addend: 0x0, symName: '+[OneSignalAttachmentHandler addAttachments:toNotificationContent:]', symObjAddr: 0x9E8, symBinAddr: 0x2CF8, symSize: 0x424 }
-  - { offset: 0xE115B, size: 0x8, addend: 0x0, symName: '+[OneSignalAttachmentHandler createActionForButton:]', symObjAddr: 0xE0C, symBinAddr: 0x311C, symSize: 0x184 }
-  - { offset: 0xE11CE, size: 0x8, addend: 0x0, symName: '+[OneSignalAttachmentHandler downloadMediaAndSaveInBundle:]', symObjAddr: 0xF90, symBinAddr: 0x32A0, symSize: 0x490 }
-  - { offset: 0xE131A, size: 0x8, addend: 0x0, symName: '+[OneSignalAttachmentHandler isWWWScheme:]', symObjAddr: 0x1420, symBinAddr: 0x3730, symSize: 0x80 }
-  - { offset: 0xE1383, size: 0x8, addend: 0x0, symName: '+[OneSignalAttachmentHandler getSupportedFileExtensionFromURL:mimeType:]', symObjAddr: 0x1534, symBinAddr: 0x3844, symSize: 0x180 }
-  - { offset: 0xE158D, size: 0x8, addend: 0x0, symName: '-[OneSignalReceiveReceiptsController isReceiveReceiptsEnabled]', symObjAddr: 0x0, symBinAddr: 0x39C4, symSize: 0xBC }
-  - { offset: 0xE15AD, size: 0x8, addend: 0x0, symName: '-[OneSignalReceiveReceiptsController isReceiveReceiptsEnabled]', symObjAddr: 0x0, symBinAddr: 0x39C4, symSize: 0xBC }
-  - { offset: 0xE1600, size: 0x8, addend: 0x0, symName: '-[OneSignalReceiveReceiptsController sendReceiveReceiptWithNotificationId:]', symObjAddr: 0xBC, symBinAddr: 0x3A80, symSize: 0x8C }
-  - { offset: 0xE1663, size: 0x8, addend: 0x0, symName: '-[OneSignalReceiveReceiptsController sendReceiveReceiptWithPlayerId:notificationId:appId:]', symObjAddr: 0x148, symBinAddr: 0x3B0C, symSize: 0x1C }
-  - { offset: 0xE16C6, size: 0x8, addend: 0x0, symName: '-[OneSignalReceiveReceiptsController sendReceiveReceiptWithPlayerId:notificationId:appId:successBlock:failureBlock:]', symObjAddr: 0x164, symBinAddr: 0x3B28, symSize: 0x20 }
-  - { offset: 0xE1741, size: 0x8, addend: 0x0, symName: '-[OneSignalReceiveReceiptsController sendReceiveReceiptWithPlayerId:notificationId:appId:delay:successBlock:failureBlock:]', symObjAddr: 0x184, symBinAddr: 0x3B48, symSize: 0x1F0 }
-  - { offset: 0xE18A3, size: 0x8, addend: 0x0, symName: '___122-[OneSignalReceiveReceiptsController sendReceiveReceiptWithPlayerId:notificationId:appId:delay:successBlock:failureBlock:]_block_invoke', symObjAddr: 0x374, symBinAddr: 0x3D38, symSize: 0x130 }
-  - { offset: 0xE190E, size: 0x8, addend: 0x0, symName: '___122-[OneSignalReceiveReceiptsController sendReceiveReceiptWithPlayerId:notificationId:appId:delay:successBlock:failureBlock:]_block_invoke_2', symObjAddr: 0x4A4, symBinAddr: 0x3E68, symSize: 0x20 }
-  - { offset: 0xE1965, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32b, symObjAddr: 0x4C4, symBinAddr: 0x3E88, symSize: 0x20 }
-  - { offset: 0xE198E, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s, symObjAddr: 0x4E4, symBinAddr: 0x3EA8, symSize: 0x18 }
-  - { offset: 0xE19AD, size: 0x8, addend: 0x0, symName: '___122-[OneSignalReceiveReceiptsController sendReceiveReceiptWithPlayerId:notificationId:appId:delay:successBlock:failureBlock:]_block_invoke.18', symObjAddr: 0x4FC, symBinAddr: 0x3EC0, symSize: 0x4C }
-  - { offset: 0xE1A13, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40b48b, symObjAddr: 0x548, symBinAddr: 0x3F0C, symSize: 0x48 }
-  - { offset: 0xE1A3C, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s48s, symObjAddr: 0x590, symBinAddr: 0x3F54, symSize: 0x34 }
-  - { offset: 0xE1C95, size: 0x8, addend: 0x0, symName: '+[OneSignalExtensionBadgeHandler handleBadgeCountWithNotificationRequest:withNotification:withMutableNotificationContent:]', symObjAddr: 0x0, symBinAddr: 0x3F88, symSize: 0xE0 }
-  - { offset: 0xE1CAA, size: 0x8, addend: 0x0, symName: '+[OneSignalExtensionBadgeHandler handleBadgeCountWithNotificationRequest:withNotification:withMutableNotificationContent:]', symObjAddr: 0x0, symBinAddr: 0x3F88, symSize: 0xE0 }
-  - { offset: 0xE1D15, size: 0x8, addend: 0x0, symName: '+[OneSignalExtensionBadgeHandler currentCachedBadgeValue]', symObjAddr: 0xE0, symBinAddr: 0x4068, symSize: 0x50 }
-  - { offset: 0xE1DC5, size: 0x8, addend: 0x0, symName: '+[OneSignalExtension didReceiveNotificationExtensionRequest:withMutableNotificationContent:]', symObjAddr: 0x0, symBinAddr: 0x40B8, symSize: 0x28 }
-  - { offset: 0xE1DD3, size: 0x8, addend: 0x0, symName: '+[OneSignalExtension didReceiveNotificationExtensionRequest:withMutableNotificationContent:]', symObjAddr: 0x0, symBinAddr: 0x40B8, symSize: 0x28 }
-  - { offset: 0xE1E26, size: 0x8, addend: 0x0, symName: '+[OneSignalExtension didReceiveNotificationExtensionRequest:withMutableNotificationContent:withContentHandler:]', symObjAddr: 0x28, symBinAddr: 0x40E0, symSize: 0x28 }
-  - { offset: 0xE1E89, size: 0x8, addend: 0x0, symName: '+[OneSignalExtension serviceExtensionTimeWillExpireRequest:withMutableNotificationContent:]', symObjAddr: 0x50, symBinAddr: 0x4108, symSize: 0x28 }
-  - { offset: 0xE202E, size: 0x8, addend: 0x0, symName: _OneSignalExtensionVersionString, symObjAddr: 0x0, symBinAddr: 0x5918, symSize: 0x0 }
-  - { offset: 0xE2063, size: 0x8, addend: 0x0, symName: _OneSignalExtensionVersionNumber, symObjAddr: 0x38, symBinAddr: 0x5950, symSize: 0x0 }
+  - { offset: 0xDF85B, size: 0x8, addend: 0x0, symName: '+[OSRequestReceiveReceipts withPlayerId:notificationId:appId:]', symObjAddr: 0x0, symBinAddr: 0xEE8, symSize: 0x190 }
+  - { offset: 0xDF87B, size: 0x8, addend: 0x0, symName: '+[OSRequestReceiveReceipts withPlayerId:notificationId:appId:]', symObjAddr: 0x0, symBinAddr: 0xEE8, symSize: 0x190 }
+  - { offset: 0xDF986, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationServiceExtensionHandler didReceiveNotificationExtensionRequest:withMutableNotificationContent:]', symObjAddr: 0x0, symBinAddr: 0x1078, symSize: 0x2C }
+  - { offset: 0xDF999, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationServiceExtensionHandler addProcessedNotificationId:]', symObjAddr: 0xA00, symBinAddr: 0x1A78, symSize: 0x174 }
+  - { offset: 0xDF9C3, size: 0x8, addend: 0x0, symName: '_addProcessedNotificationId:.processedInThisProcess', symObjAddr: 0x5B80, symBinAddr: 0xD2E0, symSize: 0x0 }
+  - { offset: 0xDF9D9, size: 0x8, addend: 0x0, symName: '_addProcessedNotificationId:.once', symObjAddr: 0x5B88, symBinAddr: 0xD2E8, symSize: 0x0 }
+  - { offset: 0xDFA5B, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationServiceExtensionHandler didReceiveNotificationExtensionRequest:withMutableNotificationContent:]', symObjAddr: 0x0, symBinAddr: 0x1078, symSize: 0x2C }
+  - { offset: 0xDFAAE, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationServiceExtensionHandler didReceiveNotificationExtensionRequest:withMutableNotificationContent:withContentHandler:]', symObjAddr: 0x2C, symBinAddr: 0x10A4, symSize: 0x264 }
+  - { offset: 0xDFBF5, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationServiceExtensionHandler userInfoWithCollapseId:identifier:]', symObjAddr: 0x290, symBinAddr: 0x1308, symSize: 0x118 }
+  - { offset: 0xDFC58, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationServiceExtensionHandler serviceExtensionTimeWillExpireRequest:withMutableNotificationContent:]', symObjAddr: 0x3A8, symBinAddr: 0x1420, symSize: 0xEC }
+  - { offset: 0xDFCBF, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationServiceExtensionHandler addActionButtonsToExtentionRequest:withNotification:withMutableNotificationContent:]', symObjAddr: 0x494, symBinAddr: 0x150C, symSize: 0x10C }
+  - { offset: 0xDFD1E, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationServiceExtensionHandler onNotificationReceived:withBlockingTask:]', symObjAddr: 0x5A0, symBinAddr: 0x1618, symSize: 0x2F0 }
+  - { offset: 0xDFE17, size: 0x8, addend: 0x0, symName: '___88+[OneSignalNotificationServiceExtensionHandler onNotificationReceived:withBlockingTask:]_block_invoke', symObjAddr: 0x890, symBinAddr: 0x1908, symSize: 0x80 }
+  - { offset: 0xDFE80, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s, symObjAddr: 0x910, symBinAddr: 0x1988, symSize: 0x2C }
+  - { offset: 0xDFEA9, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s, symObjAddr: 0x93C, symBinAddr: 0x19B4, symSize: 0x2C }
+  - { offset: 0xDFEC8, size: 0x8, addend: 0x0, symName: '___88+[OneSignalNotificationServiceExtensionHandler onNotificationReceived:withBlockingTask:]_block_invoke.50', symObjAddr: 0x968, symBinAddr: 0x19E0, symSize: 0x98 }
+  - { offset: 0xDFF6C, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationServiceExtensionHandler addProcessedNotificationId:].cold.1', symObjAddr: 0xC08, symBinAddr: 0x413C, symSize: 0x24 }
+  - { offset: 0xDFF9A, size: 0x8, addend: 0x0, symName: '___75+[OneSignalNotificationServiceExtensionHandler addProcessedNotificationId:]_block_invoke', symObjAddr: 0xB74, symBinAddr: 0x1BEC, symSize: 0x30 }
+  - { offset: 0xDFFC1, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationServiceExtensionHandler appendNotificationId:toProcessedIds:]', symObjAddr: 0xBA4, symBinAddr: 0x1C1C, symSize: 0x64 }
+  - { offset: 0xE02EF, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationCategoryController sharedInstance]', symObjAddr: 0x0, symBinAddr: 0x1C80, symSize: 0x48 }
+  - { offset: 0xE02FD, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationCategoryController sharedInstance]', symObjAddr: 0x0, symBinAddr: 0x1C80, symSize: 0x48 }
+  - { offset: 0xE0327, size: 0x8, addend: 0x0, symName: _sharedInstance.sharedInstance, symObjAddr: 0x39D0, symBinAddr: 0xD2F0, symSize: 0x0 }
+  - { offset: 0xE033D, size: 0x8, addend: 0x0, symName: _sharedInstance.once, symObjAddr: 0x39D8, symBinAddr: 0xD2F8, symSize: 0x0 }
+  - { offset: 0xE03D1, size: 0x8, addend: 0x0, symName: '+[OneSignalNotificationCategoryController sharedInstance].cold.1', symObjAddr: 0x69C, symBinAddr: 0x4160, symSize: 0x24 }
+  - { offset: 0xE03FF, size: 0x8, addend: 0x0, symName: '___57+[OneSignalNotificationCategoryController sharedInstance]_block_invoke', symObjAddr: 0x48, symBinAddr: 0x1CC8, symSize: 0x30 }
+  - { offset: 0xE0426, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationCategoryController saveCategoryId:]', symObjAddr: 0x78, symBinAddr: 0x1CF8, symSize: 0xD8 }
+  - { offset: 0xE0479, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationCategoryController existingRegisteredCategoryIds]', symObjAddr: 0x150, symBinAddr: 0x1DD0, symSize: 0x80 }
+  - { offset: 0xE04AC, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationCategoryController pruneCategories:]', symObjAddr: 0x1D0, symBinAddr: 0x1E50, symSize: 0x208 }
+  - { offset: 0xE055D, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationCategoryController registerNotificationCategoryForNotificationId:]', symObjAddr: 0x3D8, symBinAddr: 0x2058, symSize: 0xC8 }
+  - { offset: 0xE05B4, size: 0x8, addend: 0x0, symName: '-[OneSignalNotificationCategoryController existingCategories]', symObjAddr: 0x4A0, symBinAddr: 0x2120, symSize: 0x128 }
+  - { offset: 0xE0676, size: 0x8, addend: 0x0, symName: ___Block_byref_object_copy_, symObjAddr: 0x5C8, symBinAddr: 0x2248, symSize: 0x10 }
+  - { offset: 0xE069B, size: 0x8, addend: 0x0, symName: ___Block_byref_object_dispose_, symObjAddr: 0x5D8, symBinAddr: 0x2258, symSize: 0x18 }
+  - { offset: 0xE06BA, size: 0x8, addend: 0x0, symName: '___61-[OneSignalNotificationCategoryController existingCategories]_block_invoke', symObjAddr: 0x5F0, symBinAddr: 0x2270, symSize: 0x44 }
+  - { offset: 0xE0735, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40r, symObjAddr: 0x634, symBinAddr: 0x22B4, symSize: 0x38 }
+  - { offset: 0xE075E, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40r, symObjAddr: 0x66C, symBinAddr: 0x22EC, symSize: 0x30 }
+  - { offset: 0xE0996, size: 0x8, addend: 0x0, symName: '-[DirectDownloadDelegate URLSession:dataTask:didReceiveData:]', symObjAddr: 0x0, symBinAddr: 0x231C, symSize: 0x80 }
+  - { offset: 0xE09A4, size: 0x8, addend: 0x0, symName: '+[OneSignalAttachmentHandler randomStringWithLength:]', symObjAddr: 0x14A0, symBinAddr: 0x37BC, symSize: 0x94 }
+  - { offset: 0xE0B1F, size: 0x8, addend: 0x0, symName: '-[DirectDownloadDelegate URLSession:dataTask:didReceiveData:]', symObjAddr: 0x0, symBinAddr: 0x231C, symSize: 0x80 }
+  - { offset: 0xE0B8A, size: 0x8, addend: 0x0, symName: '-[DirectDownloadDelegate URLSession:dataTask:didReceiveResponse:completionHandler:]', symObjAddr: 0x80, symBinAddr: 0x239C, symSize: 0x88 }
+  - { offset: 0xE0C19, size: 0x8, addend: 0x0, symName: '-[DirectDownloadDelegate URLSession:didBecomeInvalidWithError:]', symObjAddr: 0x108, symBinAddr: 0x2424, symSize: 0x60 }
+  - { offset: 0xE0C68, size: 0x8, addend: 0x0, symName: '-[DirectDownloadDelegate URLSession:task:didCompleteWithError:]', symObjAddr: 0x168, symBinAddr: 0x2484, symSize: 0x60 }
+  - { offset: 0xE0CC3, size: 0x8, addend: 0x0, symName: '-[DirectDownloadDelegate initWithFilePath:]', symObjAddr: 0x1C8, symBinAddr: 0x24E4, symSize: 0x11C }
+  - { offset: 0xE0D0A, size: 0x8, addend: 0x0, symName: '-[DirectDownloadDelegate error]', symObjAddr: 0x2E4, symBinAddr: 0x2600, symSize: 0x1C }
+  - { offset: 0xE0D45, size: 0x8, addend: 0x0, symName: '-[DirectDownloadDelegate response]', symObjAddr: 0x300, symBinAddr: 0x261C, symSize: 0x1C }
+  - { offset: 0xE0D80, size: 0x8, addend: 0x0, symName: '-[DirectDownloadDelegate isDone]', symObjAddr: 0x31C, symBinAddr: 0x2638, symSize: 0xC }
+  - { offset: 0xE0DB7, size: 0x8, addend: 0x0, symName: '-[DirectDownloadDelegate .cxx_destruct]', symObjAddr: 0x328, symBinAddr: 0x2644, symSize: 0x40 }
+  - { offset: 0xE0DEA, size: 0x8, addend: 0x0, symName: '+[NSURLSession(DirectDownload) downloadItemAtURL:toFile:error:]', symObjAddr: 0x368, symBinAddr: 0x2684, symSize: 0x208 }
+  - { offset: 0xE0E9D, size: 0x8, addend: 0x0, symName: '+[OneSignalAttachmentHandler addActionButtons:toNotificationContent:]', symObjAddr: 0x570, symBinAddr: 0x288C, symSize: 0x478 }
+  - { offset: 0xE0FAC, size: 0x8, addend: 0x0, symName: '+[OneSignalAttachmentHandler addAttachments:toNotificationContent:]', symObjAddr: 0x9E8, symBinAddr: 0x2D04, symSize: 0x424 }
+  - { offset: 0xE117C, size: 0x8, addend: 0x0, symName: '+[OneSignalAttachmentHandler createActionForButton:]', symObjAddr: 0xE0C, symBinAddr: 0x3128, symSize: 0x184 }
+  - { offset: 0xE11EF, size: 0x8, addend: 0x0, symName: '+[OneSignalAttachmentHandler downloadMediaAndSaveInBundle:]', symObjAddr: 0xF90, symBinAddr: 0x32AC, symSize: 0x490 }
+  - { offset: 0xE133B, size: 0x8, addend: 0x0, symName: '+[OneSignalAttachmentHandler isWWWScheme:]', symObjAddr: 0x1420, symBinAddr: 0x373C, symSize: 0x80 }
+  - { offset: 0xE13A4, size: 0x8, addend: 0x0, symName: '+[OneSignalAttachmentHandler getSupportedFileExtensionFromURL:mimeType:]', symObjAddr: 0x1534, symBinAddr: 0x3850, symSize: 0x180 }
+  - { offset: 0xE15AE, size: 0x8, addend: 0x0, symName: '-[OneSignalReceiveReceiptsController isReceiveReceiptsEnabled]', symObjAddr: 0x0, symBinAddr: 0x39D0, symSize: 0xBC }
+  - { offset: 0xE15CE, size: 0x8, addend: 0x0, symName: '-[OneSignalReceiveReceiptsController isReceiveReceiptsEnabled]', symObjAddr: 0x0, symBinAddr: 0x39D0, symSize: 0xBC }
+  - { offset: 0xE1621, size: 0x8, addend: 0x0, symName: '-[OneSignalReceiveReceiptsController sendReceiveReceiptWithNotificationId:]', symObjAddr: 0xBC, symBinAddr: 0x3A8C, symSize: 0x8C }
+  - { offset: 0xE1684, size: 0x8, addend: 0x0, symName: '-[OneSignalReceiveReceiptsController sendReceiveReceiptWithPlayerId:notificationId:appId:]', symObjAddr: 0x148, symBinAddr: 0x3B18, symSize: 0x1C }
+  - { offset: 0xE16E7, size: 0x8, addend: 0x0, symName: '-[OneSignalReceiveReceiptsController sendReceiveReceiptWithPlayerId:notificationId:appId:successBlock:failureBlock:]', symObjAddr: 0x164, symBinAddr: 0x3B34, symSize: 0x20 }
+  - { offset: 0xE1762, size: 0x8, addend: 0x0, symName: '-[OneSignalReceiveReceiptsController sendReceiveReceiptWithPlayerId:notificationId:appId:delay:successBlock:failureBlock:]', symObjAddr: 0x184, symBinAddr: 0x3B54, symSize: 0x1F0 }
+  - { offset: 0xE18C4, size: 0x8, addend: 0x0, symName: '___122-[OneSignalReceiveReceiptsController sendReceiveReceiptWithPlayerId:notificationId:appId:delay:successBlock:failureBlock:]_block_invoke', symObjAddr: 0x374, symBinAddr: 0x3D44, symSize: 0x130 }
+  - { offset: 0xE192F, size: 0x8, addend: 0x0, symName: '___122-[OneSignalReceiveReceiptsController sendReceiveReceiptWithPlayerId:notificationId:appId:delay:successBlock:failureBlock:]_block_invoke_2', symObjAddr: 0x4A4, symBinAddr: 0x3E74, symSize: 0x20 }
+  - { offset: 0xE1986, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32b, symObjAddr: 0x4C4, symBinAddr: 0x3E94, symSize: 0x20 }
+  - { offset: 0xE19AF, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s, symObjAddr: 0x4E4, symBinAddr: 0x3EB4, symSize: 0x18 }
+  - { offset: 0xE19CE, size: 0x8, addend: 0x0, symName: '___122-[OneSignalReceiveReceiptsController sendReceiveReceiptWithPlayerId:notificationId:appId:delay:successBlock:failureBlock:]_block_invoke.18', symObjAddr: 0x4FC, symBinAddr: 0x3ECC, symSize: 0x4C }
+  - { offset: 0xE1A34, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40b48b, symObjAddr: 0x548, symBinAddr: 0x3F18, symSize: 0x48 }
+  - { offset: 0xE1A5D, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s48s, symObjAddr: 0x590, symBinAddr: 0x3F60, symSize: 0x34 }
+  - { offset: 0xE1CB6, size: 0x8, addend: 0x0, symName: '+[OneSignalExtensionBadgeHandler handleBadgeCountWithNotificationRequest:withNotification:withMutableNotificationContent:]', symObjAddr: 0x0, symBinAddr: 0x3F94, symSize: 0xE0 }
+  - { offset: 0xE1CCB, size: 0x8, addend: 0x0, symName: '+[OneSignalExtensionBadgeHandler handleBadgeCountWithNotificationRequest:withNotification:withMutableNotificationContent:]', symObjAddr: 0x0, symBinAddr: 0x3F94, symSize: 0xE0 }
+  - { offset: 0xE1D36, size: 0x8, addend: 0x0, symName: '+[OneSignalExtensionBadgeHandler currentCachedBadgeValue]', symObjAddr: 0xE0, symBinAddr: 0x4074, symSize: 0x50 }
+  - { offset: 0xE1DE6, size: 0x8, addend: 0x0, symName: '+[OneSignalExtension didReceiveNotificationExtensionRequest:withMutableNotificationContent:]', symObjAddr: 0x0, symBinAddr: 0x40C4, symSize: 0x28 }
+  - { offset: 0xE1DF4, size: 0x8, addend: 0x0, symName: '+[OneSignalExtension didReceiveNotificationExtensionRequest:withMutableNotificationContent:]', symObjAddr: 0x0, symBinAddr: 0x40C4, symSize: 0x28 }
+  - { offset: 0xE1E47, size: 0x8, addend: 0x0, symName: '+[OneSignalExtension didReceiveNotificationExtensionRequest:withMutableNotificationContent:withContentHandler:]', symObjAddr: 0x28, symBinAddr: 0x40EC, symSize: 0x28 }
+  - { offset: 0xE1EAA, size: 0x8, addend: 0x0, symName: '+[OneSignalExtension serviceExtensionTimeWillExpireRequest:withMutableNotificationContent:]', symObjAddr: 0x50, symBinAddr: 0x4114, symSize: 0x28 }
+  - { offset: 0xE204F, size: 0x8, addend: 0x0, symName: _OneSignalExtensionVersionString, symObjAddr: 0x0, symBinAddr: 0x5958, symSize: 0x0 }
+  - { offset: 0xE2084, size: 0x8, addend: 0x0, symName: _OneSignalExtensionVersionNumber, symObjAddr: 0x38, symBinAddr: 0x5990, symSize: 0x0 }
 ...

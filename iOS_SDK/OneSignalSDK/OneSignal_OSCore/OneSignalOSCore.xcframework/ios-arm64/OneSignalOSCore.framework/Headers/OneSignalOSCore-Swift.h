@@ -611,6 +611,18 @@ SWIFT_CLASS("_TtC15OneSignalOSCore15OSOperationRepo")
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 @end
 
+/// Keeps the privacy consent values in <code>OSResilientStorage</code> for <code>OSPrivacyConsentController</code>.
+SWIFT_CLASS_NAMED("OSPrivacyConsentMirror")
+@interface OSPrivacyConsentMirror : NSObject <OSPrivacyConsentStateProvider>
+/// Makes this the provider <code>OSPrivacyConsentController</code> reads, unless one is already installed.
++ (void)install;
+- (BOOL)mirroredConsentRequired SWIFT_WARN_UNUSED_RESULT;
+- (NSNumber * _Nullable)mirroredConsentGiven SWIFT_WARN_UNUSED_RESULT;
+- (void)mirrorConsentRequired:(BOOL)required;
+- (void)mirrorConsentGiven:(NSNumber * _Nullable)given;
+- (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
+@end
+
 SWIFT_CLASS("_TtC15OneSignalOSCore19OSReadYourWriteData")
 @interface OSReadYourWriteData : NSObject
 @property (nonatomic, readonly, copy) NSString * _Nullable rywToken;
