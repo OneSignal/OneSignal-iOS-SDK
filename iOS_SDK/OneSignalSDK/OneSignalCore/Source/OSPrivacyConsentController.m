@@ -45,8 +45,8 @@ THE SOFTWARE.
 ///
 /// The cached SDK version cannot gate this. The NSE saves it too, and cannot read the app's standard user defaults.
 + (void)migrateConsentGranted {
-    // Read the standard value first. Both stores read as empty before first unlock, so a standard value means the
-    // device has been unlocked and the shared read below can be trusted.
+    // Keep this check first. Before first unlock a missing shared value can mean a failed read, and this check relies
+    // on the standard value reading as missing then too.
     if (![OneSignalUserDefaults.initStandard keyExists:GDPR_CONSENT_GRANTED]) {
         return;
     }
