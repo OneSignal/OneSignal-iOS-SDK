@@ -41,21 +41,34 @@ THE SOFTWARE.
 
 /// `GDPR_CONSENT_GRANTED` had previously been saved to the standard user defaults.
 /// However, this value is also read from the NSE (for example, to send confirmed deliveries).
-/// Migrate this value to the shared user defaults, if it exists.
+/// Migrate this value to the shared user defaults, if it exists and the shared user defaults has none.
+///
+/// The cached SDK version cannot gate this. The NSE saves it too, and cannot read the app's standard user defaults.
 + (void)migrateConsentGranted {
-    long consentGrantedCacheFixVersion = 50210;
-    long sdkVersion = [OneSignalUserDefaults.initShared getSavedIntegerForKey:OSUD_CACHED_SDK_VERSION_FOR_CORE defaultValue:0];
-
-    if (sdkVersion >= consentGrantedCacheFixVersion) {
+    // Keep this check first. Before first unlock a missing shared value can mean a failed read, and this check relies
+    // on the standard value reading as missing then too.
+    if (![OneSignalUserDefaults.initStandard keyExists:GDPR_CONSENT_GRANTED]) {
         return;
     }
-    
-    if ([OneSignalUserDefaults.initStandard keyExists:GDPR_CONSENT_GRANTED]) {
-        [OneSignalLog onesignalLog:ONE_S_LL_DEBUG message:[NSString stringWithFormat:@"OSPrivacyConsentController migrating consent granted from version: %ld", sdkVersion]];
-        // The default value should never be used, however the getSavedBoolForKey method requires it
-        BOOL granted = [OneSignalUserDefaults.initStandard getSavedBoolForKey:GDPR_CONSENT_GRANTED defaultValue:false];
-        [OneSignalUserDefaults.initShared saveBoolForKey:GDPR_CONSENT_GRANTED withValue:granted];
+
+    if ([OneSignalUserDefaults.initShared keyExists:GDPR_CONSENT_GRANTED]) {
+        if (![OneSignalUserDefaults.initShared getSavedBoolForKey:GDPR_CONSENT_GRANTED defaultValue:true]) {
+            [self removeStandardConsentGranted];
+        }
+        return;
     }
+
+    long sdkVersion = [OneSignalUserDefaults.initShared getSavedIntegerForKey:OSUD_CACHED_SDK_VERSION_FOR_CORE defaultValue:0];
+    [OneSignalLog onesignalLog:ONE_S_LL_DEBUG message:[NSString stringWithFormat:@"OSPrivacyConsentController migrating consent granted, cached SDK version: %ld", sdkVersion]];
+    // The default value should never be used, however the getSavedBoolForKey method requires it
+    BOOL granted = [OneSignalUserDefaults.initStandard getSavedBoolForKey:GDPR_CONSENT_GRANTED defaultValue:false];
+    [OneSignalUserDefaults.initShared saveBoolForKey:GDPR_CONSENT_GRANTED withValue:granted];
+}
+
+/// Call when consent is withdrawn. `migrateConsentGranted` would otherwise bring the old grant back if the shared
+/// user defaults is ever empty again, such as when an app adds its App Group in a later update.
++ (void)removeStandardConsentGranted {
+    [OneSignalUserDefaults.initStandard removeValueForKey:GDPR_CONSENT_GRANTED];
 }
 
 + (void)setRequiresPrivacyConsent:(BOOL)required {
@@ -86,6 +99,9 @@ THE SOFTWARE.
 
 + (void)consentGranted:(BOOL)granted {
     [OneSignalUserDefaults.initShared saveBoolForKey:GDPR_CONSENT_GRANTED withValue:granted];
+    if (!granted) {
+        [self removeStandardConsentGranted];
+    }
 }
 
 + (BOOL)shouldLogMissingPrivacyConsentErrorWithMethodName:(NSString *)methodName {
