@@ -126,4 +126,120 @@ final class OneSignalPrivacyConsentTests: XCTestCase {
 
         XCTAssertEqual(paramsRequestCount, 1)
     }
+
+    // MARK: - The copy of the consent values
+
+    // Before first unlock shared UserDefaults returns nothing, which these tests model as empty UserDefaults.
+
+    private var mirror: OSPrivacyConsentStateProvider? {
+        OSPrivacyConsentController.stateProvider
+    }
+
+    private func storeConsent(required: Bool, given: Bool) {
+        OneSignalUserDefaults.initShared().saveBool(forKey: OSUD_REQUIRES_USER_PRIVACY_CONSENT, withValue: required)
+        OneSignalUserDefaults.initShared().saveBool(forKey: GDPR_CONSENT_GRANTED, withValue: given)
+    }
+
+    func testInitializeCopiesStoredConsentToTheMirror() {
+        storeConsent(required: true, given: true)
+
+        OneSignal.initialize(appId, withLaunchOptions: nil)
+        drainMainQueue()
+
+        XCTAssertEqual(mirror?.mirroredConsentRequired(), true)
+        XCTAssertEqual(mirror?.mirroredConsentGiven(), true)
+    }
+
+    func testInitializeRunsAndLeavesTheMirrorEmptyWhenNothingIsStored() {
+        OneSignal.initialize(appId, withLaunchOptions: nil)
+        drainMainQueue()
+
+        XCTAssertEqual(paramsRequestCount, 1)
+        XCTAssertEqual(mirror?.mirroredConsentRequired(), false)
+        XCTAssertNil(mirror?.mirroredConsentGiven())
+    }
+
+    func testAMirroredRequirementHoldsInitializeWhileUserDefaultsIsEmpty() {
+        mirror?.mirrorConsentRequired(true)
+
+        OneSignal.initialize(appId, withLaunchOptions: nil)
+        drainMainQueue()
+
+        XCTAssertTrue(client.startedRequests.isEmpty)
+        XCTAssertEqual(mirror?.mirroredConsentRequired(), true)
+    }
+
+    func testAMirroredGrantLetsInitializeRunWhileUserDefaultsIsEmpty() {
+        mirror?.mirrorConsentRequired(true)
+        mirror?.mirrorConsentGiven(true)
+
+        OneSignal.initialize(appId, withLaunchOptions: nil)
+        drainMainQueue()
+
+        XCTAssertEqual(paramsRequestCount, 1)
+    }
+
+    func testAMirroredRefusalHoldsInitializeWhileUserDefaultsIsEmpty() {
+        mirror?.mirrorConsentRequired(true)
+        mirror?.mirrorConsentGiven(false)
+
+        OneSignal.initialize(appId, withLaunchOptions: nil)
+        drainMainQueue()
+
+        XCTAssertTrue(client.startedRequests.isEmpty)
+    }
+
+    func testARequirementSetInCodeHoldsWhenUserDefaultsDoesNotKeepIt() {
+        OneSignal.setConsentRequired(true)
+        OneSignalUserDefaults.initShared().removeValue(forKey: OSUD_REQUIRES_USER_PRIVACY_CONSENT)
+
+        OneSignal.initialize(appId, withLaunchOptions: nil)
+        drainMainQueue()
+
+        XCTAssertTrue(client.startedRequests.isEmpty)
+    }
+
+    func testUnlockCopiesStoredConsentThatInitializeCouldNotRead() {
+        OneSignal.initialize(appId, withLaunchOptions: nil)
+        drainMainQueue()
+
+        storeConsent(required: true, given: false)
+        postUnlock()
+
+        XCTAssertEqual(mirror?.mirroredConsentRequired(), true)
+        XCTAssertEqual(mirror?.mirroredConsentGiven(), false)
+    }
+
+    private func postUnlock() {
+        NotificationCenter.default.post(name: UIApplication.protectedDataDidBecomeAvailableNotification, object: nil)
+        drainMainQueue()
+    }
+
+    /// The grant was stored in an earlier session, but the device had not been unlocked when the app launched.
+    func testUnlockRunsInitializeHeldForAGrantThatCouldNotBeRead() {
+        OneSignal.setConsentRequired(true)
+        OneSignal.initialize(appId, withLaunchOptions: nil)
+        drainMainQueue()
+        XCTAssertTrue(client.startedRequests.isEmpty)
+
+        OneSignalUserDefaults.initShared().saveBool(forKey: GDPR_CONSENT_GRANTED, withValue: true)
+        postUnlock()
+        XCTAssertEqual(paramsRequestCount, 1)
+
+        postUnlock()
+        XCTAssertEqual(paramsRequestCount, 1)
+    }
+
+    func testUnlockKeepsInitializeHeldWhileConsentIsMissing() {
+        OneSignal.setConsentRequired(true)
+        OneSignal.initialize(appId, withLaunchOptions: nil)
+        drainMainQueue()
+
+        postUnlock()
+        XCTAssertTrue(client.startedRequests.isEmpty)
+
+        OneSignal.setConsentGiven(true)
+        drainMainQueue()
+        XCTAssertEqual(paramsRequestCount, 1)
+    }
 }

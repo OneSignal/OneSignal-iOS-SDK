@@ -41,6 +41,10 @@ public class OneSignalCoreMocks: NSObject {
                 sharedUserDefaults.removeObject(forKey: key)
             }
         }
+
+        // The copy of the consent values lives outside UserDefaults.
+        OSPrivacyConsentController.stateProvider?.mirrorConsentRequired(false)
+        OSPrivacyConsentController.stateProvider?.mirrorConsentGiven(nil)
     }
 
     /// The timeout only bounds a failure: a met condition returns at once. CI runners can stall for

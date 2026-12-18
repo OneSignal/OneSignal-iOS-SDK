@@ -610,8 +610,11 @@ static BOOL ComputeInitialStorageReadable(void) {
         // proceed; otherwise bail (already consumed, or init never deferred).
         void (^recoverIfDeferred)(void) = ^{
             atomic_store(&gProtectedDataAvailable, YES);
-            BOOL shouldRecover = YES;
-            if (!atomic_compare_exchange_strong(&gObserverShouldRecover, &shouldRecover, NO)) {
+            // Copies what a locked +init could not read, so the extension has it before the next launch.
+            [OSPrivacyConsentController copyStoredStateToMirror];
+            BOOL shouldRecover = atomic_exchange(&gObserverShouldRecover, NO);
+            // An init held for privacy consent starts every component itself once it runs.
+            if ([OneSignal initializeIfPrivacyConsentBecameReadable] || delayedInitializationForPrivacyConsent || !shouldRecover) {
                 return;
             }
             [OneSignalLog onesignalLog:ONE_S_LL_DEBUG message:@"Device storage became readable; starting deferred OneSignal components"];
@@ -672,6 +675,9 @@ static BOOL ComputeInitialStorageReadable(void) {
     
     [[OSMigrationController new] migrate];
     
+    // Copied first so the consent check below does not read a stale copy.
+    [OSPrivacyConsentController copyStoredStateToMirror];
+
     OSBackgroundTaskManager.taskHandler = [OSBackgroundTaskHandlerImpl new];
 
     [self registerForAPNsToken];
@@ -815,10 +821,24 @@ static BOOL ComputeInitialStorageReadable(void) {
         [self onConsentChangedFromMissing:wasMissing];
         return;
     }
-    // Try to init again using delayed params
-    [self initialize:_delayedInitParameters.appId withLaunchOptions:_delayedInitParameters.launchOptions];
+    [self initializeWithDelayedParameters];
+}
+
++ (void)initializeWithDelayedParameters {
+    DelayedConsentInitializationParameters *parameters = _delayedInitParameters;
+    // Cleared first, because an unlock skips the components it would start while this is set.
     delayedInitializationForPrivacyConsent = false;
     _delayedInitParameters = nil;
+    [self initialize:parameters.appId withLaunchOptions:parameters.launchOptions];
+}
+
+/// A locked launch holds init when it cannot read the stored grant. Runs that init once the grant reads as given,
+/// and returns YES if it did.
++ (BOOL)initializeIfPrivacyConsentBecameReadable {
+    if (!delayedInitializationForPrivacyConsent || _delayedInitParameters == nil || [OSPrivacyConsentController requiresUserPrivacyConsent])
+        return NO;
+    [self initializeWithDelayedParameters];
+    return YES;
 }
 
 + (void)onConsentChangedFromMissing:(BOOL)wasMissing {
@@ -1039,6 +1059,7 @@ static BOOL ComputeInitialStorageReadable(void) {
 #pragma clang diagnostic ignored "-Wincomplete-implementation"
 @implementation UIApplication (OneSignal)
 + (void)load {
+    [OSPrivacyConsentMirror install];
     [OSDialogInstanceManager setSharedOSDialogInstance:[OneSignalDialogController sharedInstance]];
     [OSNotificationsManager registerLifecycleObserver];
     

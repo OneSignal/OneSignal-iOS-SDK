@@ -35,6 +35,8 @@ THE SOFTWARE.
 
 @implementation OSPrivacyConsentController
 
+static id<OSPrivacyConsentStateProvider> _stateProvider;
+
 + (void)migrate {
     [self migrateConsentGranted];
 }
@@ -71,6 +73,47 @@ THE SOFTWARE.
     [OneSignalUserDefaults.initStandard removeValueForKey:GDPR_CONSENT_GRANTED];
 }
 
++ (id<OSPrivacyConsentStateProvider>)stateProvider {
+    @synchronized (self) {
+        return _stateProvider;
+    }
+}
+
++ (void)setStateProvider:(id<OSPrivacyConsentStateProvider>)stateProvider {
+    @synchronized (self) {
+        _stateProvider = stateProvider;
+    }
+}
+
+/// An extension has its own Info.plist, so the key is also read from the app that contains it.
++ (BOOL)infoPlistRequiresConsentForBundle:(NSBundle *)bundle {
+    if ([[bundle objectForInfoDictionaryKey:ONESIGNAL_REQUIRE_PRIVACY_CONSENT] boolValue])
+        return YES;
+
+#if TARGET_OS_MACCATALYST
+    // macOS returns a container for any group name, so the App Group check below cannot work here.
+    return NO;
+#else
+    NSURL *url = bundle.bundleURL;
+    if (![url.pathExtension isEqualToString:@"appex"])
+        return NO;
+    // Without an App Group the extension can never read a grant, so consent would always be missing.
+    if (![NSFileManager.defaultManager containerURLForSecurityApplicationGroupIdentifier:OneSignalUserDefaults.appGroupName])
+        return NO;
+    while (url.pathComponents.count > 1 && ![url.pathExtension isEqualToString:@"app"])
+        url = url.URLByDeletingLastPathComponent;
+    return [[[NSBundle bundleWithURL:url] objectForInfoDictionaryKey:ONESIGNAL_REQUIRE_PRIVACY_CONSENT] boolValue];
+#endif
+}
+
+/// nil when shared UserDefaults holds no value, which is also what it returns before first unlock.
++ (NSNumber *)storedBoolForKey:(NSString *)key {
+    OneSignalUserDefaults *sharedUserDefaults = OneSignalUserDefaults.initShared;
+    if (![sharedUserDefaults keyExists:key])
+        return nil;
+    return @([sharedUserDefaults getSavedBoolForKey:key defaultValue:NO]);
+}
+
 + (void)setRequiresPrivacyConsent:(BOOL)required {
     OSRemoteParamController *remoteParamController = [OSRemoteParamController sharedController];
 
@@ -82,19 +125,25 @@ THE SOFTWARE.
         [OneSignalLog onesignalLog:ONE_S_LL_WARN message:@"Cannot change setConsentRequired() from TRUE to FALSE"];
         return;
     }
+    [self saveRequiresPrivacyConsent:required];
+}
+
++ (void)saveRequiresPrivacyConsent:(BOOL)required {
     [OneSignalUserDefaults.initShared saveBoolForKey:OSUD_REQUIRES_USER_PRIVACY_CONSENT withValue:required];
+    [self.stateProvider mirrorConsentRequired:required];
 }
 
 + (BOOL)requiresUserPrivacyConsent {
-    BOOL shouldRequireUserConsent = [OneSignalUserDefaults.initShared getSavedBoolForKey:OSUD_REQUIRES_USER_PRIVACY_CONSENT defaultValue:NO];
-    // if the plist key does not exist default to true
-    // the plist value specifies whether GDPR privacy consent is required for this app
-    // if required and consent has not been previously granted, return false
-    BOOL requiresConsent = [[[NSBundle mainBundle] objectForInfoDictionaryKey:ONESIGNAL_REQUIRE_PRIVACY_CONSENT] boolValue] ?: false;
-    if (requiresConsent || shouldRequireUserConsent)
-        return ![OneSignalUserDefaults.initShared getSavedBoolForKey:GDPR_CONSENT_GRANTED defaultValue:false];
-    
-    return false;
+    id<OSPrivacyConsentStateProvider> provider = self.stateProvider;
+    // The copy is the fallback for UserDefaults, which returns nothing before first unlock.
+    BOOL required = [self infoPlistRequiresConsentForBundle:NSBundle.mainBundle]
+        || [OneSignalUserDefaults.initShared getSavedBoolForKey:OSUD_REQUIRES_USER_PRIVACY_CONSENT defaultValue:NO]
+        || [provider mirroredConsentRequired];
+    if (!required)
+        return false;
+
+    NSNumber *given = [self storedBoolForKey:GDPR_CONSENT_GRANTED] ?: [provider mirroredConsentGiven];
+    return !given.boolValue;
 }
 
 + (void)consentGranted:(BOOL)granted {
@@ -102,6 +151,21 @@ THE SOFTWARE.
     if (!granted) {
         [self removeStandardConsentGranted];
     }
+    [self.stateProvider mirrorConsentGiven:@(granted)];
+}
+
++ (void)copyStoredStateToMirror {
+    id<OSPrivacyConsentStateProvider> provider = self.stateProvider;
+    if (!provider)
+        return;
+
+    // A key UserDefaults does not return is left alone, since before first unlock it returns none.
+    NSNumber *required = [self storedBoolForKey:OSUD_REQUIRES_USER_PRIVACY_CONSENT];
+    if (required)
+        [provider mirrorConsentRequired:required.boolValue];
+    NSNumber *given = [self storedBoolForKey:GDPR_CONSENT_GRANTED];
+    if (given)
+        [provider mirrorConsentGiven:given];
 }
 
 + (BOOL)shouldLogMissingPrivacyConsentErrorWithMethodName:(NSString *)methodName {
