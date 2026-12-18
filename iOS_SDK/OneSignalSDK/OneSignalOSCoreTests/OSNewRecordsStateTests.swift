@@ -36,8 +36,8 @@ final class OSNewRecordsStateTests: XCTestCase {
     override func setUp() {
         super.setUp()
         monotonicNow = 1_000
-        state = OSNewRecordsState()
-        state.now = { self.monotonicNow }
+        state = OSNewRecordsState(postCreateDelay: 3)
+        state.now = { [unowned self] in self.monotonicNow }
     }
 
     func testRetryWindowFollowsTheMonotonicClock() {
@@ -53,7 +53,10 @@ final class OSNewRecordsStateTests: XCTestCase {
     func testAccessOpensOnceTheDelayPassesOnTheMonotonicClock() {
         state.add("id")
 
-        monotonicNow += 3
+        monotonicNow += 2
+        XCTAssertFalse(state.canAccess("id"))
+
+        monotonicNow += 1
         XCTAssertTrue(state.canAccess("id"))
     }
 

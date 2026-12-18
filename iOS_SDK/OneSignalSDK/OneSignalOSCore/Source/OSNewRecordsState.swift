@@ -44,7 +44,15 @@ public class OSNewRecordsState {
     /// memory, so a clock that restarts at boot is safe. Overridden by tests.
     var now: () -> TimeInterval = { TimeInterval(clock_gettime_nsec_np(CLOCK_MONOTONIC)) / TimeInterval(NSEC_PER_SEC) }
 
-    public init() { }
+    private let postCreateDelay: TimeInterval
+
+    public init() {
+        postCreateDelay = TimeInterval(OP_REPO_POST_CREATE_DELAY_SECONDS)
+    }
+
+    init(postCreateDelay: TimeInterval) {
+        self.postCreateDelay = postCreateDelay
+    }
 
     /**
      Only add a new record with the current timestamp if overwriting is requested, or it is not already present
@@ -63,7 +71,7 @@ public class OSNewRecordsState {
                 return true
             }
 
-            return now() - timeLastMovedOrCreated >= TimeInterval(OP_REPO_POST_CREATE_DELAY_SECONDS)
+            return now() - timeLastMovedOrCreated >= postCreateDelay
         }
     }
 
