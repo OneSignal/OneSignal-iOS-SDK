@@ -30,8 +30,6 @@ import OneSignalCore
 import OneSignalOSCore
 @testable import OneSignalUser
 
-/// Covers when the app is asked for a replacement token. Parking of the models themselves is
-/// `OSIdentityModelRepoTests`.
 private final class RecordingListener: NSObject, OSUserJwtInvalidatedListener {
     private(set) var told: [String] = []
     var onTold: ((String) -> Void)?
@@ -42,6 +40,8 @@ private final class RecordingListener: NSObject, OSUserJwtInvalidatedListener {
     }
 }
 
+/// Covers when the app is asked for a replacement token. Parking of the models themselves is
+/// `OSIdentityModelRepoTests`.
 final class OSUserJwtRepoTests: XCTestCase {
     private var identityModelRepo: OSIdentityModelRepo!
     private var repo: OSUserJwtRepo!

@@ -189,10 +189,6 @@ public class OneSignalUserManagerImpl: NSObject, OneSignalUserManager {
         return userStateChangesObserver
     }
 
-    // The app's JWT listeners. Built in `init` rather than lazily: the ask path reaches them from the
-    // executor queues while the app registers from its own thread, and a lazy getter with no lock could
-    // build two and discard the one holding the app's listener.
-
     // Model Stores
     let identityModelStore = OSModelStore<OSIdentityModel>(changeSubscription: OSEventProducer(), storeKey: OS_IDENTITY_MODEL_STORE_KEY).registerAsUserObserver()
     let propertiesModelStore = OSModelStore<OSPropertiesModel>(changeSubscription: OSEventProducer(), storeKey: OS_PROPERTIES_MODEL_STORE_KEY).registerAsUserObserver()
