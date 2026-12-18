@@ -186,7 +186,7 @@ class OSLiveActivitiesExecutor: OSPushSubscriptionObserver {
             self.startTokens.markAllUnsuccessful()
             self.updateTokens.markAllUnsuccessful()
 
-            self.pollPendingRequests()
+            self.executeDueRequests()
         }
     }
 
@@ -285,6 +285,10 @@ class OSLiveActivitiesExecutor: OSPushSubscriptionObserver {
         }
     }
 
+    private func sentWithOldSubscription(_ cache: RequestCache, _ subscriptionId: String?) -> Bool {
+        return (cache === startTokens || cache === updateTokens) && OneSignalIdentifiers.subscriptionId != subscriptionId
+    }
+
     private func caches(_ block: (RequestCache) -> Void) {
         block(self.startTokens)
         block(self.updateTokens)
@@ -310,6 +314,8 @@ class OSLiveActivitiesExecutor: OSPushSubscriptionObserver {
             return
         }
 
+        // Read before the request is built, so a change during the build is also caught when it completes.
+        let subscriptionId = OneSignalIdentifiers.subscriptionId
         if !request.prepareForExecution() {
             return
         }
@@ -325,7 +331,11 @@ class OSLiveActivitiesExecutor: OSPushSubscriptionObserver {
             OneSignalLog.onesignalLog(.LL_VERBOSE, message: "OneSignal.LiveActivities request succeeded: \(request)")
             self.requestDispatch.async {
                 self.requestsInFlight.remove(requestId)
-                cache.markSuccessful(request)
+                if self.sentWithOldSubscription(cache, subscriptionId) {
+                    self.executeDueRequests()
+                } else {
+                    cache.markSuccessful(request)
+                }
                 OSBackgroundTaskManager.endBackgroundTask(backgroundTaskIdentifier)
             }
         } onFailure: { error in
@@ -335,6 +345,8 @@ class OSLiveActivitiesExecutor: OSPushSubscriptionObserver {
                 self.requestsInFlight.remove(requestId)
                 if OSNetworkingUtils.getResponseStatusType(error.code) == .retryable {
                     self.retryLater(cache, request: request, error: error)
+                } else if self.sentWithOldSubscription(cache, subscriptionId) {
+                    self.executeDueRequests()
                 } else {
                     // Failed, no retry. Remove the key from the cache entirely so we don't try again.
                     cache.remove(request)

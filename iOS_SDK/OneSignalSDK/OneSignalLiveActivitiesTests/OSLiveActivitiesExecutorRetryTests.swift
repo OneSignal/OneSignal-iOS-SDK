@@ -220,7 +220,7 @@ extension OSLiveActivitiesExecutorTests {
         let receipt = OSRequestLiveActivityReceiveReceipts(key: "my-notification-id", activityType: "my-activity-type", activityId: "my-activity-id")
         mockClient.setMockResponseForRequest(request: String(describing: updateToken), response: [String: Any]())
         mockClient.setMockResponseForRequest(request: String(describing: receipt), response: [String: Any]())
-        let executor = OSLiveActivitiesExecutor(requestDispatch: mockDispatchQueue, pollIntervalSeconds: 0, retryBackoff: backoffWithFixedClock())
+        let executor = OSLiveActivitiesExecutor(requestDispatch: mockDispatchQueue, retryBackoff: backoffWithFixedClock())
         executor.append(updateToken)
         executor.append(receipt)
         OneSignalCoreMocks.waitUntil("The first requests did not succeed") {
@@ -244,6 +244,40 @@ extension OSLiveActivitiesExecutorTests {
         OneSignalCoreMocks.waitUntil("The update token was not marked successful again") {
             updateToken.requestSuccessful
         }
+    }
+
+    /// The update token succeeds and the start token fails with a 404, so both ways a send can end are covered.
+    func testTokensSentForAnOldSubscriptionAreSentAgainWithTheNewOne() throws {
+        /* Setup */
+        let mockClient = setUpSubscribedUser()
+        mockClient.holdResponses = true
+        let mockDispatchQueue = MockDispatchQueue()
+        let updateToken = OSRequestSetUpdateToken(key: "my-activity-id", token: "my-token")
+        let startToken = OSRequestSetStartToken(key: "my-activity-type", token: "my-token")
+        mockClient.setMockResponseForRequest(request: String(describing: updateToken), response: [String: Any]())
+        mockClient.setMockFailureResponseForRequest(request: String(describing: startToken), error: failure(404))
+        let executor = OSLiveActivitiesExecutor(requestDispatch: mockDispatchQueue, retryBackoff: backoffWithFixedClock())
+        executor.append(updateToken)
+        executor.append(startToken)
+        drain(mockDispatchQueue)
+
+        /* When */
+        OneSignalUserDefaults.initShared().saveString(forKey: OSUD_PUSH_SUBSCRIPTION_ID, withValue: "my-new-subscription-id")
+        let previous = OSPushSubscriptionState(id: "my-subscription-id", token: "push-token", optedIn: true)
+        let current = OSPushSubscriptionState(id: "my-new-subscription-id", token: "push-token", optedIn: true)
+        executor.onPushSubscriptionDidChange(state: OSPushSubscriptionChangedState(current: current, previous: previous))
+        drain(mockDispatchQueue)
+        mockClient.releaseHeldResponses()
+
+        /* Then */
+        OneSignalCoreMocks.waitUntil("The tokens were not sent again") {
+            mockClient.executedRequests.filter { $0 === updateToken || $0 === startToken }.count == 4
+        }
+        OneSignalCoreMocks.waitUntil("The update token was not marked successful") {
+            updateToken.requestSuccessful
+        }
+        XCTAssertEqual(updateToken.parameters?["subscription_id"] as? String, "my-new-subscription-id")
+        XCTAssertTrue(startToken.path.hasSuffix("/subscriptions/my-new-subscription-id"))
     }
 
     func testEachRequestEndsItsBackgroundTask() throws {
