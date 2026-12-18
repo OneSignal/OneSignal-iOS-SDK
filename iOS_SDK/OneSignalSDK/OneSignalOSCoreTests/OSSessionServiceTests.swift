@@ -734,6 +734,16 @@ extension OSSessionServiceTests {
         service.onUnfocus()
     }
 
+    func testAClockSetBackMidSessionEndsNoEarlierThanStartPlusDuration() {
+        let service = makeService()
+        let first = service.startNewSession(userProvider: user).started
+        visit(service, duration: 120, unfocusAt: first.startTime - 3_600 + 120)
+
+        let ended = service.startNewSession(userProvider: user).ended
+
+        XCTAssertEqual(ended?.endTime, first.startTime + 120)
+    }
+
     func testFirstSessionEndsNothing() {
         XCTAssertNil(makeService().startNewSession(userProvider: user).ended)
     }
