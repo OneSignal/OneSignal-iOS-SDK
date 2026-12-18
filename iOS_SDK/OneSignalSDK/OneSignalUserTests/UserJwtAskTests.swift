@@ -84,7 +84,7 @@ final class UserJwtAskTests: XCTestCase {
         OneSignalLog.debug().__add(log)
         defer { OneSignalLog.debug().__remove(log) }
 
-        OSUserJwtInvalidatedListeners().notify(externalId: userA_EUID)
+        OSUserJwtRepo(identityModelRepo: OSIdentityModelRepo()).askForToken(externalId: userA_EUID)
 
         let warnings = log.entries(at: .LL_WARN, mentioning: userA_EUID)
         XCTAssertTrue(warnings.isEmpty, "\(warnings)")
@@ -97,12 +97,12 @@ final class UserJwtAskTests: XCTestCase {
         let log = LogCapture()
         OneSignalLog.debug().__add(log)
         defer { OneSignalLog.debug().__remove(log) }
-        let listeners = OSUserJwtInvalidatedListeners()
+        let repo = OSUserJwtRepo(identityModelRepo: OSIdentityModelRepo())
         autoreleasepool {
-            listeners.add(MockUserJwtInvalidatedListener())
+            repo.addListener(MockUserJwtInvalidatedListener())
         }
 
-        listeners.notify(externalId: userA_EUID)
+        repo.askForToken(externalId: userA_EUID)
 
         let warnings = log.entries(at: .LL_WARN, mentioning: userA_EUID)
         XCTAssertEqual(warnings.count, 1, "\(warnings)")
@@ -115,10 +115,10 @@ final class UserJwtAskTests: XCTestCase {
         OneSignalLog.debug().__add(log)
         defer { OneSignalLog.debug().__remove(log) }
         let listener = MockUserJwtInvalidatedListener()
-        let listeners = OSUserJwtInvalidatedListeners()
-        listeners.add(listener)
+        let repo = OSUserJwtRepo(identityModelRepo: OSIdentityModelRepo())
+        repo.addListener(listener)
 
-        listeners.notify(externalId: userA_EUID)
+        repo.askForToken(externalId: userA_EUID)
 
         OneSignalCoreMocks.waitUntil("The listener was not told") { listener.invalidatedExternalIds == [userA_EUID] }
         let warnings = log.entries(at: .LL_WARN, mentioning: userA_EUID)

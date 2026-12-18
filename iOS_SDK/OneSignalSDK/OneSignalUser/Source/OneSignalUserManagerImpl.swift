@@ -192,7 +192,6 @@ public class OneSignalUserManagerImpl: NSObject, OneSignalUserManager {
     // The app's JWT listeners. Built in `init` rather than lazily: the ask path reaches them from the
     // executor queues while the app registers from its own thread, and a lazy getter with no lock could
     // build two and discard the one holding the app's listener.
-    let userJwtInvalidatedListeners: OSUserJwtInvalidatedListeners
 
     // Model Stores
     let identityModelStore = OSModelStore<OSIdentityModel>(changeSubscription: OSEventProducer(), storeKey: OS_IDENTITY_MODEL_STORE_KEY).registerAsUserObserver()
@@ -224,13 +223,8 @@ public class OneSignalUserManagerImpl: NSObject, OneSignalUserManager {
     private override init() {
         let identityVerificationService = OSIdentityVerificationService(featureManager: featureManager, jwtConfig: jwtConfig)
         let operationRepo = OSOperationRepo(identityVerificationService: identityVerificationService)
-        let userJwtInvalidatedListeners = OSUserJwtInvalidatedListeners()
-        // Captures the listeners, not self, so the closure is safe to build before init completes.
-        let userJwtRepo = OSUserJwtRepo(identityModelRepo: identityModelRepo) { externalId in
-            userJwtInvalidatedListeners.notify(externalId: externalId)
-        }
+        let userJwtRepo = OSUserJwtRepo(identityModelRepo: identityModelRepo)
         self.identityVerificationService = identityVerificationService
-        self.userJwtInvalidatedListeners = userJwtInvalidatedListeners
         self.userJwtRepo = userJwtRepo
         self.requestAuth = OSRequestAuth(identityVerificationService: identityVerificationService, jwt: userJwtRepo)
         self.operationRepo = operationRepo

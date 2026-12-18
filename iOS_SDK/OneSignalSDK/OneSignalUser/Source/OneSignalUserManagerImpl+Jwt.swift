@@ -29,54 +29,6 @@ import OneSignalCore
 import OneSignalOSCore
 
 /**
- The app's JWT listeners, and whether one was ever added. An ask nobody hears is replayed when a listener
- is added, so before the first registration it is the cold-start order and logs at debug; after one, the
- app has let its listener go (they are held weakly) and only the warning tells it.
- */
-final class OSUserJwtInvalidatedListeners {
-    private let observer = OSObservable<OSUserJwtInvalidatedListener, OSUserJwtInvalidatedEvent>(
-        change: #selector(OSUserJwtInvalidatedListener.onUserJwtInvalidated(event:))
-    )
-    private let lock = NSLock()
-    private var everRegistered = false
-    // Mirrors the observer's membership, which OSObservable does not expose.
-    private let registered = NSHashTable<AnyObject>.weakObjects()
-
-    func add(_ listener: OSUserJwtInvalidatedListener) {
-        // Observer first, so an ask that lands between the two is heard rather than logged as a lost listener.
-        observer.addObserver(listener)
-        lock.withLock {
-            registered.add(listener)
-            everRegistered = true
-        }
-    }
-
-    func remove(_ listener: OSUserJwtInvalidatedListener) {
-        observer.removeObserver(listener)
-        lock.withLock { registered.remove(listener) }
-    }
-
-    func contains(_ listener: OSUserJwtInvalidatedListener) -> Bool {
-        return lock.withLock { registered.contains(listener) }
-    }
-
-    func notify(externalId: String) {
-        // Read first: a listener added during delivery is told by the replay, not by this warning.
-        let hadListener = lock.withLock { everRegistered }
-        if observer.notifyChange(OSUserJwtInvalidatedEvent(externalId: externalId)) {
-            return
-        }
-        let unheard = "asked for a JWT for externalId \(externalId)"
-        let replayed = "the ask is replayed when a listener is added"
-        if hadListener {
-            OneSignalLog.onesignalLog(.LL_WARN, message: "\(unheard) but the OSUserJwtInvalidatedListener registered earlier is gone; \(replayed)")
-        } else {
-            OneSignalLog.onesignalLog(.LL_DEBUG, message: "\(unheard) before any OSUserJwtInvalidatedListener was registered; \(replayed)")
-        }
-    }
-}
-
-/**
  The Identity Verification surface the app talks to: it hands the SDK a token for a user, and the SDK
  tells it when that token stopped being accepted.
  */
@@ -132,30 +84,12 @@ extension OneSignalUserManagerImpl {
      */
     @objc
     public func addUserJwtInvalidatedListener(_ listener: OSUserJwtInvalidatedListener) {
-        self.userJwtInvalidatedListeners.add(listener)
-        let pending = userJwtRepo.pendingTokenAskNumbers()
-        guard !pending.isEmpty else {
-            return
-        }
-        // Same queue as OSObservable. Skip a listener removed before delivery, and any ask answered in
-        // between: a re-ask carries a new number and reaches this listener through the observer instead.
-        DispatchQueue.main.async { [weak self, weak listener] in
-            guard let self, let listener, self.userJwtInvalidatedListeners.contains(listener) else {
-                return
-            }
-            let stillPending = self.userJwtRepo.pendingTokenAskNumbers()
-            for (externalId, askNumber) in pending where stillPending[externalId] == askNumber {
-                guard self.userJwtInvalidatedListeners.contains(listener) else {
-                    return
-                }
-                listener.onUserJwtInvalidated(event: OSUserJwtInvalidatedEvent(externalId: externalId))
-            }
-        }
+        userJwtRepo.addListener(listener)
     }
 
     @objc
     public func removeUserJwtInvalidatedListener(_ listener: OSUserJwtInvalidatedListener) {
-        self.userJwtInvalidatedListeners.remove(listener)
+        userJwtRepo.removeListener(listener)
     }
 
     @objc

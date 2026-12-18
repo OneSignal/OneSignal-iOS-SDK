@@ -32,18 +32,46 @@ import OneSignalOSCore
 
 /// Covers when the app is asked for a replacement token. Parking of the models themselves is
 /// `OSIdentityModelRepoTests`.
+private final class RecordingListener: NSObject, OSUserJwtInvalidatedListener {
+    private(set) var told: [String] = []
+    var onTold: ((String) -> Void)?
+
+    func onUserJwtInvalidated(event: OSUserJwtInvalidatedEvent) {
+        told.append(event.externalId)
+        onTold?(event.externalId)
+    }
+}
+
 final class OSUserJwtRepoTests: XCTestCase {
     private var identityModelRepo: OSIdentityModelRepo!
     private var repo: OSUserJwtRepo!
-    private var asked: [String] = []
+    private var listener: RecordingListener!
+    /// Deliveries the repo has dispatched and not yet run.
+    private var queued: [() -> Void] = []
+    private var deferDeliveries = false
+
+    private var asked: [String] { listener.told }
 
     override func setUp() {
         super.setUp()
         identityModelRepo = OSIdentityModelRepo()
-        asked = []
-        repo = OSUserJwtRepo(identityModelRepo: identityModelRepo) { [weak self] externalId in
-            self?.asked.append(externalId)
+        queued = []
+        deferDeliveries = false
+        repo = OSUserJwtRepo(identityModelRepo: identityModelRepo) { [weak self] delivery in
+            guard let self, self.deferDeliveries else {
+                delivery()
+                return
+            }
+            self.queued.append(delivery)
         }
+        listener = RecordingListener()
+        repo.addListener(listener)
+    }
+
+    private func runQueuedDeliveries() {
+        let deliveries = queued
+        queued = []
+        deliveries.forEach { $0() }
     }
 
     @discardableResult
@@ -204,5 +232,76 @@ final class OSUserJwtRepoTests: XCTestCase {
         _ = repo.invalidateJwt(externalId: "user-b", rejectedToken: "token-b")
 
         XCTAssertEqual(asked, ["user-a", "user-b"])
+    }
+
+    // MARK: - listeners
+
+    /// A listener added before the replay runs is removed again: it must hear nothing.
+    func testAListenerRemovedBeforeItsReplayRunsIsNotTold() {
+        repo.askForToken(externalId: "user-a")
+        let late = RecordingListener()
+        deferDeliveries = true
+
+        repo.addListener(late)
+        repo.removeListener(late)
+        runQueuedDeliveries()
+
+        XCTAssertTrue(late.told.isEmpty)
+    }
+
+    /// A live ask to a listener removed before the delivery runs is skipped too.
+    func testAListenerRemovedBeforeALiveAskRunsIsNotTold() {
+        deferDeliveries = true
+
+        repo.askForToken(externalId: "user-a")
+        repo.removeListener(listener)
+        runQueuedDeliveries()
+
+        XCTAssertTrue(asked.isEmpty)
+    }
+
+    /// The re-ask reaches the listener by its own delivery, so the replay of the old ask must stay quiet.
+    func testAnAskAnsweredAndAskedAgainBeforeTheReplayRunsIsDeliveredOnce() {
+        addModel(externalId: "user-a", token: nil)
+        repo.askForToken(externalId: "user-a")
+        let late = RecordingListener()
+        deferDeliveries = true
+
+        repo.addListener(late)
+        repo.updateJwt(externalId: "user-a", token: "token-b")
+        repo.invalidateJwt(externalId: "user-a", rejectedToken: "token-b")
+        runQueuedDeliveries()
+
+        XCTAssertEqual(late.told, ["user-a"])
+    }
+
+    /// Each ask is checked just before it is delivered, so one a callback answered is not delivered after it.
+    func testAnAskAnsweredByAnEarlierCallbackInTheReplayIsSkipped() {
+        addModel(externalId: "user-a", token: nil)
+        addModel(externalId: "user-b", token: nil)
+        repo.askForToken(externalId: "user-a")
+        repo.askForToken(externalId: "user-b")
+        let late = RecordingListener()
+        late.onTold = { [unowned self] _ in
+            self.repo.updateJwt(externalId: "user-b", token: "token-b")
+        }
+
+        repo.addListener(late)
+
+        XCTAssertEqual(late.told, ["user-a"])
+    }
+
+    /// A listener that removes itself while several asks are replayed hears only the first.
+    func testAListenerThatRemovesItselfMidReplayHearsNoMore() {
+        repo.askForToken(externalId: "user-a")
+        repo.askForToken(externalId: "user-b")
+        let late = RecordingListener()
+        late.onTold = { [unowned self, unowned late] _ in
+            self.repo.removeListener(late)
+        }
+
+        repo.addListener(late)
+
+        XCTAssertEqual(late.told, ["user-a"])
     }
 }
