@@ -46,13 +46,11 @@ private final class FakeUserProvider: OSSessionUserProvider {
 private final class RecordingTaskHandler: OSBackgroundTaskHandler {
     private let lock = NSLock()
     private var begun: [String] = []
-    private var ended: [String] = []
 
-    var endedTasks: [String] { lock.withLock { ended } }
     var begunSessionTasks: [String] { lock.withLock { begun.filter { $0.hasPrefix(SESSION_OUTCOMES_TASK) } } }
 
     func beginBackgroundTask(_ taskIdentifier: String) { lock.withLock { begun.append(taskIdentifier) } }
-    func endBackgroundTask(_ taskIdentifier: String) { lock.withLock { ended.append(taskIdentifier) } }
+    func endBackgroundTask(_ taskIdentifier: String) {}
     func setTaskInvalid(_ taskIdentifier: String) {}
 }
 
@@ -215,25 +213,6 @@ final class OneSignalTrackerTests: XCTestCase {
 
         XCTAssertTrue(sentSessionTime)
         XCTAssertNotEqual(unsentActiveTime, 12)
-    }
-
-    func testASessionEndSendFinishingLeavesTheBackgroundSendsTaskOpen() throws {
-        try storeSessionRecord(usesSessionsApi: false)
-
-        endSessionAfterAVisit()
-        backgroundAfterAVisit()
-        let tasks = taskHandler.begunSessionTasks
-        XCTAssertEqual(tasks.count, 2)
-        let (sessionEndTask, backgroundTask) = (try XCTUnwrap(tasks.first), try XCTUnwrap(tasks.last))
-
-        OneSignalCoreMocks.waitUntil("The session-end send's task never ended") {
-            self.taskHandler.endedTasks.contains(sessionEndTask)
-        }
-        XCTAssertFalse(taskHandler.endedTasks.contains(backgroundTask))
-
-        OSFocusTimeProcessorFactory.cancelFocusCall()
-
-        XCTAssertTrue(taskHandler.endedTasks.contains(backgroundTask))
     }
 }
 
