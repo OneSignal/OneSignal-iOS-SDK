@@ -90,16 +90,20 @@ static id<OSPrivacyConsentStateProvider> _stateProvider;
     if ([[bundle objectForInfoDictionaryKey:ONESIGNAL_REQUIRE_PRIVACY_CONSENT] boolValue])
         return YES;
 
+#if TARGET_OS_MACCATALYST
+    // macOS returns a container for any group name, so the App Group check below cannot work here.
+    return NO;
+#else
     NSURL *url = bundle.bundleURL;
     if (![url.pathExtension isEqualToString:@"appex"])
         return NO;
     // Without an App Group the extension can never read a grant, so consent would always be missing.
     if (![NSFileManager.defaultManager containerURLForSecurityApplicationGroupIdentifier:OneSignalUserDefaults.appGroupName])
         return NO;
-    // The extension sits at a different depth on Mac Catalyst, so walk up to the app.
     while (url.pathComponents.count > 1 && ![url.pathExtension isEqualToString:@"app"])
         url = url.URLByDeletingLastPathComponent;
     return [[[NSBundle bundleWithURL:url] objectForInfoDictionaryKey:ONESIGNAL_REQUIRE_PRIVACY_CONSENT] boolValue];
+#endif
 }
 
 /// nil when shared UserDefaults holds no value, which is also what it returns before first unlock.
