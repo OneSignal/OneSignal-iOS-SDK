@@ -51,23 +51,36 @@ protocol OSUserJwtProviding: AnyObject {
     func invalidateJwt(externalId: String, rejectedToken: String) -> Bool
 }
 
+/**
+ Holds the asks for a token and the app's listeners for them under one lock, so that registering a listener
+ and making an ask are each atomic with respect to the other: a listener is told about an ask exactly once,
+ by that ask's delivery or by its own replay.
+ */
 final class OSUserJwtRepo: OSUserJwtProviding {
+    typealias Delivery = (@escaping () -> Void) -> Void
+
     private let identityModelRepo: OSIdentityModelRepo
-    private let notifyInvalidated: (String) -> Void
+    private let dispatchDelivery: Delivery
 
     let lock = NSLock()
     /**
-     External IDs the app has already been asked to re-sign.
+     External IDs the app has already been asked to re-sign, each with the number of its ask. A delivery
+     made after the ask was answered, or answered and asked again, finds a different number and is dropped.
 
      In memory only. A model decoded at launch can already hold the invalid sentinel, leaving nothing
      to transition, so a fresh session has to be able to ask again — otherwise an app that was asked
      in a previous run is never told it still owes a token.
      */
-    var askedForToken: Set<String> = []
+    var askedForToken: [String: Int] = [:]
+    private var lastAskNumber = 0
+    /// Held weakly, like the SDK's other observers, so the app has to keep its own reference.
+    private let listeners = NSHashTable<AnyObject>.weakObjects()
+    private var everRegisteredListener = false
 
-    init(identityModelRepo: OSIdentityModelRepo, notifyInvalidated: @escaping (String) -> Void) {
+    /// Deliveries run on the main queue by default, where apps expect to update UI from a callback.
+    init(identityModelRepo: OSIdentityModelRepo, dispatchDelivery: @escaping Delivery = { DispatchQueue.main.async(execute: $0) }) {
         self.identityModelRepo = identityModelRepo
-        self.notifyInvalidated = notifyInvalidated
+        self.dispatchDelivery = dispatchDelivery
     }
 
     func validJwt(externalId: String) -> String? {
@@ -92,22 +105,95 @@ final class OSUserJwtRepo: OSUserJwtProviding {
         guard identityModelRepo.updateJwtToken(externalId: externalId, token: token) else {
             return false
         }
-        lock.withLock { _ = askedForToken.remove(externalId) }
+        lock.withLock { _ = askedForToken.removeValue(forKey: externalId) }
         return true
     }
 
     @discardableResult
     func askForToken(externalId: String) -> Bool {
-        guard lock.withLock({ askedForToken.insert(externalId).inserted }) else {
+        var hadListener = false
+        let ask = lock.withLock { () -> (number: Int, listeners: [OSUserJwtInvalidatedListener])? in
+            guard askedForToken[externalId] == nil else {
+                return nil
+            }
+            lastAskNumber += 1
+            askedForToken[externalId] = lastAskNumber
+            hadListener = everRegisteredListener
+            return (lastAskNumber, currentListeners())
+        }
+        guard let ask else {
             return false
         }
-        notifyInvalidated(externalId)
+        guard !ask.listeners.isEmpty else {
+            logUnheardAsk(externalId: externalId, hadListener: hadListener)
+            return true
+        }
+        dispatchDelivery { [weak self] in
+            for listener in ask.listeners {
+                self?.deliverAsk(number: ask.number, externalId: externalId, to: listener)
+            }
+        }
         return true
+    }
+
+    /// Registers `listener` and replays to it every ask still unanswered. Adding one already registered keeps
+    /// a single registration and replays again.
+    func addListener(_ listener: OSUserJwtInvalidatedListener) {
+        let pending = lock.withLock { () -> [(externalId: String, number: Int)] in
+            listeners.add(listener)
+            everRegisteredListener = true
+            return askedForToken.sorted { $0.value < $1.value }.map { ($0.key, $0.value) }
+        }
+        guard !pending.isEmpty else {
+            return
+        }
+        dispatchDelivery { [weak self, weak listener] in
+            guard let listener else {
+                return
+            }
+            for ask in pending {
+                self?.deliverAsk(number: ask.number, externalId: ask.externalId, to: listener)
+            }
+        }
+    }
+
+    func removeListener(_ listener: OSUserJwtInvalidatedListener) {
+        lock.withLock { listeners.remove(listener) }
+    }
+
+    /// Caller must hold `lock`.
+    private func currentListeners() -> [OSUserJwtInvalidatedListener] {
+        return listeners.allObjects.compactMap { $0 as? OSUserJwtInvalidatedListener }
+    }
+
+    /// Skips an ask answered or replaced since it was made, and a listener removed since.
+    private func deliverAsk(number: Int, externalId: String, to listener: OSUserJwtInvalidatedListener) {
+        let stillWanted = lock.withLock {
+            askedForToken[externalId] == number && listeners.contains(listener)
+        }
+        guard stillWanted else {
+            return
+        }
+        listener.onUserJwtInvalidated(event: OSUserJwtInvalidatedEvent(externalId: externalId))
+    }
+
+    /**
+     An ask nobody hears is replayed when a listener is added, so before the first registration it is the
+     cold-start order and logs at debug; after one, the app has let its listener go and only the warning tells it.
+     */
+    private func logUnheardAsk(externalId: String, hadListener: Bool) {
+        let unheard = "asked for a JWT for externalId \(externalId)"
+        let replayed = "the ask is replayed when a listener is added"
+        if hadListener {
+            OneSignalLog.onesignalLog(.LL_WARN, message: "\(unheard) but the OSUserJwtInvalidatedListener registered earlier is gone; \(replayed)")
+        } else {
+            OneSignalLog.onesignalLog(.LL_DEBUG, message: "\(unheard) before any OSUserJwtInvalidatedListener was registered; \(replayed)")
+        }
     }
 
     /// External IDs asked and not yet answered. A stored token or a `login` as that user clears the entry.
     func pendingTokenAsks() -> [String] {
-        return lock.withLock { Array(askedForToken) }
+        return lock.withLock { Array(askedForToken.keys) }
     }
 
     /**
@@ -116,7 +202,7 @@ final class OSUserJwtRepo: OSUserJwtProviding {
      before a logout silenced every later token-less login as the same user for the rest of the session.
      */
     func clearAsk(externalId: String) {
-        lock.withLock { _ = askedForToken.remove(externalId) }
+        lock.withLock { _ = askedForToken.removeValue(forKey: externalId) }
     }
 
     @discardableResult
