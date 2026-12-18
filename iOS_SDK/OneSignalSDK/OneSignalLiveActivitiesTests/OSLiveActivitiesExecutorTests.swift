@@ -49,7 +49,7 @@ final class OSLiveActivitiesExecutorTests: XCTestCase {
 
     override func tearDownWithError() throws { }
 
-    private func setUpSubscribedUser() -> MockOneSignalClient {
+    func setUpSubscribedUser() -> MockOneSignalClient {
         let mockClient = MockOneSignalClient()
         mockClient.executeInstantaneously = true
         OneSignalCoreImpl.setSharedClient(mockClient)

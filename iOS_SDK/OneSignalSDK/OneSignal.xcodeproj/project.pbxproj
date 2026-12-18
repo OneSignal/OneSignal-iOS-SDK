@@ -318,6 +318,7 @@
 		4710EA5A2B8FD18800435356 /* OneSignalOSCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3C115161289A259500565C41 /* OneSignalOSCore.framework */; };
 		47278E472BD92B4B00562820 /* DefaultLiveActivityAttributesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47278E462BD92B4B00562820 /* DefaultLiveActivityAttributesTests.swift */; };
 		4735424D2B8F93340016DB4C /* OSLiveActivitiesExecutorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4735424C2B8F93340016DB4C /* OSLiveActivitiesExecutorTests.swift */; };
+		1CBD7475C40CC52DEA2EDF8A /* OSLiveActivitiesExecutorRetryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EEE68263BC5D6A04296A739 /* OSLiveActivitiesExecutorRetryTests.swift */; };
 		473542552B8F93760016DB4C /* OneSignalCoreMocks.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3CC0639A2B6D7A8C002BB07F /* OneSignalCoreMocks.framework */; };
 		473542562B8F93760016DB4C /* OneSignalCoreMocks.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 3CC0639A2B6D7A8C002BB07F /* OneSignalCoreMocks.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		473542592B8F93760016DB4C /* OneSignalLiveActivities.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 475F471E2B8E398D00EC05B3 /* OneSignalLiveActivities.framework */; };
@@ -1641,6 +1642,7 @@
 		47278E462BD92B4B00562820 /* DefaultLiveActivityAttributesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DefaultLiveActivityAttributesTests.swift; sourceTree = "<group>"; };
 		4735424A2B8F93330016DB4C /* OneSignalLiveActivitiesTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OneSignalLiveActivitiesTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		4735424C2B8F93340016DB4C /* OSLiveActivitiesExecutorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OSLiveActivitiesExecutorTests.swift; sourceTree = "<group>"; };
+		2EEE68263BC5D6A04296A739 /* OSLiveActivitiesExecutorRetryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OSLiveActivitiesExecutorRetryTests.swift; sourceTree = "<group>"; };
 		4746E2A62B86B64100D6324C /* LiveActivitiesSwiftTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivitiesSwiftTests.swift; sourceTree = "<group>"; };
 		4746E2AA2B8775C400D6324C /* LiveActivitiesObjcTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = LiveActivitiesObjcTests.m; sourceTree = "<group>"; };
 		53075307A11C000000000A01 /* OneSignalAttachmentHandlerTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = OneSignalAttachmentHandlerTests.m; sourceTree = "<group>"; };
@@ -2781,6 +2783,7 @@
 			isa = PBXGroup;
 			children = (
 				4735424C2B8F93340016DB4C /* OSLiveActivitiesExecutorTests.swift */,
+				2EEE68263BC5D6A04296A739 /* OSLiveActivitiesExecutorRetryTests.swift */,
 				3C64C3312F1066D700693230 /* LiveActivitiesManagerTests.swift */,
 				47278E462BD92B4B00562820 /* DefaultLiveActivityAttributesTests.swift */,
 			);
@@ -4920,6 +4923,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				4735424D2B8F93340016DB4C /* OSLiveActivitiesExecutorTests.swift in Sources */,
+				1CBD7475C40CC52DEA2EDF8A /* OSLiveActivitiesExecutorRetryTests.swift in Sources */,
 				3C64C3322F1066D700693230 /* LiveActivitiesManagerTests.swift in Sources */,
 				47278E472BD92B4B00562820 /* DefaultLiveActivityAttributesTests.swift in Sources */,
 			);
