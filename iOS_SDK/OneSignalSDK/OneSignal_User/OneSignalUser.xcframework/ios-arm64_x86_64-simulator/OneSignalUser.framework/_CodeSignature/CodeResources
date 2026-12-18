@@ -14,11 +14,11 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		FdXmPxASkptG5XwcHYqCQg2jjyY=
+		V5DPKlyojmaaInHEr4fIB00FjHs=
 		</data>
 		<key>Modules/OneSignalUser.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
-		48W9y4Jm3foPg4Uz2jtJhL/d+C0=
+		hkKP7k4f7Gy8kzrmv5TgNsDsp4k=
 		</data>
 		<key>Modules/OneSignalUser.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
@@ -34,7 +34,7 @@
 		</data>
 		<key>Modules/OneSignalUser.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<data>
-		48W9y4Jm3foPg4Uz2jtJhL/d+C0=
+		hkKP7k4f7Gy8kzrmv5TgNsDsp4k=
 		</data>
 		<key>Modules/OneSignalUser.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
@@ -77,7 +77,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			cDWuqOctKt1q5oTdoJE0F40zQbNoFeqRgQrELl4L/Ms=
+			0O9xkj/gWsdOPgrShLjW8AETdKziyHxQJV3xsDPUYIc=
 			</data>
 		</dict>
 		<key>Modules/OneSignalUser.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
@@ -105,7 +105,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			cDWuqOctKt1q5oTdoJE0F40zQbNoFeqRgQrELl4L/Ms=
+			0O9xkj/gWsdOPgrShLjW8AETdKziyHxQJV3xsDPUYIc=
 			</data>
 		</dict>
 		<key>Modules/OneSignalUser.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>

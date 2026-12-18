@@ -2393,6 +2393,52 @@
           },
           {
             "kind": "Function",
+            "name": "onFocus",
+            "printedName": "onFocus()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OneSignalLiveActivities@objc(cs)OneSignalLiveActivitiesManagerImpl(cm)onFocus",
+            "mangledName": "$s23OneSignalLiveActivities0abcD11ManagerImplC7onFocusyyFZ",
+            "moduleName": "OneSignalLiveActivities",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "onUnfocus",
+            "printedName": "onUnfocus()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OneSignalLiveActivities@objc(cs)OneSignalLiveActivitiesManagerImpl(cm)onUnfocus",
+            "mangledName": "$s23OneSignalLiveActivities0abcD11ManagerImplC9onUnfocusyyFZ",
+            "moduleName": "OneSignalLiveActivities",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
             "name": "enter",
             "printedName": "enter(_:withToken:)",
             "children": [
@@ -4802,8 +4848,15 @@
     },
     {
       "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalLiveActivities\/Source\/Executors\/OSLiveActivitiesExecutor.swift",
+      "kind": "BooleanLiteral",
+      "offset": 6682,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalLiveActivities\/Source\/Executors\/OSLiveActivitiesExecutor.swift",
       "kind": "IntegerLiteral",
-      "offset": 6392,
+      "offset": 6759,
       "length": 2,
       "value": "30"
     },

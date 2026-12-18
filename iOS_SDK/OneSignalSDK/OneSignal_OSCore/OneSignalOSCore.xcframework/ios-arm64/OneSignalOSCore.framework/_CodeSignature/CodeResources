@@ -6,7 +6,7 @@
 	<dict>
 		<key>Headers/OneSignalOSCore-Swift.h</key>
 		<data>
-		qGkGcHvhDMelzvhazwrsjswjL4g=
+		r8ubURBRMoJErXXOWXY2GwmfgO0=
 		</data>
 		<key>Headers/OneSignalOSCore.h</key>
 		<data>
@@ -14,23 +14,23 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		cZ4A/meoeFJFQqV1TRGOgEwPvKs=
+		0CfJRNv6NfW18Xyx+gpCXT2baZQ=
 		</data>
 		<key>Modules/OneSignalOSCore.swiftmodule/arm64-apple-ios.abi.json</key>
 		<data>
-		8D0N+jvfGzQMWXM/3kvL8aVRtEU=
+		uis9hrMBd+bC8bsoYVGW6R2wGKE=
 		</data>
 		<key>Modules/OneSignalOSCore.swiftmodule/arm64-apple-ios.private.swiftinterface</key>
 		<data>
-		MXBmZCK11Ocxcb19ci+hnhdi3MY=
+		A9WtmFF11e7l/ouH7xKEUafXvPs=
 		</data>
 		<key>Modules/OneSignalOSCore.swiftmodule/arm64-apple-ios.swiftdoc</key>
 		<data>
-		AGcoNtxP+bGqGAyrIPiPHPuWXFc=
+		tSTv/rkliiZsCXKaCkf1cxE6Szs=
 		</data>
 		<key>Modules/OneSignalOSCore.swiftmodule/arm64-apple-ios.swiftinterface</key>
 		<data>
-		OtTaciYONZ/FvMuTFQgAcEHvOMM=
+		+gtn4GZBS+FoStv3N40HRt7BBVA=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -47,7 +47,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			Ix0Nxp2MwD6/rPSWP8apq2fq7tPm9wi6RoLNeoYlhSg=
+			x+ZYlIQD5WjgXVUsEYzR/rKf8P2RNzMnssEUc05t1Bw=
 			</data>
 		</dict>
 		<key>Headers/OneSignalOSCore.h</key>
@@ -61,28 +61,28 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			F83ZH36KBgMQrVKASOBI13F4q8ksQVe9SkFJSyypmCQ=
+			9VWj8Dn/ljQP3DGMWDC5OcqbAAdB//hRVHXsTpu0oxw=
 			</data>
 		</dict>
 		<key>Modules/OneSignalOSCore.swiftmodule/arm64-apple-ios.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			MatzJ8iqNHDpc8wiUxB3ho5r3WmvG4qZ0RsZjGwAF74=
+			uCUMv18lgXFNUzAEnEafgCbIuFjlU6r/uCF03Wx8zx4=
 			</data>
 		</dict>
 		<key>Modules/OneSignalOSCore.swiftmodule/arm64-apple-ios.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			cyA2CrtJqfuhDe8eVCrDkDXXJ/8I24fYhireH+dyfbM=
+			eRhmNJw2x/YwbKXgT7eJLfQkSDA6g6mURjbt2Y2Ykfc=
 			</data>
 		</dict>
 		<key>Modules/OneSignalOSCore.swiftmodule/arm64-apple-ios.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ORFZE5t1w8lAtDD0R1LkeMKmEkFs76yhiKBxE3dcsJQ=
+			GUcWhCj7z28L5HhPSgmeG5y6dbe1mSXszbWtONP1dFw=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>

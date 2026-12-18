@@ -126,6 +126,8 @@ extension OneSignalOSCore.OSLiveActivities {
 @_inheritsConvenienceInitializers @objc(OneSignalLiveActivitiesManagerImpl) public class OneSignalLiveActivitiesManagerImpl : ObjectiveC.NSObject, OneSignalOSCore.OSLiveActivities {
   @objc public static func liveActivities() -> Swift.AnyClass
   @objc public static func start()
+  @objc public static func onFocus()
+  @objc public static func onUnfocus()
   @objc public static func enter(_ activityId: Swift.String, withToken: Swift.String)
   @objc public static func exit(_ activityId: Swift.String)
   @available(iOS 17.2, *)

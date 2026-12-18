@@ -6,7 +6,7 @@
 	<dict>
 		<key>Headers/OneSignalLiveActivities-Swift.h</key>
 		<data>
-		jsFynpISd0KLg7kiM5CMg+3qjR4=
+		PWul7UleQG8TUnNw83f9AkrDK0s=
 		</data>
 		<key>Headers/OneSignalLiveActivities.h</key>
 		<data>
@@ -14,15 +14,15 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		8irt/fG8vItbITHThICoFTzlgCc=
+		fD+81LgTrd4DiqjaHxSY6RYv9KE=
 		</data>
 		<key>Modules/OneSignalLiveActivities.swiftmodule/arm64-apple-ios.abi.json</key>
 		<data>
-		jFyLktWqN23OsX1R4BwaKVGIwzI=
+		C7OVCvsVFbPz3J/D3mWPROO1ldU=
 		</data>
 		<key>Modules/OneSignalLiveActivities.swiftmodule/arm64-apple-ios.private.swiftinterface</key>
 		<data>
-		8nDUy7cBjJ2+DDqE/lb9OyszDfM=
+		TwPB9d5Sb9sd9x2886v6V9Bp5xE=
 		</data>
 		<key>Modules/OneSignalLiveActivities.swiftmodule/arm64-apple-ios.swiftdoc</key>
 		<data>
@@ -30,7 +30,7 @@
 		</data>
 		<key>Modules/OneSignalLiveActivities.swiftmodule/arm64-apple-ios.swiftinterface</key>
 		<data>
-		8nDUy7cBjJ2+DDqE/lb9OyszDfM=
+		TwPB9d5Sb9sd9x2886v6V9Bp5xE=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -47,7 +47,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			qrvFosgnyXrmLBT8T9naeTVLxLomiRBetSlt4wjvWWg=
+			V3LrfySSWvv6EU6hUxByqgvihzu4pzq0AocJ6YRRmwU=
 			</data>
 		</dict>
 		<key>Headers/OneSignalLiveActivities.h</key>
@@ -61,14 +61,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			bsRcBdTGrftviuU07XQ4j4iG7X/kX6NWkE693oAzlJo=
+			jSgxQ9YLmK9As9mgE2YIiWWje3truE93qoUPW+t2bcc=
 			</data>
 		</dict>
 		<key>Modules/OneSignalLiveActivities.swiftmodule/arm64-apple-ios.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			zZTuNYqMl9k7IHxbQfG7JUCgmdlEkQYtzg8kKNouMPI=
+			MEZJauDC//qSUHoleJ4r+PiDx4wOIVNatqPlneMAWJE=
 			</data>
 		</dict>
 		<key>Modules/OneSignalLiveActivities.swiftmodule/arm64-apple-ios.swiftdoc</key>
@@ -82,7 +82,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			zZTuNYqMl9k7IHxbQfG7JUCgmdlEkQYtzg8kKNouMPI=
+			MEZJauDC//qSUHoleJ4r+PiDx4wOIVNatqPlneMAWJE=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>
