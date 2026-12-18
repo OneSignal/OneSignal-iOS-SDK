@@ -36,14 +36,23 @@ public class OSNewRecordsState {
     /**
      Params:
      - Key - a string ID such as onesignal ID or subscription ID
-     - Value - a Date timestamp of when the ID was created
+     - Value - monotonic seconds when the ID was created
      */
-    private var records: [String: Date] = [:]
+    private var records: [String: TimeInterval] = [:]
     private let lock = NSRecursiveLock()
-    /// Overridden by tests to move past the retry window.
-    var now: () -> Date = { Date() }
+    /// Monotonic, so a wall-clock change cannot hold or release a record early. Records only live in
+    /// memory, so a clock that restarts at boot is safe. Overridden by tests.
+    var now: () -> TimeInterval = { TimeInterval(clock_gettime_nsec_np(CLOCK_MONOTONIC)) / TimeInterval(NSEC_PER_SEC) }
 
-    public init() { }
+    private let postCreateDelay: TimeInterval
+
+    public init() {
+        postCreateDelay = TimeInterval(OP_REPO_POST_CREATE_DELAY_SECONDS)
+    }
+
+    init(postCreateDelay: TimeInterval) {
+        self.postCreateDelay = postCreateDelay
+    }
 
     /**
      Only add a new record with the current timestamp if overwriting is requested, or it is not already present
@@ -51,7 +60,7 @@ public class OSNewRecordsState {
     public func add(_ key: String, _ overwrite: Bool = false) {
         lock.withLock {
             if overwrite || records[key] == nil {
-                records[key] = Date()
+                records[key] = now()
             }
         }
     }
@@ -62,9 +71,7 @@ public class OSNewRecordsState {
                 return true
             }
 
-            let minimumTime = timeLastMovedOrCreated.addingTimeInterval(TimeInterval(OP_REPO_POST_CREATE_DELAY_SECONDS))
-
-            return now() >= minimumTime
+            return now() - timeLastMovedOrCreated >= postCreateDelay
         }
     }
 
@@ -74,7 +81,7 @@ public class OSNewRecordsState {
             guard let timeLastMovedOrCreated = records[key] else {
                 return false
             }
-            return now().timeIntervalSince(timeLastMovedOrCreated) <= TimeInterval(OP_REPO_POST_CREATE_RETRY_UP_TO_SECONDS)
+            return now() - timeLastMovedOrCreated <= TimeInterval(OP_REPO_POST_CREATE_RETRY_UP_TO_SECONDS)
         }
     }
 }

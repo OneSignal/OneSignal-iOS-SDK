@@ -129,9 +129,15 @@ public struct OSSessionRecord: Codable, Equatable {
     }
 
     /// Seconds since 1970. A session killed in the foreground never unfocused, so it ends at its
-    /// last focus or heartbeat, whichever is later.
+    /// last focus or heartbeat, whichever is later. Never before `startTime + reportedDuration`: the
+    /// wall-clock times can be earlier after the clock is set back mid-session.
     public var endTime: TimeInterval {
-        max(startTime, lastUnfocusTime ?? startTime, lastFocusTime ?? startTime, lastHeartbeatTime ?? startTime)
+        max(
+            startTime + reportedDuration,
+            lastUnfocusTime ?? startTime,
+            lastFocusTime ?? startTime,
+            lastHeartbeatTime ?? startTime
+        )
     }
 }
 

@@ -519,7 +519,8 @@ extension OSSessionOperationExecutorTests {
         createSucceeds(executor)
         flush(executor)
 
-        newRecordsState.now = { Date().addingTimeInterval(TimeInterval(OP_REPO_POST_CREATE_RETRY_UP_TO_SECONDS) + 1) }
+        let createdAt = newRecordsState.now()
+        newRecordsState.now = { createdAt + TimeInterval(OP_REPO_POST_CREATE_RETRY_UP_TO_SECONDS) + 1 }
         fail(executor, code: 404)
 
         XCTAssertTrue(executor.queuedRequests.isEmpty)
