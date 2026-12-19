@@ -208,6 +208,16 @@ final class OSUserJwtRepoTests: XCTestCase {
         XCTAssertEqual(asked, ["user-a"])
     }
 
+    /// A NUL can't go in an `Authorization` header, so storing one would replace a working token with one
+    /// that can never be sent.
+    func testATokenContainingANulIsIgnored() {
+        let model = addModel(externalId: "user-a", token: "token-a")
+
+        XCTAssertFalse(repo.updateJwt(externalId: "user-a", token: "token\0b"))
+
+        XCTAssertEqual(model.getValidJwt(), "token-a")
+    }
+
     /// The sentinel is what a rejection writes, so storing it as an update would park a working token.
     func testTheInvalidSentinelIsIgnored() {
         let model = addModel(externalId: "user-a", token: "token-a")

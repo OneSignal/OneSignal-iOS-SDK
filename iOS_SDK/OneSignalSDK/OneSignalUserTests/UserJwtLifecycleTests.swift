@@ -289,6 +289,16 @@ final class UserJwtLifecycleTests: XCTestCase {
         XCTAssertEqual(OneSignalUserManagerImpl.sharedInstance.userJwtRepo.validJwt(externalId: userA_EUID), "token-b")
     }
 
+    func testLoggingInAgainAsTheSameUserWithATokenContainingANulKeepsTheStoredToken() {
+        OSCoreMocks.hydrateSharedJwtConfig(requiresUserAuth: true)
+        OneSignalUserManagerImpl.sharedInstance.login(externalId: userA_EUID, token: "token-a")
+        waitForTheLoginToSettle()
+
+        OneSignalUserManagerImpl.sharedInstance.login(externalId: userA_EUID, token: "token\0b")
+
+        XCTAssertEqual(OneSignalUserManagerImpl.sharedInstance.userJwtRepo.validJwt(externalId: userA_EUID), "token-a")
+    }
+
     /// A token supplied by `login` answers the ask the same way `updateUserJwt` does, so a later rejection
     /// can ask again. An ask left standing would silence the app for the rest of the session.
     func testLoggingInWithATokenAnswersAPendingAskForThatUser() {

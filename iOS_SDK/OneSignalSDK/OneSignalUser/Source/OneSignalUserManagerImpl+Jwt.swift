@@ -97,7 +97,7 @@ extension OneSignalUserManagerImpl {
         guard !OneSignalConfig.shouldAwaitAppIdAndLogMissingPrivacyConsent(forMethod: "updateUserJwt") else {
             return
         }
-        guard !externalId.isEmpty, !token.isEmpty, token != OS_JWT_TOKEN_INVALID else {
+        guard !externalId.isEmpty, isUsableJwt(token) else {
             OneSignalLog.onesignalLog(.LL_WARN, message: "OneSignal.updateUserJwt called with empty externalId or an unusable token. This is not allowed.")
             return
         }

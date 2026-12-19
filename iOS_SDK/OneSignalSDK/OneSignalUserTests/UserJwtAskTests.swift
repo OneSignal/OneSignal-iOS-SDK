@@ -164,4 +164,18 @@ final class UserJwtAskTests: XCTestCase {
             listener.invalidatedExternalIds == [userA_EUID, userA_EUID]
         }
     }
+
+    func testLoggingInWithATokenContainingANulAsksForOne() {
+        OSCoreMocks.hydrateSharedJwtConfig(requiresUserAuth: true)
+        let listener = MockUserJwtInvalidatedListener()
+        OneSignalUserManagerImpl.sharedInstance.addUserJwtInvalidatedListener(listener)
+        defer { OneSignalUserManagerImpl.sharedInstance.removeUserJwtInvalidatedListener(listener) }
+
+        OneSignalUserManagerImpl.sharedInstance.login(externalId: userA_EUID, token: "token\0a")
+
+        OneSignalCoreMocks.waitUntil("The login with a NUL token did not ask") {
+            listener.invalidatedExternalIds == [userA_EUID]
+        }
+        XCTAssertNil(OneSignalUserManagerImpl.sharedInstance.userJwtRepo.validJwt(externalId: userA_EUID))
+    }
 }

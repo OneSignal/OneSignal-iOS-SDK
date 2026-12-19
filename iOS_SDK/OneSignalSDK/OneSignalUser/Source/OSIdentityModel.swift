@@ -66,10 +66,7 @@ class OSIdentityModel: OSModel {
     /// Returns the bearer token if it is valid, otherwise nil, snapshots once
     func getValidJwt() -> String? {
         let token = jwtBearerToken
-        guard let token = token, !token.isEmpty, token != OS_JWT_TOKEN_INVALID else {
-            return nil
-        }
-        return token
+        return isUsableJwt(token) ? token : nil
     }
 
     /// Returns `true` if the transition occurred, `false` if `rejectedToken` is no longer the stored

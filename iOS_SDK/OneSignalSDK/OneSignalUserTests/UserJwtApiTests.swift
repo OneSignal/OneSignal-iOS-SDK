@@ -117,6 +117,15 @@ final class UserJwtApiTests: XCTestCase {
         XCTAssertEqual(user.identityModel.getValidJwt(), "token-a")
     }
 
+    func testUpdateUserJwtWithATokenContainingANulLeavesThePreviousTokenInPlace() {
+        let user = OneSignalUserMocks.setUserManagerInternalUser(externalId: "user-a", onesignalId: "osid-a")
+        user.identityModel.jwtBearerToken = "token-a"
+
+        OneSignalUserManagerImpl.sharedInstance.updateUserJwt(externalId: "user-a", token: "token\0b")
+
+        XCTAssertEqual(user.identityModel.getValidJwt(), "token-a")
+    }
+
     /// Storing the sentinel would look like an already-invalidated token, so the app is never asked again.
     func testUpdateUserJwtWithTheInvalidSentinelIsRejected() {
         let user = OneSignalUserMocks.setUserManagerInternalUser(externalId: "user-a", onesignalId: "osid-a")
