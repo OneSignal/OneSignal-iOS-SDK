@@ -28,6 +28,14 @@
 import Foundation
 import OneSignalCore
 
+/// A NUL can't be sent in an `Authorization` header, and the sentinel marks a rejected token.
+func isUsableJwt(_ token: String?) -> Bool {
+    guard let token, !token.isEmpty, token != OS_JWT_TOKEN_INVALID else {
+        return false
+    }
+    return !token.contains("\0")
+}
+
 /**
  Identity Verification token access, keyed by `external_id`. Executors depend on this rather than on
  the User Manager so that no JWT lookup reaches for a singleton.
@@ -98,7 +106,7 @@ final class OSUserJwtRepo: OSUserJwtProviding {
      */
     @discardableResult
     func updateJwt(externalId: String, token: String) -> Bool {
-        guard !token.isEmpty, token != OS_JWT_TOKEN_INVALID else {
+        guard isUsableJwt(token) else {
             OneSignalLog.onesignalLog(.LL_WARN, message: "OSUserJwtRepo.updateJwt ignored an unusable token for \(externalId)")
             return false
         }

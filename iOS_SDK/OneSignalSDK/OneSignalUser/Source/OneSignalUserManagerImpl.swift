@@ -609,8 +609,8 @@ extension OneSignalUserManagerImpl {
         let identityModel = OSIdentityModel(aliases: aliases, changeNotifier: OSEventProducer())
         // Set before `_user` publishes the model: a caller on another queue that reads the current
         // user in between would otherwise find it without a token and ask the app for one.
-        if let token = jwtBearerToken, !token.isEmpty, token != OS_JWT_TOKEN_INVALID {
-            identityModel.jwtBearerToken = token
+        if isUsableJwt(jwtBearerToken) {
+            identityModel.jwtBearerToken = jwtBearerToken
         }
         self.identityModelStore.add(id: OS_IDENTITY_MODEL_KEY, model: identityModel, hydrating: false)
         self.addIdentityModelToRepo(identityModel)
