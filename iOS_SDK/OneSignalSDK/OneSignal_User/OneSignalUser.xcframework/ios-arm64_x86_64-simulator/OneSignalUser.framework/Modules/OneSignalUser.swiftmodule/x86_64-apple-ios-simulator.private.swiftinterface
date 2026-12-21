@@ -64,7 +64,6 @@ extension OneSignalUser.OneSignalUserManagerImpl {
   @objc dynamic public func sendPurchases(_ purchases: [[Swift.String : Swift.AnyObject]])
 }
 extension OneSignalUser.OneSignalUserManagerImpl {
-  @objc dynamic public func startNewSession()
   @objc dynamic public func sendSessionTime(_ sessionTime: Foundation.NSNumber)
   @objc dynamic public func runBackgroundTasks()
 }
@@ -164,6 +163,17 @@ extension OneSignalUser.OneSignalUserManagerImpl {
     @objc get
   }
   @objc dynamic public func authorizationForCurrentUser() -> OneSignalUser.OSUserRequestAuthorization?
+}
+extension OneSignalUser.OneSignalUserManagerImpl {
+  @objc dynamic public func startNewSession()
+}
+extension OneSignalUser.OneSignalUserManagerImpl : OneSignalOSCore.OSSessionUserProvider {
+  public var sessionCurrentUser: OneSignalOSCore.OSSessionUser {
+    get
+  }
+  public func sessionOnesignalId(identityModelId: Swift.String) -> Swift.String?
+  public func sessionHeartbeat(_ record: OneSignalOSCore.OSSessionRecord)
+  public func sessionFirstFocused(_ record: OneSignalOSCore.OSSessionRecord, directAttributionId: Swift.String?)
 }
 extension OneSignalUser.OneSignalUserManagerImpl {
   @objc dynamic public func onFocus()

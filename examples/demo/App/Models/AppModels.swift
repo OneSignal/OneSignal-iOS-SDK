@@ -53,15 +53,22 @@ enum NotificationType: String, CaseIterable, Identifiable {
 /// Sample in-app message layouts triggered by the iam_type trigger
 enum InAppMessageType: String, CaseIterable, Identifiable {
     case topBanner = "Top"
-    case bottomBanner = "Bottom"
     case centerModal = "Center"
-    case html = "HTML"
+    case bottomBanner = "Bottom"
     case fullScreen = "Full"
-    case fullBleed = "Full Bleed"
     case carousel = "Carousel"
+    case html = "HTML"
+    case fullBleed = "Full Bleed"
     case carouselBleed = "Carousel Bleed"
 
     var id: String { rawValue }
+
+    var isPrimary: Bool {
+        switch self {
+        case .topBanner, .centerModal, .bottomBanner, .fullScreen: return true
+        default: return false
+        }
+    }
 
     /// Trigger value the OneSignal IAM rules listen for
     var triggerValue: String {
@@ -87,8 +94,6 @@ enum AddItemType {
     case sms
     case tag
     case trigger
-    case externalUserId
-    case updateUserJwt
 
     var title: String {
         switch self {
@@ -97,15 +102,13 @@ enum AddItemType {
         case .sms: return "Add SMS"
         case .tag: return "Add Tag"
         case .trigger: return "Add Trigger"
-        case .externalUserId: return "Login User"
-        case .updateUserJwt: return "Update User JWT"
         }
     }
 
     var requiresKeyValue: Bool {
         switch self {
-        case .alias, .tag, .trigger, .updateUserJwt: return true
-        case .email, .sms, .externalUserId: return false
+        case .alias, .tag, .trigger: return true
+        case .email, .sms: return false
         }
     }
 
@@ -113,7 +116,6 @@ enum AddItemType {
         switch self {
         case .alias: return "Label"
         case .tag, .trigger: return "Key"
-        case .updateUserJwt: return "External User Id"
         default: return "Key"
         }
     }
@@ -124,8 +126,6 @@ enum AddItemType {
         case .email: return "Email Address"
         case .sms: return "Phone Number"
         case .tag, .trigger: return "Value"
-        case .externalUserId: return "External User Id"
-        case .updateUserJwt: return "JWT Token"
         }
     }
 
@@ -137,12 +137,7 @@ enum AddItemType {
         }
     }
 
-    var confirmLabel: String {
-        switch self {
-        case .externalUserId: return "Login"
-        default: return "Add"
-        }
-    }
+    var confirmLabel: String { "Add" }
 
     /// Stable accessibility id prefix shared with the rest of the demo
     var accessibilityKey: String {
@@ -152,8 +147,6 @@ enum AddItemType {
         case .sms: return "sms"
         case .tag: return "tag"
         case .trigger: return "trigger"
-        case .externalUserId: return "login_user_id"
-        case .updateUserJwt: return "update_jwt"
         }
     }
 
@@ -165,7 +158,6 @@ enum AddItemType {
         case .alias: return "alias_label_input"
         case .tag: return "tag_key_input"
         case .trigger: return "trigger_key_input"
-        case .updateUserJwt: return "update_jwt_external_id_input"
         default: return "\(accessibilityKey)_key_input"
         }
     }
@@ -179,7 +171,6 @@ enum AddItemType {
         case .alias: return "alias_id_input"
         case .tag: return "tag_value_input"
         case .trigger: return "trigger_value_input"
-        case .updateUserJwt: return "update_jwt_token_input"
         default: return "\(accessibilityKey)_input"
         }
     }

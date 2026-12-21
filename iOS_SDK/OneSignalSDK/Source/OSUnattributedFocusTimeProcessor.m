@@ -38,15 +38,10 @@
 
 @implementation OSUnattributedFocusTimeProcessor {
     NSTimer* restCallTimer;
+    NSString* restCallTask;
 }
 
 static let DELAY_TIME = 30;
-
-- (instancetype)init {
-    self = [super init];
-    [OSBackgroundTaskManager setTaskInvalid:SESSION_OUTCOMES_TASK];
-    return self;
-}
 
 - (NSString*)unsentActiveTimeUserDefaultsKey {
     return OSUD_UNSENT_ACTIVE_TIME;
@@ -78,10 +73,12 @@ static let DELAY_TIME = 30;
         return;
     }
     
-    [OSBackgroundTaskManager beginBackgroundTask:SESSION_OUTCOMES_TASK];
+    // Each send has its own task, so one send finishing cannot end another's.
+    NSString *task = [NSString stringWithFormat:@"%@_%@", SESSION_OUTCOMES_TASK, NSUUID.UUID.UUIDString];
+    [OSBackgroundTaskManager beginBackgroundTask:task];
 
     if (params.onSessionEnded) {
-        [self sendBackgroundUnattributedSessionTimeWithParams:params withTotalTimeActive:@(totalTimeActive)];
+        [self sendBackgroundUnattributedSessionTimeWithParams:params withTotalTimeActive:@(totalTimeActive) task:task];
         return;
     }
 
@@ -89,20 +86,22 @@ static let DELAY_TIME = 30;
         scheduledTimerWithTimeInterval:DELAY_TIME
                                target:self
                              selector:@selector(sendBackgroundUnattributedSessionTimeWithNSTimer:)
-                             userInfo:@{@"params": params, @"time": @(totalTimeActive)}
+                             userInfo:@{@"params": params, @"time": @(totalTimeActive), @"task": task}
                               repeats:false];
+    restCallTask = task;
 }
 
 - (void)sendBackgroundUnattributedSessionTimeWithNSTimer:(NSTimer*)timer {
     let userInfo = (NSDictionary<NSString*, id>*)timer.userInfo;
     let params = (OSFocusCallParams*)userInfo[@"params"];
     let totalTimeActive = (NSNumber*)userInfo[@"time"];
-    [self sendBackgroundUnattributedSessionTimeWithParams:params withTotalTimeActive:totalTimeActive];
+    let task = (NSString*)userInfo[@"task"];
+    [self sendBackgroundUnattributedSessionTimeWithParams:params withTotalTimeActive:totalTimeActive task:task];
 }
 
-- (void)sendBackgroundUnattributedSessionTimeWithParams:(OSFocusCallParams *)params withTotalTimeActive:(NSNumber*)totalTimeActive {
+- (void)sendBackgroundUnattributedSessionTimeWithParams:(OSFocusCallParams *)params withTotalTimeActive:(NSNumber*)totalTimeActive task:(NSString *)task {
     if ([super deferSendIfConsentMissing]) {
-        [OSBackgroundTaskManager endBackgroundTask:SESSION_OUTCOMES_TASK];
+        [OSBackgroundTaskManager endBackgroundTask:task];
         return;
     }
     [OneSignalLog onesignalLog:ONE_S_LL_DEBUG message:@"OSUnattributedFocusTimeProcessor:sendBackgroundUnattributedSessionTimeWithParams start"];
@@ -114,10 +113,10 @@ static let DELAY_TIME = 30;
         [OneSignal sendSessionEndOutcomes:totalTimeActive params:params onSuccess:^(NSDictionary *result) {
             [OneSignalLog onesignalLog:ONE_S_LL_DEBUG message:@"sendUnattributed session end outcomes succeed"];
             [super saveUnsentActiveTime:0];
-            [OSBackgroundTaskManager endBackgroundTask:SESSION_OUTCOMES_TASK];
+            [OSBackgroundTaskManager endBackgroundTask:task];
         } onFailure:^(NSError *error) {
             [OneSignalLog onesignalLog:ONE_S_LL_INFO message:@"sendUnattributed session end outcomes failed, will retry on next open"];
-            [OSBackgroundTaskManager endBackgroundTask:SESSION_OUTCOMES_TASK];
+            [OSBackgroundTaskManager endBackgroundTask:task];
         }];
     });
 }
@@ -128,7 +127,7 @@ static let DELAY_TIME = 30;
 
     [restCallTimer invalidate];
     restCallTimer = nil;
-    [OSBackgroundTaskManager endBackgroundTask:SESSION_OUTCOMES_TASK];
+    [OSBackgroundTaskManager endBackgroundTask:restCallTask];
 }
 
 @end

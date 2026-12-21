@@ -2,466 +2,478 @@
 triple:          'arm64-apple-darwin'
 binary-path:     '/Users/runner/Library/Developer/Xcode/DerivedData/OneSignal-btyiuxasarxrmcazajaxhhgwtsud/Build/Intermediates.noindex/ArchiveIntermediates/OneSignalFramework/InstallationBuildProductsLocation/Library/Frameworks/OneSignalFramework.framework/Versions/A/OneSignalFramework'
 relocations:
-  - { offset: 0x1B4983, size: 0x8, addend: 0x0, symName: '+[OneSignal delayedInitParameters]', symObjAddr: 0x0, symBinAddr: 0x1C10, symSize: 0x2C }
-  - { offset: 0x1B49C4, size: 0x8, addend: 0x0, symName: '+[OneSignal shouldStartNewSession]', symObjAddr: 0x9B4, symBinAddr: 0x25C4, symSize: 0x19C }
-  - { offset: 0x1B4A96, size: 0x8, addend: 0x0, symName: '+[OneSignal setupProtectedDataObserverOnce]', symObjAddr: 0x1078, symBinAddr: 0x2C88, symSize: 0x28 }
-  - { offset: 0x1B4ABE, size: 0x8, addend: 0x0, symName: _setupProtectedDataObserverOnce.gProtectedDataAvailable, symObjAddr: 0xF801, symBinAddr: 0x23089, symSize: 0x0 }
-  - { offset: 0x1B4AD5, size: 0x8, addend: 0x0, symName: _setupProtectedDataObserverOnce.gObserverShouldRecover, symObjAddr: 0xF802, symBinAddr: 0x2308A, symSize: 0x0 }
-  - { offset: 0x1B4AEC, size: 0x8, addend: 0x0, symName: _setupProtectedDataObserverOnce.protectedDataOnce, symObjAddr: 0xF808, symBinAddr: 0x23090, symSize: 0x0 }
-  - { offset: 0x1B4B74, size: 0x8, addend: 0x0, symName: __delayedInitParameters, symObjAddr: 0xF7D0, symBinAddr: 0x23038, symSize: 0x0 }
-  - { offset: 0x1B4BC2, size: 0x8, addend: 0x0, symName: _launchOptions, symObjAddr: 0xF7E8, symBinAddr: 0x23070, symSize: 0x0 }
-  - { offset: 0x1B4BE5, size: 0x8, addend: 0x0, symName: _initializationTime, symObjAddr: 0xF7F8, symBinAddr: 0x23080, symSize: 0x0 }
-  - { offset: 0x1B4BFB, size: 0x8, addend: 0x0, symName: __receiveReceiptsController, symObjAddr: 0xF7E0, symBinAddr: 0x23068, symSize: 0x0 }
-  - { offset: 0x1B4C16, size: 0x8, addend: 0x0, symName: __didCallDownloadParameters, symObjAddr: 0xF7D8, symBinAddr: 0x23060, symSize: 0x0 }
-  - { offset: 0x1B4C33, size: 0x8, addend: 0x0, symName: __downloadedParameters, symObjAddr: 0xF7D9, symBinAddr: 0x23061, symSize: 0x0 }
-  - { offset: 0x1B4C50, size: 0x8, addend: 0x0, symName: _initDone, symObjAddr: 0xF7F0, symBinAddr: 0x23078, symSize: 0x0 }
-  - { offset: 0x1B4C6D, size: 0x8, addend: 0x0, symName: _registeredWithApple, symObjAddr: 0xF7F1, symBinAddr: 0x23079, symSize: 0x0 }
-  - { offset: 0x1B4C83, size: 0x8, addend: 0x0, symName: __downloadParametersAttempts, symObjAddr: 0xF7F4, symBinAddr: 0x2307C, symSize: 0x0 }
-  - { offset: 0x1B4C99, size: 0x8, addend: 0x0, symName: _delayedInitializationForPrivacyConsent, symObjAddr: 0xF800, symBinAddr: 0x23088, symSize: 0x0 }
-  - { offset: 0x1B4CDC, size: 0x8, addend: 0x0, symName: '+[OneSignal delayedInitParameters]', symObjAddr: 0x0, symBinAddr: 0x1C10, symSize: 0x2C }
-  - { offset: 0x1B4D0F, size: 0x8, addend: 0x0, symName: '+[OneSignal didCallDownloadParameters]', symObjAddr: 0x2C, symBinAddr: 0x1C3C, symSize: 0xC }
-  - { offset: 0x1B4D42, size: 0x8, addend: 0x0, symName: '+[OneSignal downloadedParameters]', symObjAddr: 0x38, symBinAddr: 0x1C48, symSize: 0xC }
-  - { offset: 0x1B4D75, size: 0x8, addend: 0x0, symName: '+[OneSignal receiveReceiptsController]', symObjAddr: 0x44, symBinAddr: 0x1C54, symSize: 0x50 }
-  - { offset: 0x1B4DA8, size: 0x8, addend: 0x0, symName: '+[OneSignal clearStatics]', symObjAddr: 0x94, symBinAddr: 0x1CA4, symSize: 0xA8 }
-  - { offset: 0x1B4DD7, size: 0x8, addend: 0x0, symName: '+[OneSignal User]', symObjAddr: 0x13C, symBinAddr: 0x1D4C, symSize: 0x4C }
-  - { offset: 0x1B4E0A, size: 0x8, addend: 0x0, symName: '+[OneSignal login:]', symObjAddr: 0x188, symBinAddr: 0x1D98, symSize: 0x6C }
-  - { offset: 0x1B4E49, size: 0x8, addend: 0x0, symName: '+[OneSignal login:withToken:]', symObjAddr: 0x1F4, symBinAddr: 0x1E04, symSize: 0x88 }
-  - { offset: 0x1B4E98, size: 0x8, addend: 0x0, symName: '+[OneSignal addUserJwtInvalidatedListener:]', symObjAddr: 0x27C, symBinAddr: 0x1E8C, symSize: 0x54 }
-  - { offset: 0x1B4ED7, size: 0x8, addend: 0x0, symName: '+[OneSignal removeUserJwtInvalidatedListener:]', symObjAddr: 0x2D0, symBinAddr: 0x1EE0, symSize: 0x54 }
-  - { offset: 0x1B4F16, size: 0x8, addend: 0x0, symName: '+[OneSignal updateUserJwt:withToken:]', symObjAddr: 0x324, symBinAddr: 0x1F34, symSize: 0x74 }
-  - { offset: 0x1B4F65, size: 0x8, addend: 0x0, symName: '+[OneSignal logout]', symObjAddr: 0x398, symBinAddr: 0x1FA8, symSize: 0x38 }
-  - { offset: 0x1B4F94, size: 0x8, addend: 0x0, symName: '+[OneSignal Notifications]', symObjAddr: 0x3D0, symBinAddr: 0x1FE0, symSize: 0xC }
-  - { offset: 0x1B4FC7, size: 0x8, addend: 0x0, symName: '+[OneSignal Session]', symObjAddr: 0x3DC, symBinAddr: 0x1FEC, symSize: 0xC }
-  - { offset: 0x1B4FFA, size: 0x8, addend: 0x0, symName: '+[OneSignal InAppMessages]', symObjAddr: 0x3E8, symBinAddr: 0x1FF8, symSize: 0xA0 }
-  - { offset: 0x1B5067, size: 0x8, addend: 0x0, symName: '+[OneSignal LiveActivities]', symObjAddr: 0x488, symBinAddr: 0x2098, symSize: 0xC }
-  - { offset: 0x1B509A, size: 0x8, addend: 0x0, symName: '+[OneSignal Location]', symObjAddr: 0x494, symBinAddr: 0x20A4, symSize: 0x88 }
-  - { offset: 0x1B50EB, size: 0x8, addend: 0x0, symName: '+[OneSignal Debug]', symObjAddr: 0x51C, symBinAddr: 0x212C, symSize: 0xC }
-  - { offset: 0x1B511F, size: 0x8, addend: 0x0, symName: '+[OneSignal initialize:withLaunchOptions:]', symObjAddr: 0x528, symBinAddr: 0x2138, symSize: 0xD8 }
-  - { offset: 0x1B5175, size: 0x8, addend: 0x0, symName: '+[OneSignal setAppId:]', symObjAddr: 0x600, symBinAddr: 0x2210, symSize: 0x1CC }
-  - { offset: 0x1B51D2, size: 0x8, addend: 0x0, symName: '+[OneSignal isValidAppId:]', symObjAddr: 0x7CC, symBinAddr: 0x23DC, symSize: 0xD4 }
-  - { offset: 0x1B5217, size: 0x8, addend: 0x0, symName: '+[OneSignal setLaunchOptions:]', symObjAddr: 0x8A0, symBinAddr: 0x24B0, symSize: 0xFC }
-  - { offset: 0x1B5269, size: 0x8, addend: 0x0, symName: '+[OneSignal setProvidesNotificationSettingsView:]', symObjAddr: 0x99C, symBinAddr: 0x25AC, symSize: 0x18 }
-  - { offset: 0x1B52AA, size: 0x8, addend: 0x0, symName: '+[OneSignal startNewSession:]', symObjAddr: 0xB50, symBinAddr: 0x2760, symSize: 0x8C }
-  - { offset: 0x1B52EF, size: 0x8, addend: 0x0, symName: '___29+[OneSignal startNewSession:]_block_invoke', symObjAddr: 0xBDC, symBinAddr: 0x27EC, symSize: 0x8 }
-  - { offset: 0x1B5331, size: 0x8, addend: 0x0, symName: '+[OneSignal startNewSessionInternal]', symObjAddr: 0xBE4, symBinAddr: 0x27F4, symSize: 0x214 }
-  - { offset: 0x1B53C3, size: 0x8, addend: 0x0, symName: '+[OneSignal startInAppMessages]', symObjAddr: 0xDF8, symBinAddr: 0x2A08, symSize: 0x78 }
-  - { offset: 0x1B5412, size: 0x8, addend: 0x0, symName: '+[OneSignal startOutcomes]', symObjAddr: 0xE70, symBinAddr: 0x2A80, symSize: 0x40 }
-  - { offset: 0x1B5442, size: 0x8, addend: 0x0, symName: '+[OneSignal startLocation]', symObjAddr: 0xEB0, symBinAddr: 0x2AC0, symSize: 0x5C }
-  - { offset: 0x1B5491, size: 0x8, addend: 0x0, symName: '+[OneSignal startTrackFirebaseAnalytics]', symObjAddr: 0xF0C, symBinAddr: 0x2B1C, symSize: 0x38 }
-  - { offset: 0x1B54C1, size: 0x8, addend: 0x0, symName: '+[OneSignal startTrackIAP]', symObjAddr: 0xF44, symBinAddr: 0x2B54, symSize: 0x38 }
-  - { offset: 0x1B54F1, size: 0x8, addend: 0x0, symName: '+[OneSignal startLifecycleObserver]', symObjAddr: 0xF7C, symBinAddr: 0x2B8C, symSize: 0xC }
-  - { offset: 0x1B5521, size: 0x8, addend: 0x0, symName: '+[OneSignal startUserManager]', symObjAddr: 0xF88, symBinAddr: 0x2B98, symSize: 0x44 }
-  - { offset: 0x1B5551, size: 0x8, addend: 0x0, symName: '+[OneSignal startLiveActivitiesManager]', symObjAddr: 0xFCC, symBinAddr: 0x2BDC, symSize: 0x4 }
-  - { offset: 0x1B5581, size: 0x8, addend: 0x0, symName: '+[OneSignal delayInitializationForPrivacyConsent]', symObjAddr: 0xFD0, symBinAddr: 0x2BE0, symSize: 0xA8 }
-  - { offset: 0x1B5640, size: 0x8, addend: 0x0, symName: '+[OneSignal setupProtectedDataObserverOnce].cold.1', symObjAddr: 0x2C54, symBinAddr: 0x105FC, symSize: 0x14 }
-  - { offset: 0x1B565C, size: 0x8, addend: 0x0, symName: '+[OneSignal setupProtectedDataObserverOnce].cold.1', symObjAddr: 0x2C54, symBinAddr: 0x105FC, symSize: 0x14 }
-  - { offset: 0x1B56B7, size: 0x8, addend: 0x0, symName: '___43+[OneSignal setupProtectedDataObserverOnce]_block_invoke', symObjAddr: 0x10A0, symBinAddr: 0x2CB0, symSize: 0x42C }
-  - { offset: 0x1B5770, size: 0x8, addend: 0x0, symName: '___43+[OneSignal setupProtectedDataObserverOnce]_block_invoke_2', symObjAddr: 0x14CC, symBinAddr: 0x30DC, symSize: 0xB4 }
-  - { offset: 0x1B5798, size: 0x8, addend: 0x0, symName: '___43+[OneSignal setupProtectedDataObserverOnce]_block_invoke_2', symObjAddr: 0x14CC, symBinAddr: 0x30DC, symSize: 0xB4 }
-  - { offset: 0x1B57C7, size: 0x8, addend: 0x0, symName: _StartFeatureFlagsRefresh, symObjAddr: 0x1580, symBinAddr: 0x3190, symSize: 0x64 }
-  - { offset: 0x1B57FB, size: 0x8, addend: 0x0, symName: _IsAppInForeground, symObjAddr: 0x2BB8, symBinAddr: 0x47C8, symSize: 0x70 }
-  - { offset: 0x1B583B, size: 0x8, addend: 0x0, symName: '___43+[OneSignal setupProtectedDataObserverOnce]_block_invoke_3', symObjAddr: 0x15E4, symBinAddr: 0x31F4, symSize: 0xC }
-  - { offset: 0x1B5892, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32b, symObjAddr: 0x15F0, symBinAddr: 0x3200, symSize: 0x10 }
-  - { offset: 0x1B58BB, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s, symObjAddr: 0x1600, symBinAddr: 0x3210, symSize: 0x8 }
-  - { offset: 0x1B58DA, size: 0x8, addend: 0x0, symName: '___43+[OneSignal setupProtectedDataObserverOnce]_block_invoke.96', symObjAddr: 0x1608, symBinAddr: 0x3218, symSize: 0x68 }
-  - { offset: 0x1B5931, size: 0x8, addend: 0x0, symName: '___43+[OneSignal setupProtectedDataObserverOnce]_block_invoke_2.98', symObjAddr: 0x1670, symBinAddr: 0x3280, symSize: 0x10 }
-  - { offset: 0x1B595E, size: 0x8, addend: 0x0, symName: '+[OneSignal init]', symObjAddr: 0x1680, symBinAddr: 0x3290, symSize: 0x2D0 }
-  - { offset: 0x1B59A0, size: 0x8, addend: 0x0, symName: '+[OneSignal appGroupKey]', symObjAddr: 0x1950, symBinAddr: 0x3560, symSize: 0xC }
-  - { offset: 0x1B59D4, size: 0x8, addend: 0x0, symName: '+[OneSignal handleAppIdChange:]', symObjAddr: 0x195C, symBinAddr: 0x356C, symSize: 0x32C }
-  - { offset: 0x1B5A57, size: 0x8, addend: 0x0, symName: '+[OneSignal registerForAPNsToken]', symObjAddr: 0x1C88, symBinAddr: 0x3898, symSize: 0xA4 }
-  - { offset: 0x1B5A87, size: 0x8, addend: 0x0, symName: '+[OneSignal setConsentRequired:]', symObjAddr: 0x1D2C, symBinAddr: 0x393C, symSize: 0xC }
-  - { offset: 0x1B5ACB, size: 0x8, addend: 0x0, symName: '+[OneSignal setConsentGiven:]', symObjAddr: 0x1D38, symBinAddr: 0x3948, symSize: 0xC0 }
-  - { offset: 0x1B5B10, size: 0x8, addend: 0x0, symName: '+[OneSignal downloadIOSParamsWithAppId:]', symObjAddr: 0x1DF8, symBinAddr: 0x3A08, symSize: 0x114 }
-  - { offset: 0x1B5B66, size: 0x8, addend: 0x0, symName: '___40+[OneSignal downloadIOSParamsWithAppId:]_block_invoke', symObjAddr: 0x1F0C, symBinAddr: 0x3B1C, symSize: 0x4E0 }
-  - { offset: 0x1B5C4C, size: 0x8, addend: 0x0, symName: '___40+[OneSignal downloadIOSParamsWithAppId:]_block_invoke_2', symObjAddr: 0x23EC, symBinAddr: 0x3FFC, symSize: 0xC4 }
-  - { offset: 0x1B5CB0, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s, symObjAddr: 0x24B0, symBinAddr: 0x40C0, symSize: 0x8 }
-  - { offset: 0x1B5CD7, size: 0x8, addend: 0x0, symName: '+[OneSignal scheduleDownloadIOSParamsRetryWithAppId:]', symObjAddr: 0x24B8, symBinAddr: 0x40C8, symSize: 0x14C }
-  - { offset: 0x1B5DC4, size: 0x8, addend: 0x0, symName: '___53+[OneSignal scheduleDownloadIOSParamsRetryWithAppId:]_block_invoke', symObjAddr: 0x2604, symBinAddr: 0x4214, symSize: 0x28 }
-  - { offset: 0x1B5E17, size: 0x8, addend: 0x0, symName: '+[OneSignal launchWebURL:]', symObjAddr: 0x262C, symBinAddr: 0x423C, symSize: 0x88 }
-  - { offset: 0x1B5E89, size: 0x8, addend: 0x0, symName: '+[OneSignal didReceiveNotificationExtensionRequest:withMutableNotificationContent:]', symObjAddr: 0x26B4, symBinAddr: 0x42C4, symSize: 0xC }
-  - { offset: 0x1B5EDB, size: 0x8, addend: 0x0, symName: '+[OneSignal didReceiveNotificationExtensionRequest:withMutableNotificationContent:withContentHandler:]', symObjAddr: 0x26C0, symBinAddr: 0x42D0, symSize: 0xC }
-  - { offset: 0x1B5F3C, size: 0x8, addend: 0x0, symName: '+[OneSignal serviceExtensionTimeWillExpireRequest:withMutableNotificationContent:]', symObjAddr: 0x26CC, symBinAddr: 0x42DC, symSize: 0xC }
-  - { offset: 0x1B5F8E, size: 0x8, addend: 0x0, symName: '+[OneSignal sendSessionEndOutcomes:params:onSuccess:onFailure:]', symObjAddr: 0x26D8, symBinAddr: 0x42E8, symSize: 0x23C }
-  - { offset: 0x1B605A, size: 0x8, addend: 0x0, symName: '+[OneSignal(SessionStatusDelegate) onSessionEnding:]', symObjAddr: 0x2914, symBinAddr: 0x4524, symSize: 0x80 }
-  - { offset: 0x1B609B, size: 0x8, addend: 0x0, symName: '+[UIApplication(OneSignal) load]', symObjAddr: 0x2994, symBinAddr: 0x45A4, symSize: 0x1EC }
-  - { offset: 0x1B6167, size: 0x8, addend: 0x0, symName: '-[UIApplication(OneSignal) onesignalSetApplicationIconBadgeNumber:]', symObjAddr: 0x2B80, symBinAddr: 0x4790, symSize: 0x38 }
-  - { offset: 0x1B61AC, size: 0x8, addend: 0x0, symName: ___StartFeatureFlagsRefresh_block_invoke, symObjAddr: 0x2C28, symBinAddr: 0x4838, symSize: 0x2C }
-  - { offset: 0x1B68E5, size: 0x8, addend: 0x0, symName: '+[OneSignalJailbreakDetection isJailbroken]', symObjAddr: 0x0, symBinAddr: 0x4864, symSize: 0x154 }
-  - { offset: 0x1B6901, size: 0x8, addend: 0x0, symName: '+[OneSignalJailbreakDetection isJailbroken]', symObjAddr: 0x0, symBinAddr: 0x4864, symSize: 0x154 }
-  - { offset: 0x1B6A64, size: 0x8, addend: 0x0, symName: '+[OneSignalHelper getAppName]', symObjAddr: 0x0, symBinAddr: 0x49B8, symSize: 0x78 }
-  - { offset: 0x1B6A83, size: 0x8, addend: 0x0, symName: _singleInstance, symObjAddr: 0x51B8, symBinAddr: 0x23098, symSize: 0x0 }
-  - { offset: 0x1B6AD6, size: 0x8, addend: 0x0, symName: '+[OneSignalHelper getAppName]', symObjAddr: 0x0, symBinAddr: 0x49B8, symSize: 0x78 }
-  - { offset: 0x1B6B09, size: 0x8, addend: 0x0, symName: '+[OneSignalHelper sharedInstance]', symObjAddr: 0x78, symBinAddr: 0x4A30, symSize: 0x88 }
-  - { offset: 0x1B6B3C, size: 0x8, addend: 0x0, symName: '+[OneSignalHelper displayWebView:]', symObjAddr: 0x100, symBinAddr: 0x4AB8, symSize: 0x94 }
-  - { offset: 0x1B6B9E, size: 0x8, addend: 0x0, symName: '___34+[OneSignalHelper displayWebView:]_block_invoke', symObjAddr: 0x194, symBinAddr: 0x4B4C, symSize: 0x7C }
-  - { offset: 0x1B6BE9, size: 0x8, addend: 0x0, symName: '___34+[OneSignalHelper displayWebView:]_block_invoke_2', symObjAddr: 0x210, symBinAddr: 0x4BC8, symSize: 0x90 }
-  - { offset: 0x1B6CA1, size: 0x8, addend: 0x0, symName: '___34+[OneSignalHelper displayWebView:]_block_invoke_3', symObjAddr: 0x2A0, symBinAddr: 0x4C58, symSize: 0x40 }
-  - { offset: 0x1B6CDC, size: 0x8, addend: 0x0, symName: '+[OneSignalHelper runOnMainThread:]', symObjAddr: 0x2F0, symBinAddr: 0x4C98, symSize: 0x5C }
-  - { offset: 0x1B6D59, size: 0x8, addend: 0x0, symName: '+[OneSignalHelper dispatch_async_on_main_queue:]', symObjAddr: 0x34C, symBinAddr: 0x4CF4, symSize: 0x10 }
-  - { offset: 0x1B6DC2, size: 0x8, addend: 0x0, symName: '+[OneSignalHelper performSelector:onMainThreadOnObject:withObject:afterDelay:]', symObjAddr: 0x35C, symBinAddr: 0x4D04, symSize: 0xC8 }
-  - { offset: 0x1B6E35, size: 0x8, addend: 0x0, symName: '___78+[OneSignalHelper performSelector:onMainThreadOnObject:withObject:afterDelay:]_block_invoke', symObjAddr: 0x424, symBinAddr: 0x4DCC, symSize: 0x14 }
-  - { offset: 0x1B6EA0, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s, symObjAddr: 0x438, symBinAddr: 0x4DE0, symSize: 0x28 }
-  - { offset: 0x1B6EC9, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s, symObjAddr: 0x460, symBinAddr: 0x4E08, symSize: 0x28 }
-  - { offset: 0x1B6EE8, size: 0x8, addend: 0x0, symName: '+[OneSignalHelper isValidEmail:]', symObjAddr: 0x488, symBinAddr: 0x4E30, symSize: 0xA4 }
-  - { offset: 0x1B6F5B, size: 0x8, addend: 0x0, symName: '+[OneSignalHelper isTablet]', symObjAddr: 0x52C, symBinAddr: 0x4ED4, symSize: 0x48 }
-  - { offset: 0x1B730E, size: 0x8, addend: 0x0, symName: '-[OSUnattributedFocusTimeProcessor init]', symObjAddr: 0x0, symBinAddr: 0x4F1C, symSize: 0x58 }
-  - { offset: 0x1B7385, size: 0x8, addend: 0x0, symName: '-[OSUnattributedFocusTimeProcessor init]', symObjAddr: 0x0, symBinAddr: 0x4F1C, symSize: 0x58 }
-  - { offset: 0x1B73BC, size: 0x8, addend: 0x0, symName: '-[OSUnattributedFocusTimeProcessor unsentActiveTimeUserDefaultsKey]', symObjAddr: 0x58, symBinAddr: 0x4F74, symSize: 0xC }
-  - { offset: 0x1B73EF, size: 0x8, addend: 0x0, symName: '-[OSUnattributedFocusTimeProcessor sendOnFocusCall:]', symObjAddr: 0x64, symBinAddr: 0x4F80, symSize: 0xF0 }
-  - { offset: 0x1B7452, size: 0x8, addend: 0x0, symName: '-[OSUnattributedFocusTimeProcessor sendUnsentActiveTime:]', symObjAddr: 0x154, symBinAddr: 0x5070, symSize: 0xC0 }
-  - { offset: 0x1B74A5, size: 0x8, addend: 0x0, symName: '-[OSUnattributedFocusTimeProcessor sendOnFocusCallWithParams:totalTimeActive:]', symObjAddr: 0x214, symBinAddr: 0x5130, symSize: 0x1D8 }
-  - { offset: 0x1B74F8, size: 0x8, addend: 0x0, symName: '-[OSUnattributedFocusTimeProcessor sendBackgroundUnattributedSessionTimeWithNSTimer:]', symObjAddr: 0x3EC, symBinAddr: 0x5308, symSize: 0x90 }
-  - { offset: 0x1B756B, size: 0x8, addend: 0x0, symName: '-[OSUnattributedFocusTimeProcessor sendBackgroundUnattributedSessionTimeWithParams:withTotalTimeActive:]', symObjAddr: 0x47C, symBinAddr: 0x5398, symSize: 0x15C }
-  - { offset: 0x1B7636, size: 0x8, addend: 0x0, symName: '___104-[OSUnattributedFocusTimeProcessor sendBackgroundUnattributedSessionTimeWithParams:withTotalTimeActive:]_block_invoke', symObjAddr: 0x5D8, symBinAddr: 0x54F4, symSize: 0x6C }
-  - { offset: 0x1B7695, size: 0x8, addend: 0x0, symName: '___104-[OSUnattributedFocusTimeProcessor sendBackgroundUnattributedSessionTimeWithParams:withTotalTimeActive:]_block_invoke_2', symObjAddr: 0x644, symBinAddr: 0x5560, symSize: 0x74 }
-  - { offset: 0x1B76E0, size: 0x8, addend: 0x0, symName: '___104-[OSUnattributedFocusTimeProcessor sendBackgroundUnattributedSessionTimeWithParams:withTotalTimeActive:]_block_invoke.51', symObjAddr: 0x6C8, symBinAddr: 0x55D4, symSize: 0x38 }
-  - { offset: 0x1B7713, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s48s, symObjAddr: 0x700, symBinAddr: 0x560C, symSize: 0x30 }
-  - { offset: 0x1B773C, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s48s, symObjAddr: 0x730, symBinAddr: 0x563C, symSize: 0x30 }
-  - { offset: 0x1B775B, size: 0x8, addend: 0x0, symName: '-[OSUnattributedFocusTimeProcessor cancelDelayedJob]', symObjAddr: 0x760, symBinAddr: 0x566C, symSize: 0x58 }
-  - { offset: 0x1B778E, size: 0x8, addend: 0x0, symName: '-[OSUnattributedFocusTimeProcessor .cxx_destruct]', symObjAddr: 0x7B8, symBinAddr: 0x56C4, symSize: 0x14 }
-  - { offset: 0x1B7A84, size: 0x8, addend: 0x0, symName: '+[OSRequestOnFocus withUserId:appId:activeTime:netType:deviceType:influenceParams:]', symObjAddr: 0x0, symBinAddr: 0x56D8, symSize: 0x328 }
-  - { offset: 0x1B7AA4, size: 0x8, addend: 0x0, symName: '+[OSRequestOnFocus withUserId:appId:activeTime:netType:deviceType:influenceParams:]', symObjAddr: 0x0, symBinAddr: 0x56D8, symSize: 0x328 }
-  - { offset: 0x1B7C33, size: 0x8, addend: 0x0, symName: '-[OSMigrationController migrate]', symObjAddr: 0x0, symBinAddr: 0x5A00, symSize: 0x74 }
-  - { offset: 0x1B7C58, size: 0x8, addend: 0x0, symName: '-[OSMigrationController migrate]', symObjAddr: 0x0, symBinAddr: 0x5A00, symSize: 0x74 }
-  - { offset: 0x1B7D68, size: 0x8, addend: 0x0, symName: '+[OneSignalLifecycleObserver sharedInstance]', symObjAddr: 0x0, symBinAddr: 0x5A74, symSize: 0x88 }
-  - { offset: 0x1B7D87, size: 0x8, addend: 0x0, symName: __instance, symObjAddr: 0x33C8, symBinAddr: 0x230A0, symSize: 0x0 }
-  - { offset: 0x1B7DA8, size: 0x8, addend: 0x0, symName: '+[OneSignalLifecycleObserver sharedInstance]', symObjAddr: 0x0, symBinAddr: 0x5A74, symSize: 0x88 }
-  - { offset: 0x1B7DDB, size: 0x8, addend: 0x0, symName: '+[OneSignalLifecycleObserver registerLifecycleObserver]', symObjAddr: 0x88, symBinAddr: 0x5AFC, symSize: 0x40 }
-  - { offset: 0x1B7E0E, size: 0x8, addend: 0x0, symName: '+[OneSignalLifecycleObserver registerLifecycleObserverAsUIScene]', symObjAddr: 0xC8, symBinAddr: 0x5B3C, symSize: 0x150 }
-  - { offset: 0x1B7E3D, size: 0x8, addend: 0x0, symName: '+[OneSignalLifecycleObserver registerLifecycleObserverAsUIApplication]', symObjAddr: 0x218, symBinAddr: 0x5C8C, symSize: 0x150 }
-  - { offset: 0x1B7E6C, size: 0x8, addend: 0x0, symName: '+[OneSignalLifecycleObserver removeObserver]', symObjAddr: 0x368, symBinAddr: 0x5DDC, symSize: 0x60 }
-  - { offset: 0x1B7E9B, size: 0x8, addend: 0x0, symName: '-[OneSignalLifecycleObserver didBecomeActive]', symObjAddr: 0x3C8, symBinAddr: 0x5E3C, symSize: 0x110 }
-  - { offset: 0x1B7F3B, size: 0x8, addend: 0x0, symName: '-[OneSignalLifecycleObserver willResignActive]', symObjAddr: 0x4D8, symBinAddr: 0x5F4C, symSize: 0x68 }
-  - { offset: 0x1B7F6A, size: 0x8, addend: 0x0, symName: '-[OneSignalLifecycleObserver didEnterBackground]', symObjAddr: 0x540, symBinAddr: 0x5FB4, symSize: 0xAC }
-  - { offset: 0x1B7FC6, size: 0x8, addend: 0x0, symName: '-[OneSignalLifecycleObserver dealloc]', symObjAddr: 0x5EC, symBinAddr: 0x6060, symSize: 0x80 }
-  - { offset: 0x1B80AD, size: 0x8, addend: 0x0, symName: '-[DelayedConsentInitializationParameters initWithLaunchOptions:withAppId:]', symObjAddr: 0x0, symBinAddr: 0x60E0, symSize: 0x58 }
-  - { offset: 0x1B8117, size: 0x8, addend: 0x0, symName: '-[DelayedConsentInitializationParameters initWithLaunchOptions:withAppId:]', symObjAddr: 0x0, symBinAddr: 0x60E0, symSize: 0x58 }
-  - { offset: 0x1B816E, size: 0x8, addend: 0x0, symName: '-[DelayedConsentInitializationParameters launchOptions]', symObjAddr: 0x58, symBinAddr: 0x6138, symSize: 0x8 }
-  - { offset: 0x1B81A5, size: 0x8, addend: 0x0, symName: '-[DelayedConsentInitializationParameters setLaunchOptions:]', symObjAddr: 0x60, symBinAddr: 0x6140, symSize: 0x30 }
-  - { offset: 0x1B81E6, size: 0x8, addend: 0x0, symName: '-[DelayedConsentInitializationParameters appId]', symObjAddr: 0x90, symBinAddr: 0x6170, symSize: 0x8 }
-  - { offset: 0x1B821D, size: 0x8, addend: 0x0, symName: '-[DelayedConsentInitializationParameters setAppId:]', symObjAddr: 0x98, symBinAddr: 0x6178, symSize: 0x30 }
-  - { offset: 0x1B825E, size: 0x8, addend: 0x0, symName: '-[DelayedConsentInitializationParameters .cxx_destruct]', symObjAddr: 0xC8, symBinAddr: 0x61A8, symSize: 0x30 }
-  - { offset: 0x1B830F, size: 0x8, addend: 0x0, symName: '+[OneSignalAppDelegate oneSignalLoadedTagSelector]', symObjAddr: 0x0, symBinAddr: 0x61D8, symSize: 0x4 }
-  - { offset: 0x1B831D, size: 0x8, addend: 0x0, symName: '+[OneSignalAppDelegate oneSignalLoadedTagSelector]', symObjAddr: 0x0, symBinAddr: 0x61D8, symSize: 0x4 }
-  - { offset: 0x1B834C, size: 0x8, addend: 0x0, symName: '+[OneSignalAppDelegate traceCall:]', symObjAddr: 0x4, symBinAddr: 0x61DC, symSize: 0x14 }
-  - { offset: 0x1B83F0, size: 0x8, addend: 0x0, symName: '+[OSFocusTimeProcessorFactory focusTimeProcessors]', symObjAddr: 0x0, symBinAddr: 0x61F0, symSize: 0x50 }
-  - { offset: 0x1B8414, size: 0x8, addend: 0x0, symName: __focusTimeProcessors, symObjAddr: 0x2F30, symBinAddr: 0x230A8, symSize: 0x0 }
-  - { offset: 0x1B8423, size: 0x8, addend: 0x0, symName: '+[OSFocusTimeProcessorFactory focusTimeProcessors]', symObjAddr: 0x0, symBinAddr: 0x61F0, symSize: 0x50 }
-  - { offset: 0x1B8456, size: 0x8, addend: 0x0, symName: '+[OSFocusTimeProcessorFactory cancelFocusCall]', symObjAddr: 0x50, symBinAddr: 0x6240, symSize: 0x19C }
-  - { offset: 0x1B84B7, size: 0x8, addend: 0x0, symName: '+[OSFocusTimeProcessorFactory resetUnsentActiveTime]', symObjAddr: 0x1EC, symBinAddr: 0x63DC, symSize: 0x19C }
-  - { offset: 0x1B8518, size: 0x8, addend: 0x0, symName: '+[OSFocusTimeProcessorFactory createTimeProcessorWithInfluences:focusEventType:]', symObjAddr: 0x388, symBinAddr: 0x6578, symSize: 0x208 }
-  - { offset: 0x1B86C9, size: 0x8, addend: 0x0, symName: '-[OSDialogRequest initWithTitle:withMessage:withActionTitle:withCancelTitle:withCompletion:]', symObjAddr: 0x0, symBinAddr: 0x6780, symSize: 0x15C }
-  - { offset: 0x1B87A1, size: 0x8, addend: 0x0, symName: '-[OSDialogRequest initWithTitle:withMessage:withActionTitle:withCancelTitle:withCompletion:]', symObjAddr: 0x0, symBinAddr: 0x6780, symSize: 0x15C }
-  - { offset: 0x1B8828, size: 0x8, addend: 0x0, symName: '-[OSDialogRequest initWithTitle:withMessage:withActionTitles:withCancelTitle:withCompletion:]', symObjAddr: 0x15C, symBinAddr: 0x68DC, symSize: 0xFC }
-  - { offset: 0x1B88AF, size: 0x8, addend: 0x0, symName: '-[OSDialogRequest title]', symObjAddr: 0x258, symBinAddr: 0x69D8, symSize: 0x8 }
-  - { offset: 0x1B88E6, size: 0x8, addend: 0x0, symName: '-[OSDialogRequest setTitle:]', symObjAddr: 0x260, symBinAddr: 0x69E0, symSize: 0x30 }
-  - { offset: 0x1B8927, size: 0x8, addend: 0x0, symName: '-[OSDialogRequest message]', symObjAddr: 0x290, symBinAddr: 0x6A10, symSize: 0x8 }
-  - { offset: 0x1B895E, size: 0x8, addend: 0x0, symName: '-[OSDialogRequest setMessage:]', symObjAddr: 0x298, symBinAddr: 0x6A18, symSize: 0x30 }
-  - { offset: 0x1B899F, size: 0x8, addend: 0x0, symName: '-[OSDialogRequest actionTitles]', symObjAddr: 0x2C8, symBinAddr: 0x6A48, symSize: 0x8 }
-  - { offset: 0x1B89D6, size: 0x8, addend: 0x0, symName: '-[OSDialogRequest setActionTitles:]', symObjAddr: 0x2D0, symBinAddr: 0x6A50, symSize: 0x30 }
-  - { offset: 0x1B8A17, size: 0x8, addend: 0x0, symName: '-[OSDialogRequest cancelTitle]', symObjAddr: 0x300, symBinAddr: 0x6A80, symSize: 0x8 }
-  - { offset: 0x1B8A4E, size: 0x8, addend: 0x0, symName: '-[OSDialogRequest setCancelTitle:]', symObjAddr: 0x308, symBinAddr: 0x6A88, symSize: 0x30 }
-  - { offset: 0x1B8A8F, size: 0x8, addend: 0x0, symName: '-[OSDialogRequest completion]', symObjAddr: 0x338, symBinAddr: 0x6AB8, symSize: 0x8 }
-  - { offset: 0x1B8AC6, size: 0x8, addend: 0x0, symName: '-[OSDialogRequest setCompletion:]', symObjAddr: 0x340, symBinAddr: 0x6AC0, symSize: 0x8 }
-  - { offset: 0x1B8B05, size: 0x8, addend: 0x0, symName: '-[OSDialogRequest .cxx_destruct]', symObjAddr: 0x348, symBinAddr: 0x6AC8, symSize: 0x54 }
-  - { offset: 0x1B8BC4, size: 0x8, addend: 0x0, symName: '+[OneSignalTracker onFocus:]', symObjAddr: 0x0, symBinAddr: 0x6B1C, symSize: 0x64 }
-  - { offset: 0x1B8BE3, size: 0x8, addend: 0x0, symName: _lastOnFocusWasToBackground, symObjAddr: 0x9A8, symBinAddr: 0x22B60, symSize: 0x0 }
-  - { offset: 0x1B8BF4, size: 0x8, addend: 0x0, symName: '+[OneSignalTracker onFocus:]', symObjAddr: 0x0, symBinAddr: 0x6B1C, symSize: 0x64 }
-  - { offset: 0x1B8C33, size: 0x8, addend: 0x0, symName: '+[OneSignalTracker applicationBecameActive]', symObjAddr: 0x64, symBinAddr: 0x6B80, symSize: 0x144 }
-  - { offset: 0x1B8C62, size: 0x8, addend: 0x0, symName: '+[OneSignalTracker applicationBackgrounded]', symObjAddr: 0x1A8, symBinAddr: 0x6CC4, symSize: 0x188 }
-  - { offset: 0x1B8CD5, size: 0x8, addend: 0x0, symName: '+[OneSignalTracker onSessionEnded:]', symObjAddr: 0x330, symBinAddr: 0x6E4C, symSize: 0x108 }
-  - { offset: 0x1B8D48, size: 0x8, addend: 0x0, symName: '+[OneSignalTracker createFocusCallParams:onSessionEnded:]', symObjAddr: 0x438, symBinAddr: 0x6F54, symSize: 0x298 }
-  - { offset: 0x1B8E01, size: 0x8, addend: 0x0, symName: '+[OneSignalTracker updateLastClosedTime]', symObjAddr: 0x6D0, symBinAddr: 0x71EC, symSize: 0x74 }
-  - { offset: 0x1B8FAC, size: 0x8, addend: 0x0, symName: '-[OSBaseFocusTimeProcessor resetUnsentActiveTime]', symObjAddr: 0x0, symBinAddr: 0x7260, symSize: 0x10 }
-  - { offset: 0x1B900A, size: 0x8, addend: 0x0, symName: '-[OSBaseFocusTimeProcessor resetUnsentActiveTime]', symObjAddr: 0x0, symBinAddr: 0x7260, symSize: 0x10 }
-  - { offset: 0x1B903D, size: 0x8, addend: 0x0, symName: '-[OSBaseFocusTimeProcessor unsentActiveTimeUserDefaultsKey]', symObjAddr: 0x10, symBinAddr: 0x7270, symSize: 0xA0 }
-  - { offset: 0x1B90B1, size: 0x8, addend: 0x0, symName: '-[OSBaseFocusTimeProcessor saveUnsentActiveTime:]', symObjAddr: 0xB0, symBinAddr: 0x7310, symSize: 0x90 }
-  - { offset: 0x1B90F4, size: 0x8, addend: 0x0, symName: '-[OSBaseFocusTimeProcessor sendOnFocusCall:]', symObjAddr: 0x140, symBinAddr: 0x73A0, symSize: 0xAC }
-  - { offset: 0x1B914D, size: 0x8, addend: 0x0, symName: '-[OSBaseFocusTimeProcessor sendUnsentActiveTime:]', symObjAddr: 0x1EC, symBinAddr: 0x744C, symSize: 0xAC }
-  - { offset: 0x1B91A6, size: 0x8, addend: 0x0, symName: '-[OSBaseFocusTimeProcessor cancelDelayedJob]', symObjAddr: 0x298, symBinAddr: 0x74F8, symSize: 0xA0 }
-  - { offset: 0x1B91F0, size: 0x8, addend: 0x0, symName: '-[OSBaseFocusTimeProcessor getUnsentActiveTime]', symObjAddr: 0x338, symBinAddr: 0x7598, symSize: 0x98 }
-  - { offset: 0x1B9227, size: 0x8, addend: 0x0, symName: '-[OSBaseFocusTimeProcessor onFocusCallEnabled]', symObjAddr: 0x3D0, symBinAddr: 0x7630, symSize: 0x8 }
-  - { offset: 0x1B925E, size: 0x8, addend: 0x0, symName: '-[OSBaseFocusTimeProcessor .cxx_destruct]', symObjAddr: 0x3D8, symBinAddr: 0x7638, symSize: 0xC }
-  - { offset: 0x1B9374, size: 0x8, addend: 0x0, symName: '-[OSFocusCallParams initWithParamsAppId:timeElapsed:influenceParams:onSessionEnded:]', symObjAddr: 0x0, symBinAddr: 0x7644, symSize: 0x8C }
-  - { offset: 0x1B942A, size: 0x8, addend: 0x0, symName: '-[OSFocusCallParams initWithParamsAppId:timeElapsed:influenceParams:onSessionEnded:]', symObjAddr: 0x0, symBinAddr: 0x7644, symSize: 0x8C }
-  - { offset: 0x1B949D, size: 0x8, addend: 0x0, symName: '-[OSFocusCallParams description]', symObjAddr: 0x8C, symBinAddr: 0x76D0, symSize: 0xA4 }
-  - { offset: 0x1B94D4, size: 0x8, addend: 0x0, symName: '-[OSFocusCallParams appId]', symObjAddr: 0x130, symBinAddr: 0x7774, symSize: 0x8 }
-  - { offset: 0x1B950B, size: 0x8, addend: 0x0, symName: '-[OSFocusCallParams influenceParams]', symObjAddr: 0x138, symBinAddr: 0x777C, symSize: 0x8 }
-  - { offset: 0x1B9542, size: 0x8, addend: 0x0, symName: '-[OSFocusCallParams timeElapsed]', symObjAddr: 0x140, symBinAddr: 0x7784, symSize: 0x8 }
-  - { offset: 0x1B9577, size: 0x8, addend: 0x0, symName: '-[OSFocusCallParams onSessionEnded]', symObjAddr: 0x148, symBinAddr: 0x778C, symSize: 0x8 }
-  - { offset: 0x1B95AE, size: 0x8, addend: 0x0, symName: '-[OSFocusCallParams .cxx_destruct]', symObjAddr: 0x150, symBinAddr: 0x7794, symSize: 0x30 }
-  - { offset: 0x1B965D, size: 0x8, addend: 0x0, symName: '-[OSPendingCallbacks successBlock]', symObjAddr: 0x0, symBinAddr: 0x77C4, symSize: 0xC }
-  - { offset: 0x1B979A, size: 0x8, addend: 0x0, symName: '-[OSPendingCallbacks successBlock]', symObjAddr: 0x0, symBinAddr: 0x77C4, symSize: 0xC }
-  - { offset: 0x1B97D1, size: 0x8, addend: 0x0, symName: '-[OSPendingCallbacks setSuccessBlock:]', symObjAddr: 0xC, symBinAddr: 0x77D0, symSize: 0x8 }
-  - { offset: 0x1B9810, size: 0x8, addend: 0x0, symName: '-[OSPendingCallbacks failureBlock]', symObjAddr: 0x14, symBinAddr: 0x77D8, symSize: 0xC }
-  - { offset: 0x1B9847, size: 0x8, addend: 0x0, symName: '-[OSPendingCallbacks setFailureBlock:]', symObjAddr: 0x20, symBinAddr: 0x77E4, symSize: 0x8 }
-  - { offset: 0x1B9886, size: 0x8, addend: 0x0, symName: '-[OSPendingCallbacks .cxx_destruct]', symObjAddr: 0x28, symBinAddr: 0x77EC, symSize: 0x30 }
-  - { offset: 0x1B9935, size: 0x8, addend: 0x0, symName: '+[UIApplication(OneSignal) applicationIsActive]', symObjAddr: 0x0, symBinAddr: 0x781C, symSize: 0xC8 }
-  - { offset: 0x1B9943, size: 0x8, addend: 0x0, symName: '+[UIApplication(OneSignal) applicationIsActive]', symObjAddr: 0x0, symBinAddr: 0x781C, symSize: 0xC8 }
-  - { offset: 0x1B9995, size: 0x8, addend: 0x0, symName: '+[UIApplication(OneSignal) displayBounds]', symObjAddr: 0xC8, symBinAddr: 0x78E4, symSize: 0xF4 }
-  - { offset: 0x1B9A5E, size: 0x8, addend: 0x0, symName: '-[OSBackgroundTaskHandlerImpl init]', symObjAddr: 0x0, symBinAddr: 0x79D8, symSize: 0x64 }
-  - { offset: 0x1B9A78, size: 0x8, addend: 0x0, symName: _tasks, symObjAddr: 0x2810, symBinAddr: 0x23040, symSize: 0x0 }
-  - { offset: 0x1B9AA0, size: 0x8, addend: 0x0, symName: '-[OSBackgroundTaskHandlerImpl init]', symObjAddr: 0x0, symBinAddr: 0x79D8, symSize: 0x64 }
-  - { offset: 0x1B9AD7, size: 0x8, addend: 0x0, symName: '-[OSBackgroundTaskHandlerImpl beginBackgroundTask:]', symObjAddr: 0x64, symBinAddr: 0x7A3C, symSize: 0x16C }
-  - { offset: 0x1B9B2A, size: 0x8, addend: 0x0, symName: '___51-[OSBackgroundTaskHandlerImpl beginBackgroundTask:]_block_invoke', symObjAddr: 0x1D0, symBinAddr: 0x7BA8, symSize: 0x78 }
-  - { offset: 0x1B9B79, size: 0x8, addend: 0x0, symName: '-[OSBackgroundTaskHandlerImpl endBackgroundTask:]', symObjAddr: 0x298, symBinAddr: 0x7C20, symSize: 0x120 }
-  - { offset: 0x1B9BD3, size: 0x8, addend: 0x0, symName: '-[OSBackgroundTaskHandlerImpl setTaskInvalid:]', symObjAddr: 0x3B8, symBinAddr: 0x7D40, symSize: 0xA8 }
-  - { offset: 0x1B9D3C, size: 0x8, addend: 0x0, symName: '+[OneSignalTrackIAP canTrack]', symObjAddr: 0x0, symBinAddr: 0x7DE8, symSize: 0x60 }
-  - { offset: 0x1B9D56, size: 0x8, addend: 0x0, symName: _singleInstance, symObjAddr: 0x2FD0, symBinAddr: 0x230B8, symSize: 0x0 }
-  - { offset: 0x1B9D83, size: 0x8, addend: 0x0, symName: _skPaymentQueue, symObjAddr: 0x2FC8, symBinAddr: 0x230B0, symSize: 0x0 }
-  - { offset: 0x1B9DAC, size: 0x8, addend: 0x0, symName: _sKProductsRequestClass, symObjAddr: 0x2FE0, symBinAddr: 0x230C8, symSize: 0x0 }
-  - { offset: 0x1B9DC2, size: 0x8, addend: 0x0, symName: _productsRequest, symObjAddr: 0x2FD8, symBinAddr: 0x230C0, symSize: 0x0 }
-  - { offset: 0x1B9DF8, size: 0x8, addend: 0x0, symName: _skusToTrack, symObjAddr: 0x2FE8, symBinAddr: 0x23048, symSize: 0x0 }
-  - { offset: 0x1B9E28, size: 0x8, addend: 0x0, symName: '+[OneSignalTrackIAP canTrack]', symObjAddr: 0x0, symBinAddr: 0x7DE8, symSize: 0x60 }
-  - { offset: 0x1B9E81, size: 0x8, addend: 0x0, symName: '+[OneSignalTrackIAP sharedInstance]', symObjAddr: 0x60, symBinAddr: 0x7E48, symSize: 0x88 }
-  - { offset: 0x1B9EB4, size: 0x8, addend: 0x0, symName: '-[OneSignalTrackIAP init]', symObjAddr: 0xE8, symBinAddr: 0x7ED0, symSize: 0x6C }
-  - { offset: 0x1B9EEB, size: 0x8, addend: 0x0, symName: '-[OneSignalTrackIAP dealloc]', symObjAddr: 0x154, symBinAddr: 0x7F3C, symSize: 0xBC }
-  - { offset: 0x1B9F72, size: 0x8, addend: 0x0, symName: '-[OneSignalTrackIAP paymentQueue:updatedTransactions:]', symObjAddr: 0x210, symBinAddr: 0x7FF8, symSize: 0x35C }
-  - { offset: 0x1BA042, size: 0x8, addend: 0x0, symName: '-[OneSignalTrackIAP getProductInfo:]', symObjAddr: 0x56C, symBinAddr: 0x8354, symSize: 0xF0 }
-  - { offset: 0x1BA0BD, size: 0x8, addend: 0x0, symName: '-[OneSignalTrackIAP productsRequest:didReceiveResponse:]', symObjAddr: 0x65C, symBinAddr: 0x8444, symSize: 0x320 }
-  - { offset: 0x1BA1E6, size: 0x8, addend: 0x0, symName: '-[OSAttributedFocusTimeProcessor init]', symObjAddr: 0x0, symBinAddr: 0x8764, symSize: 0x58 }
-  - { offset: 0x1BA25D, size: 0x8, addend: 0x0, symName: '-[OSAttributedFocusTimeProcessor init]', symObjAddr: 0x0, symBinAddr: 0x8764, symSize: 0x58 }
-  - { offset: 0x1BA294, size: 0x8, addend: 0x0, symName: '-[OSAttributedFocusTimeProcessor unsentActiveTimeUserDefaultsKey]', symObjAddr: 0x58, symBinAddr: 0x87BC, symSize: 0xC }
-  - { offset: 0x1BA2C7, size: 0x8, addend: 0x0, symName: '-[OSAttributedFocusTimeProcessor sendOnFocusCall:]', symObjAddr: 0x64, symBinAddr: 0x87C8, symSize: 0xF0 }
-  - { offset: 0x1BA32A, size: 0x8, addend: 0x0, symName: '-[OSAttributedFocusTimeProcessor sendUnsentActiveTime:]', symObjAddr: 0x154, symBinAddr: 0x88B8, symSize: 0xC0 }
-  - { offset: 0x1BA37D, size: 0x8, addend: 0x0, symName: '-[OSAttributedFocusTimeProcessor sendOnFocusCallWithParams:totalTimeActive:]', symObjAddr: 0x214, symBinAddr: 0x8978, symSize: 0x1D8 }
-  - { offset: 0x1BA3D0, size: 0x8, addend: 0x0, symName: '-[OSAttributedFocusTimeProcessor sendBackgroundAttributedSessionTimeWithNSTimer:]', symObjAddr: 0x3EC, symBinAddr: 0x8B50, symSize: 0x90 }
-  - { offset: 0x1BA443, size: 0x8, addend: 0x0, symName: '-[OSAttributedFocusTimeProcessor sendBackgroundAttributedSessionTimeWithParams:withTotalTimeActive:]', symObjAddr: 0x47C, symBinAddr: 0x8BE0, symSize: 0x15C }
-  - { offset: 0x1BA50E, size: 0x8, addend: 0x0, symName: '___100-[OSAttributedFocusTimeProcessor sendBackgroundAttributedSessionTimeWithParams:withTotalTimeActive:]_block_invoke', symObjAddr: 0x5D8, symBinAddr: 0x8D3C, symSize: 0x6C }
-  - { offset: 0x1BA56D, size: 0x8, addend: 0x0, symName: '___100-[OSAttributedFocusTimeProcessor sendBackgroundAttributedSessionTimeWithParams:withTotalTimeActive:]_block_invoke_2', symObjAddr: 0x644, symBinAddr: 0x8DA8, symSize: 0x74 }
-  - { offset: 0x1BA5B8, size: 0x8, addend: 0x0, symName: '___100-[OSAttributedFocusTimeProcessor sendBackgroundAttributedSessionTimeWithParams:withTotalTimeActive:]_block_invoke.51', symObjAddr: 0x6C8, symBinAddr: 0x8E1C, symSize: 0x38 }
-  - { offset: 0x1BA5EB, size: 0x8, addend: 0x0, symName: '-[OSAttributedFocusTimeProcessor cancelDelayedJob]', symObjAddr: 0x760, symBinAddr: 0x8E54, symSize: 0x58 }
-  - { offset: 0x1BA61E, size: 0x8, addend: 0x0, symName: '-[OSAttributedFocusTimeProcessor .cxx_destruct]', symObjAddr: 0x7B8, symBinAddr: 0x8EAC, symSize: 0x14 }
-  - { offset: 0x1BA914, size: 0x8, addend: 0x0, symName: '+[OneSignalDialogController sharedInstance]', symObjAddr: 0x0, symBinAddr: 0x8EC0, symSize: 0x44 }
-  - { offset: 0x1BA927, size: 0x8, addend: 0x0, symName: '+[OneSignalDialogController sharedInstance]', symObjAddr: 0x0, symBinAddr: 0x8EC0, symSize: 0x44 }
-  - { offset: 0x1BA951, size: 0x8, addend: 0x0, symName: _sharedInstance.sharedInstance, symObjAddr: 0x6C58, symBinAddr: 0x230D0, symSize: 0x0 }
-  - { offset: 0x1BA967, size: 0x8, addend: 0x0, symName: _sharedInstance.onceToken, symObjAddr: 0x6C60, symBinAddr: 0x230D8, symSize: 0x0 }
-  - { offset: 0x1BAA27, size: 0x8, addend: 0x0, symName: '+[OneSignalDialogController sharedInstance].cold.1', symObjAddr: 0xA54, symBinAddr: 0x10610, symSize: 0x14 }
-  - { offset: 0x1BAA43, size: 0x8, addend: 0x0, symName: '+[OneSignalDialogController sharedInstance].cold.1', symObjAddr: 0xA54, symBinAddr: 0x10610, symSize: 0x14 }
-  - { offset: 0x1BAA55, size: 0x8, addend: 0x0, symName: '___43+[OneSignalDialogController sharedInstance]_block_invoke', symObjAddr: 0x44, symBinAddr: 0x8F04, symSize: 0x58 }
-  - { offset: 0x1BAA7C, size: 0x8, addend: 0x0, symName: '-[OneSignalDialogController presentDialogWithTitle:withMessage:withActions:cancelTitle:withActionCompletion:]', symObjAddr: 0x9C, symBinAddr: 0x8F5C, symSize: 0x130 }
-  - { offset: 0x1BAB28, size: 0x8, addend: 0x0, symName: '___109-[OneSignalDialogController presentDialogWithTitle:withMessage:withActions:cancelTitle:withActionCompletion:]_block_invoke', symObjAddr: 0x1CC, symBinAddr: 0x908C, symSize: 0xE8 }
-  - { offset: 0x1BABCE, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s48s56s64s72b, symObjAddr: 0x2B4, symBinAddr: 0x9174, symSize: 0x54 }
-  - { offset: 0x1BABF7, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s48s56s64s72s, symObjAddr: 0x308, symBinAddr: 0x91C8, symSize: 0x48 }
-  - { offset: 0x1BAC16, size: 0x8, addend: 0x0, symName: '-[OneSignalDialogController displayDialog:]', symObjAddr: 0x350, symBinAddr: 0x9210, symSize: 0x290 }
-  - { offset: 0x1BACB7, size: 0x8, addend: 0x0, symName: '___43-[OneSignalDialogController displayDialog:]_block_invoke', symObjAddr: 0x5E0, symBinAddr: 0x94A0, symSize: 0xC }
-  - { offset: 0x1BAD02, size: 0x8, addend: 0x0, symName: '___43-[OneSignalDialogController displayDialog:]_block_invoke.23', symObjAddr: 0x5FC, symBinAddr: 0x94AC, symSize: 0x10 }
-  - { offset: 0x1BAD5D, size: 0x8, addend: 0x0, symName: '-[OneSignalDialogController alertView:clickedButtonAtIndex:]', symObjAddr: 0x60C, symBinAddr: 0x94BC, symSize: 0x8 }
-  - { offset: 0x1BADA8, size: 0x8, addend: 0x0, symName: '-[OneSignalDialogController delayResult:]', symObjAddr: 0x614, symBinAddr: 0x94C4, symSize: 0x7C }
-  - { offset: 0x1BAE4D, size: 0x8, addend: 0x0, symName: '___41-[OneSignalDialogController delayResult:]_block_invoke', symObjAddr: 0x690, symBinAddr: 0x9540, symSize: 0x1A4 }
-  - { offset: 0x1BAEDE, size: 0x8, addend: 0x0, symName: '-[OneSignalDialogController clearQueue]', symObjAddr: 0x834, symBinAddr: 0x96E4, symSize: 0x3C }
-  - { offset: 0x1BAF11, size: 0x8, addend: 0x0, symName: '+[OneSignalDialogController visibleViewController]', symObjAddr: 0x870, symBinAddr: 0x9720, symSize: 0x90 }
-  - { offset: 0x1BAF54, size: 0x8, addend: 0x0, symName: '+[OneSignalDialogController getVisibleViewControllerFrom:]', symObjAddr: 0x900, symBinAddr: 0x97B0, symSize: 0x110 }
-  - { offset: 0x1BAF97, size: 0x8, addend: 0x0, symName: '-[OneSignalDialogController queue]', symObjAddr: 0xA10, symBinAddr: 0x98C0, symSize: 0x8 }
-  - { offset: 0x1BAFCE, size: 0x8, addend: 0x0, symName: '-[OneSignalDialogController setQueue:]', symObjAddr: 0xA18, symBinAddr: 0x98C8, symSize: 0x30 }
-  - { offset: 0x1BB00F, size: 0x8, addend: 0x0, symName: '-[OneSignalDialogController .cxx_destruct]', symObjAddr: 0xA48, symBinAddr: 0x98F8, symSize: 0xC }
-  - { offset: 0x1BB458, size: 0x8, addend: 0x0, symName: '_$sSo9OneSignalC0aB9FrameworkE29addUserJwtInvalidatedListeneryy0abE006OSUserfgH0_pFZ', symObjAddr: 0x0, symBinAddr: 0x9904, symSize: 0x28 }
-  - { offset: 0x1BB58B, size: 0x8, addend: 0x0, symName: '_$sSo9OneSignalC0aB9FrameworkE29addUserJwtInvalidatedListeneryy0abE006OSUserfgH0_pFZ', symObjAddr: 0x0, symBinAddr: 0x9904, symSize: 0x28 }
-  - { offset: 0x1BB5C0, size: 0x8, addend: 0x0, symName: '_$sSo9OneSignalC0aB9FrameworkE32removeUserJwtInvalidatedListeneryy0abE006OSUserfgH0_pFZ', symObjAddr: 0x28, symBinAddr: 0x992C, symSize: 0x28 }
-  - { offset: 0x1BB5FC, size: 0x8, addend: 0x0, symName: '_$sSo9OneSignalC0aB9FrameworkE4User0abD06OSUser_pvgZ', symObjAddr: 0x50, symBinAddr: 0x9954, symSize: 0x2C }
-  - { offset: 0x1BB640, size: 0x8, addend: 0x0, symName: '_$sSo9OneSignalC0aB9FrameworkE13NotificationsSo15OSNotifications_pXpvgZ', symObjAddr: 0x7C, symBinAddr: 0x9980, symSize: 0x24 }
-  - { offset: 0x1BB684, size: 0x8, addend: 0x0, symName: '_$sSo9OneSignalC0aB9FrameworkE7SessionSo9OSSession_pXpvgZ', symObjAddr: 0xA0, symBinAddr: 0x99A4, symSize: 0x24 }
-  - { offset: 0x1BB6C8, size: 0x8, addend: 0x0, symName: '_$sSo9OneSignalC0aB9FrameworkE13InAppMessagesSo04OSIneF0_pXpvgZ', symObjAddr: 0xC4, symBinAddr: 0x99C8, symSize: 0x24 }
-  - { offset: 0x1BB70C, size: 0x8, addend: 0x0, symName: '_$sSo9OneSignalC0aB9FrameworkE5DebugSo7OSDebug_pXpvgZ', symObjAddr: 0xE8, symBinAddr: 0x99EC, symSize: 0x24 }
-  - { offset: 0x1BB750, size: 0x8, addend: 0x0, symName: '_$sSo9OneSignalC0aB9FrameworkE8LocationSo10OSLocation_pXpvgZ', symObjAddr: 0x10C, symBinAddr: 0x9A10, symSize: 0x24 }
-  - { offset: 0x1BB794, size: 0x8, addend: 0x0, symName: '_$sSo9OneSignalC0aB9FrameworkE14LiveActivities0aB6OSCore06OSLiveE0_pXpvgZ', symObjAddr: 0x130, symBinAddr: 0x9A34, symSize: 0x24 }
-  - { offset: 0x1BB9CF, size: 0x8, addend: 0x0, symName: '_$sSo7OSDebugP18OneSignalFrameworkE13setAlertLevelyySo15ONE_S_LOG_LEVELVFZ', symObjAddr: 0x154, symBinAddr: 0x9A58, symSize: 0x28 }
-  - { offset: 0x1BBA0E, size: 0x8, addend: 0x0, symName: '_$sSo7OSDebugP18OneSignalFrameworkE14addLogListeneryySo05OSLogG0_pFZ', symObjAddr: 0x17C, symBinAddr: 0x9A80, symSize: 0x28 }
-  - { offset: 0x1BBA4D, size: 0x8, addend: 0x0, symName: '_$sSo7OSDebugP18OneSignalFrameworkE17removeLogListeneryySo05OSLogG0_pFZ', symObjAddr: 0x1A4, symBinAddr: 0x9AA8, symSize: 0x28 }
-  - { offset: 0x1BBAD4, size: 0x8, addend: 0x0, symName: '_$sSo15OSInAppMessagesP18OneSignalFrameworkE6pausedSbvgZ', symObjAddr: 0x1CC, symBinAddr: 0x9AD0, symSize: 0x1C }
-  - { offset: 0x1BBB03, size: 0x8, addend: 0x0, symName: '_$sSo15OSInAppMessagesP18OneSignalFrameworkE6pausedSbvpZSoAARzlxmTK', symObjAddr: 0x1E8, symBinAddr: 0x9AEC, symSize: 0x2C }
-  - { offset: 0x1BBB26, size: 0x8, addend: 0x0, symName: '_$sSo15OSInAppMessagesP18OneSignalFrameworkE6pausedSbvpZSoAARzlxmTk', symObjAddr: 0x214, symBinAddr: 0x9B18, symSize: 0x24 }
-  - { offset: 0x1BBB49, size: 0x8, addend: 0x0, symName: '_$sSbIegy_SbIeyBy_TR', symObjAddr: 0x4B4, symBinAddr: 0x9DB8, symSize: 0x3C }
-  - { offset: 0x1BBB61, size: 0x8, addend: 0x0, symName: _block_copy_helper, symObjAddr: 0x4F0, symBinAddr: 0x9DF4, symSize: 0x14 }
-  - { offset: 0x1BBB75, size: 0x8, addend: 0x0, symName: _block_destroy_helper, symObjAddr: 0x504, symBinAddr: 0x9E08, symSize: 0x8 }
-  - { offset: 0x1BBB89, size: 0x8, addend: 0x0, symName: '_$sSo10OSLocationP18OneSignalFrameworkE8isSharedSbvpZSoAARzlxmTK', symObjAddr: 0x578, symBinAddr: 0x9E7C, symSize: 0x2C }
-  - { offset: 0x1BBBAC, size: 0x8, addend: 0x0, symName: '_$sSo10OSLocationP18OneSignalFrameworkE8isSharedSbvpZSoAARzlxmTk', symObjAddr: 0x5A4, symBinAddr: 0x9EA8, symSize: 0x24 }
-  - { offset: 0x1BBBD0, size: 0x8, addend: 0x0, symName: '_$sSo15OSInAppMessagesP18OneSignalFrameworkE6pausedSbvsZ', symObjAddr: 0x238, symBinAddr: 0x9B3C, symSize: 0x28 }
-  - { offset: 0x1BBC34, size: 0x8, addend: 0x0, symName: '_$sSo15OSInAppMessagesP18OneSignalFrameworkE6pausedSbvMZ', symObjAddr: 0x260, symBinAddr: 0x9B64, symSize: 0x3C }
-  - { offset: 0x1BBCAF, size: 0x8, addend: 0x0, symName: '_$sSo15OSInAppMessagesP18OneSignalFrameworkE6pausedSbvMZ.resume.0', symObjAddr: 0x29C, symBinAddr: 0x9BA0, symSize: 0x2C }
-  - { offset: 0x1BBCEE, size: 0x8, addend: 0x0, symName: '_$sSo15OSInAppMessagesP18OneSignalFrameworkE20addLifecycleListeneryySo0ab7MessagehI0_pFZ', symObjAddr: 0x2C8, symBinAddr: 0x9BCC, symSize: 0x28 }
-  - { offset: 0x1BBD2D, size: 0x8, addend: 0x0, symName: '_$sSo15OSInAppMessagesP18OneSignalFrameworkE23removeLifecycleListeneryySo0ab7MessagehI0_pFZ', symObjAddr: 0x2F0, symBinAddr: 0x9BF4, symSize: 0x28 }
-  - { offset: 0x1BBD6C, size: 0x8, addend: 0x0, symName: '_$sSo15OSInAppMessagesP18OneSignalFrameworkE16addClickListeneryySo0ab7MessagehI0_pFZ', symObjAddr: 0x318, symBinAddr: 0x9C1C, symSize: 0x28 }
-  - { offset: 0x1BBDAB, size: 0x8, addend: 0x0, symName: '_$sSo15OSInAppMessagesP18OneSignalFrameworkE19removeClickListeneryySo0ab7MessagehI0_pFZ', symObjAddr: 0x340, symBinAddr: 0x9C44, symSize: 0x28 }
-  - { offset: 0x1BBE38, size: 0x8, addend: 0x0, symName: '_$sSo9OSSessionP18OneSignalFrameworkE10addOutcomeyySS_So8NSNumberCtFZ', symObjAddr: 0x368, symBinAddr: 0x9C6C, symSize: 0x5C }
-  - { offset: 0x1BBF58, size: 0x8, addend: 0x0, symName: '_$sSo15OSNotificationsP18OneSignalFrameworkE10permissionSbvgZ', symObjAddr: 0x3C4, symBinAddr: 0x9CC8, symSize: 0x1C }
-  - { offset: 0x1BBF87, size: 0x8, addend: 0x0, symName: '_$sSo15OSNotificationsP18OneSignalFrameworkE20canRequestPermissionSbvgZ', symObjAddr: 0x3E0, symBinAddr: 0x9CE4, symSize: 0x1C }
-  - { offset: 0x1BBFB6, size: 0x8, addend: 0x0, symName: '_$sSo15OSNotificationsP18OneSignalFrameworkE16permissionNativeSo24OSNotificationPermissionVvgZ', symObjAddr: 0x3FC, symBinAddr: 0x9D00, symSize: 0x18 }
-  - { offset: 0x1BBFE5, size: 0x8, addend: 0x0, symName: '_$sSo15OSNotificationsP18OneSignalFrameworkE35registerForProvisionalAuthorizationyyySbcSgFZ', symObjAddr: 0x414, symBinAddr: 0x9D18, symSize: 0xA0 }
-  - { offset: 0x1BC024, size: 0x8, addend: 0x0, symName: '_$sSo15OSNotificationsP18OneSignalFrameworkE21addPermissionObserveryySo014OSNotificationfG0_pFZ', symObjAddr: 0x50C, symBinAddr: 0x9E10, symSize: 0x28 }
-  - { offset: 0x1BC063, size: 0x8, addend: 0x0, symName: '_$sSo15OSNotificationsP18OneSignalFrameworkE24removePermissionObserveryySo014OSNotificationfG0_pFZ', symObjAddr: 0x534, symBinAddr: 0x9E38, symSize: 0x28 }
-  - { offset: 0x1BC0A2, size: 0x8, addend: 0x0, symName: '_$sSo10OSLocationP18OneSignalFrameworkE8isSharedSbvgZ', symObjAddr: 0x55C, symBinAddr: 0x9E60, symSize: 0x1C }
-  - { offset: 0x1BC0C7, size: 0x8, addend: 0x0, symName: '_$sSo10OSLocationP18OneSignalFrameworkE8isSharedSbvsZ', symObjAddr: 0x5C8, symBinAddr: 0x9ECC, symSize: 0x28 }
-  - { offset: 0x1BC110, size: 0x8, addend: 0x0, symName: '_$sSo10OSLocationP18OneSignalFrameworkE8isSharedSbvMZ', symObjAddr: 0x5F0, symBinAddr: 0x9EF4, symSize: 0x3C }
-  - { offset: 0x1BC186, size: 0x8, addend: 0x0, symName: '_$sSo10OSLocationP18OneSignalFrameworkE8isSharedSbvMZ.resume.0', symObjAddr: 0x62C, symBinAddr: 0x9F30, symSize: 0x2C }
-  - { offset: 0x1BC848, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC6shared33_F39A6AE15C6363C6D631ABDC5E87027DLL_WZ', symObjAddr: 0x0, symBinAddr: 0x9F8C, symSize: 0x308 }
-  - { offset: 0x1BC947, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC18notificationCenter10usesScenes19beginBackgroundTask03endlM019remoteLoggerFactoryACSo014NSNotificationH0C_SbycySScySSc0aB6OSCore018OSStructuredRemoteP8Protocol_pAA0dP9ProvidersVctcfcfA_', symObjAddr: 0x308, symBinAddr: 0xA294, symSize: 0x24 }
-  - { offset: 0x1BC95B, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC9installId33_F39A6AE15C6363C6D631ABDC5E87027DLL_WZ', symObjAddr: 0x650, symBinAddr: 0xA5DC, symSize: 0x24 }
-  - { offset: 0x1BC975, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC10stateQueue33_F39A6AE15C6363C6D631ABDC5E87027DLLSo17OS_dispatch_queueCvpfi', symObjAddr: 0x7E8, symBinAddr: 0xA774, symSize: 0x190 }
-  - { offset: 0x1BC9DA, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC12appStateLock33_F39A6AE15C6363C6D631ABDC5E87027DLLSo6NSLockCvpfi', symObjAddr: 0x978, symBinAddr: 0xA904, symSize: 0x1C }
-  - { offset: 0x1BCA1E, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC13configuration33_F39A6AE15C6363C6D631ABDC5E87027DLLAA0dE13ConfigurationVvpfi', symObjAddr: 0x994, symBinAddr: 0xA920, symSize: 0x34 }
-  - { offset: 0x1BCA36, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC23configurationGeneration33_F39A6AE15C6363C6D631ABDC5E87027DLLSivpfi', symObjAddr: 0x9C8, symBinAddr: 0xA954, symSize: 0x8 }
-  - { offset: 0x1BCA4E, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC12remoteLogger33_F39A6AE15C6363C6D631ABDC5E87027DLL0aB6OSCore018OSStructuredRemoteH8Protocol_pSgvpfi', symObjAddr: 0x9D0, symBinAddr: 0xA95C, symSize: 0xC }
-  - { offset: 0x1BCA66, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC8appState33_F39A6AE15C6363C6D631ABDC5E87027DLLSSvpfi', symObjAddr: 0x9DC, symBinAddr: 0xA968, symSize: 0x18 }
-  - { offset: 0x1BCA7E, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC18notificationTokens33_F39A6AE15C6363C6D631ABDC5E87027DLLSaySo8NSObject_pGvpfi', symObjAddr: 0x9F4, symBinAddr: 0xA980, symSize: 0xC }
-  - { offset: 0x1BCB69, size: 0x8, addend: 0x0, symName: '_$sSo17OS_dispatch_queueCMa', symObjAddr: 0xE5C, symBinAddr: 0xADE8, symSize: 0x44 }
-  - { offset: 0x1BCB7D, size: 0x8, addend: 0x0, symName: '_$sSo17OS_dispatch_queueC8DispatchE10AttributesVAEs10SetAlgebraACWl', symObjAddr: 0xEA0, symBinAddr: 0xAE2C, symSize: 0x44 }
-  - { offset: 0x1BCB91, size: 0x8, addend: 0x0, symName: ___swift_instantiateConcreteTypeFromMangledNameV2, symObjAddr: 0xEE4, symBinAddr: 0xAE70, symSize: 0x50 }
-  - { offset: 0x1BCBA5, size: 0x8, addend: 0x0, symName: '_$sSaySo17OS_dispatch_queueC8DispatchE10AttributesVGSayxGSTsWl', symObjAddr: 0xF34, symBinAddr: 0xAEC0, symSize: 0x50 }
-  - { offset: 0x1BCBB9, size: 0x8, addend: 0x0, symName: ___swift_instantiateConcreteTypeFromMangledNameAbstractV2, symObjAddr: 0xF84, symBinAddr: 0xAF10, symSize: 0x54 }
-  - { offset: 0x1BCC9A, size: 0x8, addend: 0x0, symName: '_$sIeg_IeyB_TR', symObjAddr: 0x212C, symBinAddr: 0xC0B8, symSize: 0x2C }
-  - { offset: 0x1BCD70, size: 0x8, addend: 0x0, symName: '_$sIeg_IyB_TR', symObjAddr: 0x2568, symBinAddr: 0xC4F4, symSize: 0x20 }
-  - { offset: 0x1BCD9E, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerCfETo', symObjAddr: 0x262C, symBinAddr: 0xC560, symSize: 0xCC }
-  - { offset: 0x1BCE1A, size: 0x8, addend: 0x0, symName: '_$s10Foundation12NotificationVIeghn_So14NSNotificationCIeyBhy_TR', symObjAddr: 0x2A64, symBinAddr: 0xC998, symSize: 0xA4 }
-  - { offset: 0x1BCE32, size: 0x8, addend: 0x0, symName: '_$ss29getContiguousArrayStorageType3fors01_bcD0CyxGmxm_tlFSo8NSObject_p_Ttg5', symObjAddr: 0x2D58, symBinAddr: 0xCC8C, symSize: 0x14 }
-  - { offset: 0x1BCE55, size: 0x8, addend: 0x0, symName: '_$ss22__RawDictionaryStorageC4find_9hashValues10_HashTableV6BucketV6bucket_Sb5foundtx_SitSHRzlFs11AnyHashableV_Tg5', symObjAddr: 0x2D6C, symBinAddr: 0xCCA0, symSize: 0xBC }
-  - { offset: 0x1BCE82, size: 0x8, addend: 0x0, symName: '_$ss22__RawDictionaryStorageC4findys10_HashTableV6BucketV6bucket_Sb5foundtxSHRzlFs11AnyHashableV_Tg5', symObjAddr: 0x2E28, symBinAddr: 0xCD5C, symSize: 0x30 }
-  - { offset: 0x1BCEBA, size: 0x8, addend: 0x0, symName: '_$ss22_ContiguousArrayBufferV19_uninitializedCount15minimumCapacityAByxGSi_SitcfCSo8NSObject_p_Tt1g5', symObjAddr: 0x2E58, symBinAddr: 0xCD8C, symSize: 0x80 }
-  - { offset: 0x1BCF3D, size: 0x8, addend: 0x0, symName: '_$ss12_ArrayBufferV20_consumeAndCreateNew14bufferIsUnique15minimumCapacity13growForAppendAByxGSb_SiSbtFSo8NSObject_p_Tg5', symObjAddr: 0x2ED8, symBinAddr: 0xCE0C, symSize: 0x128 }
-  - { offset: 0x1BD08B, size: 0x8, addend: 0x0, symName: '_$ss12_ArrayBufferV13_copyContents8subRange12initializingSpyxGSnySiG_AFtFSo8NSObject_p_Tg5', symObjAddr: 0x3000, symBinAddr: 0xCF34, symSize: 0x124 }
-  - { offset: 0x1BD181, size: 0x8, addend: 0x0, symName: '_$sSa034_makeUniqueAndReserveCapacityIfNotB0yyFSo8NSObject_p_Tg5', symObjAddr: 0x3124, symBinAddr: 0xD058, symSize: 0x70 }
-  - { offset: 0x1BD211, size: 0x8, addend: 0x0, symName: '_$ss12_ArrayBufferV19_getElementSlowPathyyXlSiFSo8NSObject_p_Tg5', symObjAddr: 0x3194, symBinAddr: 0xD0C8, symSize: 0x1A4 }
-  - { offset: 0x1BD2C4, size: 0x8, addend: 0x0, symName: '_$sIg_Ieg_TRTA', symObjAddr: 0x386C, symBinAddr: 0xD7A0, symSize: 0x20 }
-  - { offset: 0x1BD2ED, size: 0x8, addend: 0x0, symName: _block_copy_helper, symObjAddr: 0x388C, symBinAddr: 0xD7C0, symSize: 0x14 }
-  - { offset: 0x1BD301, size: 0x8, addend: 0x0, symName: _block_destroy_helper, symObjAddr: 0x38A0, symBinAddr: 0xD7D4, symSize: 0x8 }
-  - { offset: 0x1BD315, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC10captureLog4with7message13exceptionType0K7Message0K10StacktraceySo15ONE_S_LOG_LEVELV_S2SSgA2LtFyycfU_TA', symObjAddr: 0x3910, symBinAddr: 0xD844, symSize: 0x130 }
-  - { offset: 0x1BD39B, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC10forceFlush10completionyyyc_tFyycfU_TA', symObjAddr: 0x3A50, symBinAddr: 0xD984, symSize: 0xB0 }
-  - { offset: 0x1BD3E4, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerCMa', symObjAddr: 0x3B00, symBinAddr: 0xDA34, symSize: 0x20 }
-  - { offset: 0x1BD3F8, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework23OSRemoteLoggerProvidersVwCP', symObjAddr: 0x3B20, symBinAddr: 0xDA54, symSize: 0x2C }
-  - { offset: 0x1BD40C, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework23OSRemoteLoggerProvidersVwxx', symObjAddr: 0x3B4C, symBinAddr: 0xDA80, symSize: 0x50 }
-  - { offset: 0x1BD420, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework23OSRemoteLoggerProvidersVwcp', symObjAddr: 0x3B9C, symBinAddr: 0xDAD0, symSize: 0xA8 }
-  - { offset: 0x1BD434, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework23OSRemoteLoggerProvidersVwca', symObjAddr: 0x3C44, symBinAddr: 0xDB78, symSize: 0xF0 }
-  - { offset: 0x1BD448, size: 0x8, addend: 0x0, symName: ___swift_memcpy112_8, symObjAddr: 0x3D34, symBinAddr: 0xDC68, symSize: 0x24 }
-  - { offset: 0x1BD45C, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework23OSRemoteLoggerProvidersVwta', symObjAddr: 0x3D58, symBinAddr: 0xDC8C, symSize: 0x94 }
-  - { offset: 0x1BD470, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework23OSRemoteLoggerProvidersVwet', symObjAddr: 0x3DEC, symBinAddr: 0xDD20, symSize: 0x48 }
-  - { offset: 0x1BD484, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework23OSRemoteLoggerProvidersVwst', symObjAddr: 0x3E34, symBinAddr: 0xDD68, symSize: 0x5C }
-  - { offset: 0x1BD498, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework23OSRemoteLoggerProvidersVMa', symObjAddr: 0x3E90, symBinAddr: 0xDDC4, symSize: 0x10 }
-  - { offset: 0x1BD4AC, size: 0x8, addend: 0x0, symName: ___swift_destroy_boxed_opaque_existential_0, symObjAddr: 0x3EB4, symBinAddr: 0xDDE8, symSize: 0x20 }
-  - { offset: 0x1BD4C0, size: 0x8, addend: 0x0, symName: '_$ss11AnyHashableVWOh', symObjAddr: 0x3F10, symBinAddr: 0xDE44, symSize: 0x34 }
-  - { offset: 0x1BD4D4, size: 0x8, addend: 0x0, symName: '_$sypSgWOh', symObjAddr: 0x3F44, symBinAddr: 0xDE78, symSize: 0x48 }
-  - { offset: 0x1BD4E8, size: 0x8, addend: 0x0, symName: '_$sypWOc', symObjAddr: 0x3F8C, symBinAddr: 0xDEC0, symSize: 0x3C }
-  - { offset: 0x1BD4FC, size: 0x8, addend: 0x0, symName: '_$ss11AnyHashableVWOc', symObjAddr: 0x3FC8, symBinAddr: 0xDEFC, symSize: 0x3C }
-  - { offset: 0x1BD510, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC13makeProviders33_F39A6AE15C6363C6D631ABDC5E87027DLL13configurationAA0d6LoggerH0VAA0dE13ConfigurationV_tFSSycfU2_TA', symObjAddr: 0x4004, symBinAddr: 0xDF38, symSize: 0xAC }
-  - { offset: 0x1BD56A, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC13makeProviders33_F39A6AE15C6363C6D631ABDC5E87027DLL13configurationAA0d6LoggerH0VAA0dE13ConfigurationV_tFSSSgycfU4_TA', symObjAddr: 0x40C0, symBinAddr: 0xDFF4, symSize: 0x20 }
-  - { offset: 0x1BD59E, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC9configure33_F39A6AE15C6363C6D631ABDC5E87027DLL4withyAA0dE13ConfigurationV_tF0aB6OSCore32OSStructuredRemoteLoggerProtocol_pyXEfU_TA', symObjAddr: 0x40E0, symBinAddr: 0xE014, symSize: 0x38 }
-  - { offset: 0x1BD5DC, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC9configure33_F39A6AE15C6363C6D631ABDC5E87027DLL4withyAA0dE13ConfigurationV_tFyyXEfU0_TA', symObjAddr: 0x4144, symBinAddr: 0xE078, symSize: 0xCC }
-  - { offset: 0x1BD626, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework23OSRemoteLoggerProvidersVWOh', symObjAddr: 0x4210, symBinAddr: 0xE144, symSize: 0x24 }
-  - { offset: 0x1BD63A, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC9configure33_F39A6AE15C6363C6D631ABDC5E87027DLL4withyAA0dE13ConfigurationV_tFyyXEfU1_TA', symObjAddr: 0x4260, symBinAddr: 0xE194, symSize: 0x290 }
-  - { offset: 0x1BD748, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC26registerLifecycleObservers33_F39A6AE15C6363C6D631ABDC5E87027DLLyyFy10Foundation12NotificationVYbcfU_TA', symObjAddr: 0x44F0, symBinAddr: 0xE424, symSize: 0x54 }
-  - { offset: 0x1BD771, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC17flushForLifecycle33_F39A6AE15C6363C6D631ABDC5E87027DLL18shutdownAfterFlushySb_tFyycfU_TA', symObjAddr: 0x4548, symBinAddr: 0xE47C, symSize: 0x170 }
-  - { offset: 0x1BD7CD, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC17flushForLifecycle33_F39A6AE15C6363C6D631ABDC5E87027DLL18shutdownAfterFlushySb_tFyycfU_yycfU_TA', symObjAddr: 0x46EC, symBinAddr: 0xE620, symSize: 0x154 }
-  - { offset: 0x1BD816, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC17flushForLifecycle33_F39A6AE15C6363C6D631ABDC5E87027DLL18shutdownAfterFlushySb_tFyycfU_yycfU_yycfU_TA', symObjAddr: 0x4874, symBinAddr: 0xE7A8, symSize: 0x54 }
-  - { offset: 0x1BD860, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC7observe33_F39A6AE15C6363C6D631ABDC5E87027DLL_8appState5flushySo18NSNotificationNamea_SSSbtFy10Foundation12NotificationVYbcfU_TA', symObjAddr: 0x491C, symBinAddr: 0xE850, symSize: 0xE8 }
-  - { offset: 0x1BD8C3, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC18applyConfiguration33_F39A6AE15C6363C6D631ABDC5E87027DLLySiSgAA0deH0VFyyXEfU_TA', symObjAddr: 0x4A28, symBinAddr: 0xE95C, symSize: 0xF0 }
-  - { offset: 0x1BD940, size: 0x8, addend: 0x0, symName: '_$sypWOb', symObjAddr: 0x4B80, symBinAddr: 0xEAB4, symSize: 0x10 }
-  - { offset: 0x1BDB55, size: 0x8, addend: 0x0, symName: '_$ss17_dictionaryUpCastySDyq0_q1_GSDyxq_GSHRzSHR0_r2_lFSS_yps11AnyHashableVypTg5', symObjAddr: 0x1D08, symBinAddr: 0xBC94, symSize: 0x2AC }
-  - { offset: 0x1BDF0C, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC18notificationCenter10usesScenes19beginBackgroundTask03endlM019remoteLoggerFactoryACSo014NSNotificationH0C_SbycySScySSc0aB6OSCore018OSStructuredRemoteP8Protocol_pAA0dP9ProvidersVctcfcfA0_', symObjAddr: 0x32C, symBinAddr: 0xA2B8, symSize: 0x10 }
-  - { offset: 0x1BDF20, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC18notificationCenter10usesScenes19beginBackgroundTask03endlM019remoteLoggerFactoryACSo014NSNotificationH0C_SbycySScySSc0aB6OSCore018OSStructuredRemoteP8Protocol_pAA0dP9ProvidersVctcfcfA1_', symObjAddr: 0x33C, symBinAddr: 0xA2C8, symSize: 0x10 }
-  - { offset: 0x1BDF34, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC18notificationCenter10usesScenes19beginBackgroundTask03endlM019remoteLoggerFactoryACSo014NSNotificationH0C_SbycySScySSc0aB6OSCore018OSStructuredRemoteP8Protocol_pAA0dP9ProvidersVctcfcfA2_', symObjAddr: 0x34C, symBinAddr: 0xA2D8, symSize: 0x10 }
-  - { offset: 0x1BDF48, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC18notificationCenter10usesScenes19beginBackgroundTask03endlM019remoteLoggerFactoryACSo014NSNotificationH0C_SbycySScySSc0aB6OSCore018OSStructuredRemoteP8Protocol_pAA0dP9ProvidersVctcfcfA3_', symObjAddr: 0x35C, symBinAddr: 0xA2E8, symSize: 0x10 }
-  - { offset: 0x1BDF5C, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC18notificationCenter10usesScenes19beginBackgroundTask03endlM019remoteLoggerFactoryACSo014NSNotificationH0C_SbycySScySSc0aB6OSCore018OSStructuredRemoteP8Protocol_pAA0dP9ProvidersVctcfC', symObjAddr: 0x36C, symBinAddr: 0xA2F8, symSize: 0x2E4 }
-  - { offset: 0x1BE032, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC9installId33_F39A6AE15C6363C6D631ABDC5E87027DLLSSvpZfiSSyXEfU_', symObjAddr: 0x674, symBinAddr: 0xA600, symSize: 0x174 }
-  - { offset: 0x1BE075, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC18notificationCenter10usesScenes19beginBackgroundTask03endlM019remoteLoggerFactoryACSo014NSNotificationH0C_SbycySScySSc0aB6OSCore018OSStructuredRemoteP8Protocol_pAA0dP9ProvidersVctcfcfA0_SbycfU_', symObjAddr: 0xA00, symBinAddr: 0xA98C, symSize: 0x20 }
-  - { offset: 0x1BE094, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC18notificationCenter10usesScenes19beginBackgroundTask03endlM019remoteLoggerFactoryACSo014NSNotificationH0C_SbycySScySSc0aB6OSCore018OSStructuredRemoteP8Protocol_pAA0dP9ProvidersVctcfcfA1_ySScfu_', symObjAddr: 0xA20, symBinAddr: 0xA9AC, symSize: 0x3C }
-  - { offset: 0x1BE0B7, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC18notificationCenter10usesScenes19beginBackgroundTask03endlM019remoteLoggerFactoryACSo014NSNotificationH0C_SbycySScySSc0aB6OSCore018OSStructuredRemoteP8Protocol_pAA0dP9ProvidersVctcfcfA2_ySScfu_', symObjAddr: 0xA5C, symBinAddr: 0xA9E8, symSize: 0x3C }
-  - { offset: 0x1BE0F1, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC18notificationCenter10usesScenes19beginBackgroundTask03endlM019remoteLoggerFactoryACSo014NSNotificationH0C_SbycySScySSc0aB6OSCore018OSStructuredRemoteP8Protocol_pAA0dP9ProvidersVctcfcfA3_AkL_pANcfU_', symObjAddr: 0xA98, symBinAddr: 0xAA24, symSize: 0xE0 }
-  - { offset: 0x1BE116, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC18notificationCenter10usesScenes19beginBackgroundTask03endlM019remoteLoggerFactoryACSo014NSNotificationH0C_SbycySScySSc0aB6OSCore018OSStructuredRemoteP8Protocol_pAA0dP9ProvidersVctcfc', symObjAddr: 0xB78, symBinAddr: 0xAB04, symSize: 0x2E4 }
-  - { offset: 0x1BE1E5, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC9configureyyFZ', symObjAddr: 0xFD8, symBinAddr: 0xAF64, symSize: 0x70 }
-  - { offset: 0x1BE39F, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC9configure33_F39A6AE15C6363C6D631ABDC5E87027DLL4withyAA0dE13ConfigurationV_tF', symObjAddr: 0x1048, symBinAddr: 0xAFD4, symSize: 0x7E4 }
-  - { offset: 0x1BE81C, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC9configureyyFZTo', symObjAddr: 0x182C, symBinAddr: 0xB7B8, symSize: 0x70 }
-  - { offset: 0x1BE86E, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC18configureFromCache5appIdySSSg_tFZ', symObjAddr: 0x189C, symBinAddr: 0xB828, symSize: 0x4 }
-  - { offset: 0x1BE882, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC8shutdownyyF', symObjAddr: 0x18A0, symBinAddr: 0xB82C, symSize: 0x130 }
-  - { offset: 0x1BE8BD, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC18configureFromCache5appIdySSSg_tFZTo', symObjAddr: 0x19D0, symBinAddr: 0xB95C, symSize: 0x40 }
-  - { offset: 0x1BE8FB, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC5resetyyFZ', symObjAddr: 0x1A10, symBinAddr: 0xB99C, symSize: 0x17C }
-  - { offset: 0x1BE968, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC5resetyyFZTo', symObjAddr: 0x1B8C, symBinAddr: 0xBB18, symSize: 0x17C }
-  - { offset: 0x1BE9D3, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC9configure12remoteParamsySDySSypG_tF', symObjAddr: 0x1FB4, symBinAddr: 0xBF40, symSize: 0x1C }
-  - { offset: 0x1BEA20, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC10captureLog4with7message13exceptionType0K7Message0K10StacktraceySo15ONE_S_LOG_LEVELV_S2SSgA2LtF', symObjAddr: 0x1FD0, symBinAddr: 0xBF5C, symSize: 0x15C }
-  - { offset: 0x1BEB09, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC10captureLog4with7message13exceptionType0K7Message0K10StacktraceySo15ONE_S_LOG_LEVELV_S2SSgA2LtFTo', symObjAddr: 0x2158, symBinAddr: 0xC0E4, symSize: 0x114 }
-  - { offset: 0x1BEB29, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC10forceFlush10completionyyyc_tF', symObjAddr: 0x2280, symBinAddr: 0xC20C, symSize: 0x100 }
-  - { offset: 0x1BEB3D, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC10forceFlush10completionyyyc_tFfA_', symObjAddr: 0x226C, symBinAddr: 0xC1F8, symSize: 0x10 }
-  - { offset: 0x1BEB57, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC10forceFlush10completionyyyc_tFfA_yycfU_', symObjAddr: 0x227C, symBinAddr: 0xC208, symSize: 0x4 }
-  - { offset: 0x1BEBF2, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC010stopRemoteE033_F39A6AE15C6363C6D631ABDC5E87027DLLyyF', symObjAddr: 0x2380, symBinAddr: 0xC30C, symSize: 0x1E8 }
-  - { offset: 0x1BEDB6, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerCACycfC', symObjAddr: 0x2588, symBinAddr: 0xC514, symSize: 0x18 }
-  - { offset: 0x1BEDCA, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerCACycfc', symObjAddr: 0x25A0, symBinAddr: 0x10624, symSize: 0x2C }
-  - { offset: 0x1BEE25, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerCACycfcTo', symObjAddr: 0x25CC, symBinAddr: 0x10650, symSize: 0x2C }
-  - { offset: 0x1BEE7A, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerCfD', symObjAddr: 0x25F8, symBinAddr: 0xC52C, symSize: 0x34 }
-  - { offset: 0x1BEEA4, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC7observe33_F39A6AE15C6363C6D631ABDC5E87027DLL_8appState5flushySo18NSNotificationNamea_SSSbtF', symObjAddr: 0x26F8, symBinAddr: 0xC62C, symSize: 0x194 }
-  - { offset: 0x1BEFF6, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC17flushForLifecycle33_F39A6AE15C6363C6D631ABDC5E87027DLL18shutdownAfterFlushySb_tF', symObjAddr: 0x288C, symBinAddr: 0xC7C0, symSize: 0x1D8 }
-  - { offset: 0x1BF160, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC13makeProviders33_F39A6AE15C6363C6D631ABDC5E87027DLL13configurationAA0d6LoggerH0VAA0dE13ConfigurationV_tFSaySSGycfU3_', symObjAddr: 0x2B74, symBinAddr: 0xCAA8, symSize: 0x28 }
-  - { offset: 0x1BF174, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC13makeProviders33_F39A6AE15C6363C6D631ABDC5E87027DLL13configurationAA0d6LoggerH0VAA0dE13ConfigurationV_tFSbycfU5_', symObjAddr: 0x2B9C, symBinAddr: 0xCAD0, symSize: 0x8 }
-  - { offset: 0x1BF188, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework23OSRemoteLoggerProvidersV9installId09onesignalH0016pushSubscriptionH08appState12featureFlags14remoteLogLevel22exporterLoggingEnabledACSSyc_SSSgycAKycSSycSaySSGycAKycSbyctcfC', symObjAddr: 0x2BA4, symBinAddr: 0xCAD8, symSize: 0x24 }
-  - { offset: 0x1BF19C, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC23currentApplicationState33_F39A6AE15C6363C6D631ABDC5E87027DLLSSyFZSo013UIApplicationI0VyScMYcXEfU_', symObjAddr: 0x2BC8, symBinAddr: 0xCAFC, symSize: 0x5C }
-  - { offset: 0x1BF1B0, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework23OSRemoteLoggerProvidersV9installIdSSycvg', symObjAddr: 0x2C24, symBinAddr: 0xCB58, symSize: 0x2C }
-  - { offset: 0x1BF1C4, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework23OSRemoteLoggerProvidersV11onesignalIdSSSgycvg', symObjAddr: 0x2C50, symBinAddr: 0xCB84, symSize: 0x2C }
-  - { offset: 0x1BF1D8, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework23OSRemoteLoggerProvidersV18pushSubscriptionIdSSSgycvg', symObjAddr: 0x2C7C, symBinAddr: 0xCBB0, symSize: 0x2C }
-  - { offset: 0x1BF1EC, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework23OSRemoteLoggerProvidersV8appStateSSycvg', symObjAddr: 0x2CA8, symBinAddr: 0xCBDC, symSize: 0x2C }
-  - { offset: 0x1BF200, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework23OSRemoteLoggerProvidersV12featureFlagsSaySSGycvg', symObjAddr: 0x2CD4, symBinAddr: 0xCC08, symSize: 0x2C }
-  - { offset: 0x1BF214, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework23OSRemoteLoggerProvidersV14remoteLogLevelSSSgycvg', symObjAddr: 0x2D00, symBinAddr: 0xCC34, symSize: 0x2C }
-  - { offset: 0x1BF228, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework23OSRemoteLoggerProvidersV22exporterLoggingEnabledSbycvg', symObjAddr: 0x2D2C, symBinAddr: 0xCC60, symSize: 0x2C }
-  - { offset: 0x1BF251, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC13makeProviders33_F39A6AE15C6363C6D631ABDC5E87027DLL13configurationAA0d6LoggerH0VAA0dE13ConfigurationV_tFSSycfU_Tf4d_n', symObjAddr: 0x3338, symBinAddr: 0xD26C, symSize: 0x60 }
-  - { offset: 0x1BF281, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC5cache33_F39A6AE15C6363C6D631ABDC5E87027DLL13configurationyAA0dE13ConfigurationV_tFZTf4nd_n', symObjAddr: 0x3398, symBinAddr: 0xD2CC, symSize: 0x124 }
-  - { offset: 0x1BF2C4, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC18configureFromCache5appIdySSSg_tFZTf4nd_n', symObjAddr: 0x34BC, symBinAddr: 0xD3F0, symSize: 0x388 }
-  - { offset: 0x1BF5C1, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV16loggingConfigKeySSvau', symObjAddr: 0x0, symBinAddr: 0xEB54, symSize: 0xC }
-  - { offset: 0x1BF5E5, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV16loggingConfigKeySSvpZ', symObjAddr: 0x1D50, symBinAddr: 0x156C0, symSize: 0x0 }
-  - { offset: 0x1BF5FF, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV11logLevelKeySSvpZ', symObjAddr: 0x1D60, symBinAddr: 0x156D0, symSize: 0x0 }
-  - { offset: 0x1BF619, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV14cachedAppIdKeySSvpZ', symObjAddr: 0x1D70, symBinAddr: 0x156E0, symSize: 0x0 }
-  - { offset: 0x1BF633, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV17cachedLogLevelKeySSvpZ', symObjAddr: 0x1D80, symBinAddr: 0x156F0, symSize: 0x0 }
-  - { offset: 0x1BF64D, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV18cachedIsEnabledKeySSvpZ', symObjAddr: 0x1D90, symBinAddr: 0x15700, symSize: 0x0 }
-  - { offset: 0x1BF667, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV8disabledACvpZ', symObjAddr: 0x1DA0, symBinAddr: 0x15710, symSize: 0x0 }
-  - { offset: 0x1BF8FC, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV16loggingConfigKeySSvau', symObjAddr: 0x0, symBinAddr: 0xEB54, symSize: 0xC }
-  - { offset: 0x1BF91A, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV11logLevelKeySSvau', symObjAddr: 0x30, symBinAddr: 0xEB84, symSize: 0xC }
-  - { offset: 0x1BF938, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV14cachedAppIdKeySSvau', symObjAddr: 0x58, symBinAddr: 0xEBAC, symSize: 0xC }
-  - { offset: 0x1BF956, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV17cachedLogLevelKeySSvau', symObjAddr: 0x78, symBinAddr: 0xEBCC, symSize: 0xC }
-  - { offset: 0x1BF974, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV18cachedIsEnabledKeySSvau', symObjAddr: 0xA0, symBinAddr: 0xEBD8, symSize: 0xC }
-  - { offset: 0x1BFA16, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV8disabledACvau', symObjAddr: 0x564, symBinAddr: 0xF098, symSize: 0xC }
-  - { offset: 0x1BFB3C, size: 0x8, addend: 0x0, symName: '_$ss22__RawDictionaryStorageC4findys10_HashTableV6BucketV6bucket_Sb5foundtxSHRzlFSS_Tg5', symObjAddr: 0xB4C, symBinAddr: 0xF680, symSize: 0x64 }
-  - { offset: 0x1BFB69, size: 0x8, addend: 0x0, symName: '_$ss17_NativeDictionaryV7_insert2at3key5valueys10_HashTableV6BucketV_xnq_ntFSS_ypTg5', symObjAddr: 0xBE0, symBinAddr: 0xF6E4, symSize: 0x68 }
-  - { offset: 0x1BFC03, size: 0x8, addend: 0x0, symName: '_$ss22__RawDictionaryStorageC4find_9hashValues10_HashTableV6BucketV6bucket_Sb5foundtx_SitSHRzlFSS_Tg5', symObjAddr: 0xC48, symBinAddr: 0xF74C, symSize: 0xAC }
-  - { offset: 0x1BFC70, size: 0x8, addend: 0x0, symName: '_$ss17_NativeDictionaryV8setValue_6forKey8isUniqueyq_n_xSbtFSS_ypTg5', symObjAddr: 0xDB0, symBinAddr: 0xF7F8, symSize: 0x124 }
-  - { offset: 0x1BFCD5, size: 0x8, addend: 0x0, symName: '_$ss17_NativeDictionaryV4copyyyFSS_ypTg5', symObjAddr: 0xED4, symBinAddr: 0xF91C, symSize: 0x1A4 }
-  - { offset: 0x1BFD9E, size: 0x8, addend: 0x0, symName: '_$ss17_NativeDictionaryV20_copyOrMoveAndResize8capacity12moveElementsySi_SbtFSS_ypTg5', symObjAddr: 0x1078, symBinAddr: 0xFAC0, symSize: 0x2BC }
-  - { offset: 0x1BFED0, size: 0x8, addend: 0x0, symName: ___swift_memcpy10_8, symObjAddr: 0x1A44, symBinAddr: 0x103BC, symSize: 0x14 }
-  - { offset: 0x1BFEE4, size: 0x8, addend: 0x0, symName: ___swift_noop_void_return, symObjAddr: 0x1A58, symBinAddr: 0x103D0, symSize: 0x4 }
-  - { offset: 0x1BFEF8, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationVwet', symObjAddr: 0x1A5C, symBinAddr: 0x103D4, symSize: 0x54 }
-  - { offset: 0x1BFF0C, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationVwst', symObjAddr: 0x1AB0, symBinAddr: 0x10428, symSize: 0x44 }
-  - { offset: 0x1BFF20, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationVMa', symObjAddr: 0x1AF4, symBinAddr: 0x1046C, symSize: 0x10 }
-  - { offset: 0x1BFF34, size: 0x8, addend: 0x0, symName: ___swift_memcpy17_8, symObjAddr: 0x1B04, symBinAddr: 0x1047C, symSize: 0x14 }
-  - { offset: 0x1BFF48, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework27OSRemoteLoggingConfigActionOwet', symObjAddr: 0x1B18, symBinAddr: 0x10490, symSize: 0x48 }
-  - { offset: 0x1BFF5C, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework27OSRemoteLoggingConfigActionOwst', symObjAddr: 0x1B60, symBinAddr: 0x104D8, symSize: 0x44 }
-  - { offset: 0x1BFF70, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework27OSRemoteLoggingConfigActionOwug', symObjAddr: 0x1BA4, symBinAddr: 0x1051C, symSize: 0x18 }
-  - { offset: 0x1BFF84, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework27OSRemoteLoggingConfigActionOwui', symObjAddr: 0x1BC0, symBinAddr: 0x10534, symSize: 0x18 }
-  - { offset: 0x1BFF98, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework27OSRemoteLoggingConfigActionOMa', symObjAddr: 0x1BD8, symBinAddr: 0x1054C, symSize: 0x10 }
-  - { offset: 0x1BFFAC, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework30OSRemoteLoggingConfigEvaluatorOMa', symObjAddr: 0x1BE8, symBinAddr: 0x1055C, symSize: 0x10 }
-  - { offset: 0x1BFFC0, size: 0x8, addend: 0x0, symName: '_$sSS_yptWOc', symObjAddr: 0x1CA4, symBinAddr: 0x1056C, symSize: 0x50 }
-  - { offset: 0x1C0177, size: 0x8, addend: 0x0, symName: '_$ss30_dictionaryDownCastConditionalySDyq0_q1_GSgSDyxq_GSHRzSHR0_r2_lFs11AnyHashableV_ypSSypTg5', symObjAddr: 0x298, symBinAddr: 0xEDCC, symSize: 0x29C }
-  - { offset: 0x1C0347, size: 0x8, addend: 0x0, symName: '_$sSo15ONE_S_LOG_LEVELVSQSCSQ2eeoiySbx_xtFZTW', symObjAddr: 0xB1C, symBinAddr: 0xF650, symSize: 0x14 }
-  - { offset: 0x1C0428, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV16loggingConfigKeySSvgZ', symObjAddr: 0xC, symBinAddr: 0xEB60, symSize: 0x24 }
-  - { offset: 0x1C043C, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV11logLevelKeySSvgZ', symObjAddr: 0x3C, symBinAddr: 0xEB90, symSize: 0x1C }
-  - { offset: 0x1C0450, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV14cachedAppIdKeySSvgZ', symObjAddr: 0x64, symBinAddr: 0xEBB8, symSize: 0x14 }
-  - { offset: 0x1C0464, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV18cachedIsEnabledKeySSvgZ', symObjAddr: 0xAC, symBinAddr: 0xEBE4, symSize: 0x1C }
-  - { offset: 0x1C0478, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV9isEnabledSbvg', symObjAddr: 0xCC, symBinAddr: 0xEC00, symSize: 0x8 }
-  - { offset: 0x1C0510, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV12logLevelNameSSSgvg', symObjAddr: 0xD4, symBinAddr: 0xEC08, symSize: 0x50 }
-  - { offset: 0x1C05A0, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV9levelNameySSSo15ONE_S_LOG_LEVELVFZ', symObjAddr: 0x124, symBinAddr: 0xEC58, symSize: 0xBC }
-  - { offset: 0x1C05E6, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV7currentACvgZ', symObjAddr: 0x1E0, symBinAddr: 0xED14, symSize: 0xB8 }
-  - { offset: 0x1C0677, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV12remoteParamsACSDySSypG_tcfC', symObjAddr: 0x534, symBinAddr: 0xF068, symSize: 0x18 }
-  - { offset: 0x1C068B, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV8logLevel9isEnabledACSo15ONE_S_LOG_LEVELVSg_SbtcfC', symObjAddr: 0x54C, symBinAddr: 0xF080, symSize: 0x18 }
-  - { offset: 0x1C06CE, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV8disabledACvgZ', symObjAddr: 0x570, symBinAddr: 0xF0A4, symSize: 0xC }
-  - { offset: 0x1C06E2, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV03oneB5LevelySo15ONE_S_LOG_LEVELVSgSSFZ', symObjAddr: 0x57C, symBinAddr: 0xF0B0, symSize: 0x4 }
-  - { offset: 0x1C074E, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV6cachedACSDys11AnyHashableVypG_tcfC', symObjAddr: 0x580, symBinAddr: 0xF0B4, symSize: 0x258 }
-  - { offset: 0x1C08E0, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV12cachePayload5appIdSDySSypGSS_tF', symObjAddr: 0x7D8, symBinAddr: 0xF30C, symSize: 0x170 }
-  - { offset: 0x1C0A4A, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV6allowsySbSo15ONE_S_LOG_LEVELVF', symObjAddr: 0x948, symBinAddr: 0xF47C, symSize: 0x30 }
-  - { offset: 0x1C0A94, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV7matchesySbACF', symObjAddr: 0x978, symBinAddr: 0xF4AC, symSize: 0x48 }
-  - { offset: 0x1C0AC9, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV2eeoiySbAC_ACtFZ', symObjAddr: 0x9C0, symBinAddr: 0xF4F4, symSize: 0x48 }
-  - { offset: 0x1C0B2A, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationVSQAASQ2eeoiySbx_xtFZTW', symObjAddr: 0xA08, symBinAddr: 0xF53C, symSize: 0x50 }
-  - { offset: 0x1C0B56, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework27OSRemoteLoggingConfigActionO2eeoiySbAC_ACtFZ', symObjAddr: 0xA58, symBinAddr: 0xF58C, symSize: 0x4 }
-  - { offset: 0x1C0B7C, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework27OSRemoteLoggingConfigActionOSQAASQ2eeoiySbx_xtFZTW', symObjAddr: 0xA5C, symBinAddr: 0xF590, symSize: 0x1C }
-  - { offset: 0x1C0BB1, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework30OSRemoteLoggingConfigEvaluatorO8evaluate3old3newAA0deF6ActionOAA0dE13ConfigurationVSg_AJtFZ', symObjAddr: 0xA78, symBinAddr: 0xF5AC, symSize: 0xA4 }
-  - { offset: 0x1C0C38, size: 0x8, addend: 0x0, symName: '_$sSo15ONE_S_LOG_LEVELVSYSCSY8rawValuexSg03RawE0Qz_tcfCTW', symObjAddr: 0xB30, symBinAddr: 0xF664, symSize: 0x10 }
-  - { offset: 0x1C0C4C, size: 0x8, addend: 0x0, symName: '_$sSo15ONE_S_LOG_LEVELVSYSCSY8rawValue03RawE0QzvgTW', symObjAddr: 0xB40, symBinAddr: 0xF674, symSize: 0xC }
-  - { offset: 0x1C0C84, size: 0x8, addend: 0x0, symName: '_$sSD17dictionaryLiteralSDyxq_Gx_q_td_tcfCSS_ypTt0g5Tf4g_n', symObjAddr: 0x1334, symBinAddr: 0xFD7C, symSize: 0x10C }
-  - { offset: 0x1C0D89, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV03oneB5LevelySo15ONE_S_LOG_LEVELVSgSSFZTf4nd_n', symObjAddr: 0x1440, symBinAddr: 0xFE88, symSize: 0x2B4 }
-  - { offset: 0x1C0F55, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV12remoteParamsACSDySSypG_tcfCTf4nd_n', symObjAddr: 0x16F4, symBinAddr: 0x1013C, symSize: 0x1F4 }
-  - { offset: 0x1C107B, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework27OSRemoteLoggingConfigActionO2eeoiySbAC_ACtFZTf4nnd_n', symObjAddr: 0x19B8, symBinAddr: 0x10330, symSize: 0x8C }
-  - { offset: 0x1C123A, size: 0x8, addend: 0x0, symName: _OneSignalFrameworkVersionString, symObjAddr: 0x0, symBinAddr: 0x155A0, symSize: 0x0 }
-  - { offset: 0x1C126F, size: 0x8, addend: 0x0, symName: _OneSignalFrameworkVersionNumber, symObjAddr: 0x38, symBinAddr: 0x155D8, symSize: 0x0 }
+  - { offset: 0x1B4A50, size: 0x8, addend: 0x0, symName: '+[OneSignal delayedInitParameters]', symObjAddr: 0x0, symBinAddr: 0x1C10, symSize: 0x30 }
+  - { offset: 0x1B4A91, size: 0x8, addend: 0x0, symName: '+[OneSignal setupProtectedDataObserverOnce]', symObjAddr: 0x1160, symBinAddr: 0x2D70, symSize: 0x28 }
+  - { offset: 0x1B4AB9, size: 0x8, addend: 0x0, symName: _setupProtectedDataObserverOnce.gProtectedDataAvailable, symObjAddr: 0x108B8, symBinAddr: 0x271F0, symSize: 0x0 }
+  - { offset: 0x1B4AD0, size: 0x8, addend: 0x0, symName: _setupProtectedDataObserverOnce.gObserverShouldRecover, symObjAddr: 0x108B9, symBinAddr: 0x271F1, symSize: 0x0 }
+  - { offset: 0x1B4AE7, size: 0x8, addend: 0x0, symName: _setupProtectedDataObserverOnce.protectedDataOnce, symObjAddr: 0x108C0, symBinAddr: 0x271F8, symSize: 0x0 }
+  - { offset: 0x1B4B7B, size: 0x8, addend: 0x0, symName: __delayedInitParameters, symObjAddr: 0x10890, symBinAddr: 0x271B8, symSize: 0x0 }
+  - { offset: 0x1B4BC9, size: 0x8, addend: 0x0, symName: _launchOptions, symObjAddr: 0x108A8, symBinAddr: 0x271E0, symSize: 0x0 }
+  - { offset: 0x1B4BEC, size: 0x8, addend: 0x0, symName: __receiveReceiptsController, symObjAddr: 0x108A0, symBinAddr: 0x271D8, symSize: 0x0 }
+  - { offset: 0x1B4C07, size: 0x8, addend: 0x0, symName: __didCallDownloadParameters, symObjAddr: 0x10898, symBinAddr: 0x271D0, symSize: 0x0 }
+  - { offset: 0x1B4C24, size: 0x8, addend: 0x0, symName: __downloadedParameters, symObjAddr: 0x10899, symBinAddr: 0x271D1, symSize: 0x0 }
+  - { offset: 0x1B4C41, size: 0x8, addend: 0x0, symName: _initDone, symObjAddr: 0x108B0, symBinAddr: 0x271E8, symSize: 0x0 }
+  - { offset: 0x1B4C5E, size: 0x8, addend: 0x0, symName: _delayedInitializationForPrivacyConsent, symObjAddr: 0x108B1, symBinAddr: 0x271E9, symSize: 0x0 }
+  - { offset: 0x1B4C7B, size: 0x8, addend: 0x0, symName: _registeredWithApple, symObjAddr: 0x108B2, symBinAddr: 0x271EA, symSize: 0x0 }
+  - { offset: 0x1B4C91, size: 0x8, addend: 0x0, symName: __downloadParametersAttempts, symObjAddr: 0x108B4, symBinAddr: 0x271EC, symSize: 0x0 }
+  - { offset: 0x1B4CCD, size: 0x8, addend: 0x0, symName: '+[OneSignal delayedInitParameters]', symObjAddr: 0x0, symBinAddr: 0x1C10, symSize: 0x30 }
+  - { offset: 0x1B4D00, size: 0x8, addend: 0x0, symName: '+[OneSignal didCallDownloadParameters]', symObjAddr: 0x30, symBinAddr: 0x1C40, symSize: 0xC }
+  - { offset: 0x1B4D33, size: 0x8, addend: 0x0, symName: '+[OneSignal downloadedParameters]', symObjAddr: 0x3C, symBinAddr: 0x1C4C, symSize: 0xC }
+  - { offset: 0x1B4D66, size: 0x8, addend: 0x0, symName: '+[OneSignal receiveReceiptsController]', symObjAddr: 0x48, symBinAddr: 0x1C58, symSize: 0x54 }
+  - { offset: 0x1B4D99, size: 0x8, addend: 0x0, symName: '+[OneSignal clearStatics]', symObjAddr: 0x9C, symBinAddr: 0x1CAC, symSize: 0xDC }
+  - { offset: 0x1B4DC8, size: 0x8, addend: 0x0, symName: '+[OneSignal User]', symObjAddr: 0x178, symBinAddr: 0x1D88, symSize: 0x50 }
+  - { offset: 0x1B4DFB, size: 0x8, addend: 0x0, symName: '+[OneSignal login:]', symObjAddr: 0x1C8, symBinAddr: 0x1DD8, symSize: 0x70 }
+  - { offset: 0x1B4E3A, size: 0x8, addend: 0x0, symName: '+[OneSignal login:withToken:]', symObjAddr: 0x238, symBinAddr: 0x1E48, symSize: 0x8C }
+  - { offset: 0x1B4E89, size: 0x8, addend: 0x0, symName: '+[OneSignal addUserJwtInvalidatedListener:]', symObjAddr: 0x2C4, symBinAddr: 0x1ED4, symSize: 0x58 }
+  - { offset: 0x1B4EC8, size: 0x8, addend: 0x0, symName: '+[OneSignal removeUserJwtInvalidatedListener:]', symObjAddr: 0x31C, symBinAddr: 0x1F2C, symSize: 0x58 }
+  - { offset: 0x1B4F07, size: 0x8, addend: 0x0, symName: '+[OneSignal updateUserJwt:withToken:]', symObjAddr: 0x374, symBinAddr: 0x1F84, symSize: 0x78 }
+  - { offset: 0x1B4F56, size: 0x8, addend: 0x0, symName: '+[OneSignal logout]', symObjAddr: 0x3EC, symBinAddr: 0x1FFC, symSize: 0x3C }
+  - { offset: 0x1B4F85, size: 0x8, addend: 0x0, symName: '+[OneSignal Notifications]', symObjAddr: 0x428, symBinAddr: 0x2038, symSize: 0x28 }
+  - { offset: 0x1B4FB8, size: 0x8, addend: 0x0, symName: '+[OneSignal Session]', symObjAddr: 0x450, symBinAddr: 0x2060, symSize: 0x28 }
+  - { offset: 0x1B4FEB, size: 0x8, addend: 0x0, symName: '+[OneSignal InAppMessages]', symObjAddr: 0x478, symBinAddr: 0x2088, symSize: 0xA4 }
+  - { offset: 0x1B5058, size: 0x8, addend: 0x0, symName: '+[OneSignal LiveActivities]', symObjAddr: 0x51C, symBinAddr: 0x212C, symSize: 0x28 }
+  - { offset: 0x1B508B, size: 0x8, addend: 0x0, symName: '+[OneSignal Location]', symObjAddr: 0x544, symBinAddr: 0x2154, symSize: 0x8C }
+  - { offset: 0x1B50DC, size: 0x8, addend: 0x0, symName: '+[OneSignal Debug]', symObjAddr: 0x5D0, symBinAddr: 0x21E0, symSize: 0x28 }
+  - { offset: 0x1B5110, size: 0x8, addend: 0x0, symName: '+[OneSignal initialize:withLaunchOptions:]', symObjAddr: 0x5F8, symBinAddr: 0x2208, symSize: 0xDC }
+  - { offset: 0x1B5166, size: 0x8, addend: 0x0, symName: '+[OneSignal setAppId:]', symObjAddr: 0x6D4, symBinAddr: 0x22E4, symSize: 0x1D0 }
+  - { offset: 0x1B51C3, size: 0x8, addend: 0x0, symName: '+[OneSignal isValidAppId:]', symObjAddr: 0x8A4, symBinAddr: 0x24B4, symSize: 0xD4 }
+  - { offset: 0x1B5208, size: 0x8, addend: 0x0, symName: '+[OneSignal setLaunchOptions:]', symObjAddr: 0x978, symBinAddr: 0x2588, symSize: 0x100 }
+  - { offset: 0x1B525A, size: 0x8, addend: 0x0, symName: '+[OneSignal setProvidesNotificationSettingsView:]', symObjAddr: 0xA78, symBinAddr: 0x2688, symSize: 0x24 }
+  - { offset: 0x1B529B, size: 0x8, addend: 0x0, symName: '+[OneSignal shouldStartNewSession]', symObjAddr: 0xA9C, symBinAddr: 0x26AC, symSize: 0xB8 }
+  - { offset: 0x1B52CF, size: 0x8, addend: 0x0, symName: '+[OneSignal startNewSession:]', symObjAddr: 0xB54, symBinAddr: 0x2764, symSize: 0x94 }
+  - { offset: 0x1B5310, size: 0x8, addend: 0x0, symName: '___29+[OneSignal startNewSession:]_block_invoke', symObjAddr: 0xBE8, symBinAddr: 0x27F8, symSize: 0x28 }
+  - { offset: 0x1B5363, size: 0x8, addend: 0x0, symName: '+[OneSignal startDeferredSession]', symObjAddr: 0xC10, symBinAddr: 0x2820, symSize: 0x5C }
+  - { offset: 0x1B5397, size: 0x8, addend: 0x0, symName: '___33+[OneSignal startDeferredSession]_block_invoke', symObjAddr: 0xC6C, symBinAddr: 0x287C, symSize: 0x1C }
+  - { offset: 0x1B53D9, size: 0x8, addend: 0x0, symName: '+[OneSignal startNewSessionInternal:]', symObjAddr: 0xC88, symBinAddr: 0x2898, symSize: 0x23C }
+  - { offset: 0x1B547C, size: 0x8, addend: 0x0, symName: '+[OneSignal startInAppMessages]', symObjAddr: 0xEC4, symBinAddr: 0x2AD4, symSize: 0x7C }
+  - { offset: 0x1B54CB, size: 0x8, addend: 0x0, symName: '+[OneSignal startOutcomes]', symObjAddr: 0xF40, symBinAddr: 0x2B50, symSize: 0x44 }
+  - { offset: 0x1B54FB, size: 0x8, addend: 0x0, symName: '+[OneSignal startLocation]', symObjAddr: 0xF84, symBinAddr: 0x2B94, symSize: 0x60 }
+  - { offset: 0x1B554A, size: 0x8, addend: 0x0, symName: '+[OneSignal startTrackFirebaseAnalytics]', symObjAddr: 0xFE4, symBinAddr: 0x2BF4, symSize: 0x30 }
+  - { offset: 0x1B557A, size: 0x8, addend: 0x0, symName: '+[OneSignal startTrackIAP]', symObjAddr: 0x1014, symBinAddr: 0x2C24, symSize: 0x38 }
+  - { offset: 0x1B55AA, size: 0x8, addend: 0x0, symName: '+[OneSignal startLifecycleObserver]', symObjAddr: 0x104C, symBinAddr: 0x2C5C, symSize: 0x1C }
+  - { offset: 0x1B55DA, size: 0x8, addend: 0x0, symName: '+[OneSignal startUserManager]', symObjAddr: 0x1068, symBinAddr: 0x2C78, symSize: 0x48 }
+  - { offset: 0x1B560A, size: 0x8, addend: 0x0, symName: '+[OneSignal startLiveActivitiesManager]', symObjAddr: 0x10B0, symBinAddr: 0x2CC0, symSize: 0x4 }
+  - { offset: 0x1B563A, size: 0x8, addend: 0x0, symName: '+[OneSignal delayInitializationForPrivacyConsent]', symObjAddr: 0x10B4, symBinAddr: 0x2CC4, symSize: 0xAC }
+  - { offset: 0x1B56F9, size: 0x8, addend: 0x0, symName: '+[OneSignal setupProtectedDataObserverOnce].cold.1', symObjAddr: 0x30D0, symBinAddr: 0x11664, symSize: 0x24 }
+  - { offset: 0x1B5770, size: 0x8, addend: 0x0, symName: '___43+[OneSignal setupProtectedDataObserverOnce]_block_invoke', symObjAddr: 0x1188, symBinAddr: 0x2D98, symSize: 0x42C }
+  - { offset: 0x1B5829, size: 0x8, addend: 0x0, symName: '___43+[OneSignal setupProtectedDataObserverOnce]_block_invoke_2', symObjAddr: 0x15B4, symBinAddr: 0x31C4, symSize: 0xD4 }
+  - { offset: 0x1B587C, size: 0x8, addend: 0x0, symName: _StartFeatureFlagsRefresh, symObjAddr: 0x1688, symBinAddr: 0x3298, symSize: 0x64 }
+  - { offset: 0x1B58B0, size: 0x8, addend: 0x0, symName: _IsAppInForeground, symObjAddr: 0x3038, symBinAddr: 0x4C48, symSize: 0x70 }
+  - { offset: 0x1B58F0, size: 0x8, addend: 0x0, symName: '___43+[OneSignal setupProtectedDataObserverOnce]_block_invoke_3', symObjAddr: 0x16EC, symBinAddr: 0x32FC, symSize: 0x1C }
+  - { offset: 0x1B5947, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32b, symObjAddr: 0x1708, symBinAddr: 0x3318, symSize: 0x20 }
+  - { offset: 0x1B5970, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s, symObjAddr: 0x1728, symBinAddr: 0x3338, symSize: 0x18 }
+  - { offset: 0x1B598F, size: 0x8, addend: 0x0, symName: '___43+[OneSignal setupProtectedDataObserverOnce]_block_invoke.92', symObjAddr: 0x1740, symBinAddr: 0x3350, symSize: 0x5C }
+  - { offset: 0x1B59E6, size: 0x8, addend: 0x0, symName: '___43+[OneSignal setupProtectedDataObserverOnce]_block_invoke_2.94', symObjAddr: 0x179C, symBinAddr: 0x33AC, symSize: 0x10 }
+  - { offset: 0x1B5A13, size: 0x8, addend: 0x0, symName: '+[OneSignal init]', symObjAddr: 0x17AC, symBinAddr: 0x33BC, symSize: 0x2D8 }
+  - { offset: 0x1B5A55, size: 0x8, addend: 0x0, symName: '___17+[OneSignal init]_block_invoke', symObjAddr: 0x1A84, symBinAddr: 0x3694, symSize: 0x1C }
+  - { offset: 0x1B5A7E, size: 0x8, addend: 0x0, symName: '+[OneSignal appGroupKey]', symObjAddr: 0x1AA0, symBinAddr: 0x36B0, symSize: 0x28 }
+  - { offset: 0x1B5AB2, size: 0x8, addend: 0x0, symName: '+[OneSignal handleAppIdChange:]', symObjAddr: 0x1AC8, symBinAddr: 0x36D8, symSize: 0x338 }
+  - { offset: 0x1B5B35, size: 0x8, addend: 0x0, symName: '+[OneSignal registerForAPNsToken]', symObjAddr: 0x1E00, symBinAddr: 0x3A10, symSize: 0xA0 }
+  - { offset: 0x1B5B65, size: 0x8, addend: 0x0, symName: '+[OneSignal setConsentRequired:]', symObjAddr: 0x1EA0, symBinAddr: 0x3AB0, symSize: 0x50 }
+  - { offset: 0x1B5BBB, size: 0x8, addend: 0x0, symName: '+[OneSignal setConsentGiven:]', symObjAddr: 0x1EF0, symBinAddr: 0x3B00, symSize: 0x7C }
+  - { offset: 0x1B5C0D, size: 0x8, addend: 0x0, symName: '+[OneSignal initializeWithDelayedParameters]', symObjAddr: 0x1F6C, symBinAddr: 0x3B7C, symSize: 0x98 }
+  - { offset: 0x1B5C52, size: 0x8, addend: 0x0, symName: '+[OneSignal initializeIfPrivacyConsentBecameReadable]', symObjAddr: 0x2004, symBinAddr: 0x3C14, symSize: 0x64 }
+  - { offset: 0x1B5C8A, size: 0x8, addend: 0x0, symName: '+[OneSignal onConsentChangedFromMissing:]', symObjAddr: 0x2068, symBinAddr: 0x3C78, symSize: 0x70 }
+  - { offset: 0x1B5CCF, size: 0x8, addend: 0x0, symName: '___41+[OneSignal onConsentChangedFromMissing:]_block_invoke', symObjAddr: 0x20D8, symBinAddr: 0x3CE8, symSize: 0xEC }
+  - { offset: 0x1B5D80, size: 0x8, addend: 0x0, symName: '+[OneSignal downloadIOSParamsWithAppId:]', symObjAddr: 0x21C4, symBinAddr: 0x3DD4, symSize: 0x140 }
+  - { offset: 0x1B5DD6, size: 0x8, addend: 0x0, symName: '___40+[OneSignal downloadIOSParamsWithAppId:]_block_invoke', symObjAddr: 0x2304, symBinAddr: 0x3F14, symSize: 0x4E4 }
+  - { offset: 0x1B5EBC, size: 0x8, addend: 0x0, symName: '___40+[OneSignal downloadIOSParamsWithAppId:]_block_invoke_2', symObjAddr: 0x27E8, symBinAddr: 0x43F8, symSize: 0xC8 }
+  - { offset: 0x1B5F20, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s, symObjAddr: 0x28B0, symBinAddr: 0x44C0, symSize: 0x18 }
+  - { offset: 0x1B5F49, size: 0x8, addend: 0x0, symName: '+[OneSignal scheduleDownloadIOSParamsRetryWithAppId:]', symObjAddr: 0x28C8, symBinAddr: 0x44D8, symSize: 0x14C }
+  - { offset: 0x1B6036, size: 0x8, addend: 0x0, symName: '___53+[OneSignal scheduleDownloadIOSParamsRetryWithAppId:]_block_invoke', symObjAddr: 0x2A14, symBinAddr: 0x4624, symSize: 0x34 }
+  - { offset: 0x1B6089, size: 0x8, addend: 0x0, symName: '+[OneSignal launchWebURL:]', symObjAddr: 0x2A48, symBinAddr: 0x4658, symSize: 0x8C }
+  - { offset: 0x1B60FB, size: 0x8, addend: 0x0, symName: '+[OneSignal didReceiveNotificationExtensionRequest:withMutableNotificationContent:]', symObjAddr: 0x2AD4, symBinAddr: 0x46E4, symSize: 0x28 }
+  - { offset: 0x1B6151, size: 0x8, addend: 0x0, symName: '+[OneSignal didReceiveNotificationExtensionRequest:withMutableNotificationContent:withContentHandler:]', symObjAddr: 0x2AFC, symBinAddr: 0x470C, symSize: 0x28 }
+  - { offset: 0x1B61B8, size: 0x8, addend: 0x0, symName: '+[OneSignal serviceExtensionTimeWillExpireRequest:withMutableNotificationContent:]', symObjAddr: 0x2B24, symBinAddr: 0x4734, symSize: 0x28 }
+  - { offset: 0x1B620E, size: 0x8, addend: 0x0, symName: '+[OneSignal sendSessionEndOutcomes:params:onSuccess:onFailure:]', symObjAddr: 0x2B4C, symBinAddr: 0x475C, symSize: 0x240 }
+  - { offset: 0x1B62DA, size: 0x8, addend: 0x0, symName: '+[OneSignal(SessionStatusDelegate) onSessionEnding:]', symObjAddr: 0x2D8C, symBinAddr: 0x499C, symSize: 0x84 }
+  - { offset: 0x1B631B, size: 0x8, addend: 0x0, symName: '+[UIApplication(OneSignal) load]', symObjAddr: 0x2E10, symBinAddr: 0x4A20, symSize: 0x1EC }
+  - { offset: 0x1B63E7, size: 0x8, addend: 0x0, symName: '-[UIApplication(OneSignal) onesignalSetApplicationIconBadgeNumber:]', symObjAddr: 0x2FFC, symBinAddr: 0x4C0C, symSize: 0x3C }
+  - { offset: 0x1B642C, size: 0x8, addend: 0x0, symName: ___StartFeatureFlagsRefresh_block_invoke, symObjAddr: 0x30A8, symBinAddr: 0x4CB8, symSize: 0x28 }
+  - { offset: 0x1B6CAF, size: 0x8, addend: 0x0, symName: '+[OneSignalJailbreakDetection isJailbroken]', symObjAddr: 0x0, symBinAddr: 0x4CE0, symSize: 0x154 }
+  - { offset: 0x1B6CCB, size: 0x8, addend: 0x0, symName: '+[OneSignalJailbreakDetection isJailbroken]', symObjAddr: 0x0, symBinAddr: 0x4CE0, symSize: 0x154 }
+  - { offset: 0x1B6E2E, size: 0x8, addend: 0x0, symName: '+[OneSignalHelper getAppName]', symObjAddr: 0x0, symBinAddr: 0x4E34, symSize: 0x7C }
+  - { offset: 0x1B6E4D, size: 0x8, addend: 0x0, symName: _singleInstance, symObjAddr: 0x51F0, symBinAddr: 0x27200, symSize: 0x0 }
+  - { offset: 0x1B6EA0, size: 0x8, addend: 0x0, symName: '+[OneSignalHelper getAppName]', symObjAddr: 0x0, symBinAddr: 0x4E34, symSize: 0x7C }
+  - { offset: 0x1B6ED3, size: 0x8, addend: 0x0, symName: '+[OneSignalHelper sharedInstance]', symObjAddr: 0x7C, symBinAddr: 0x4EB0, symSize: 0x8C }
+  - { offset: 0x1B6F06, size: 0x8, addend: 0x0, symName: '+[OneSignalHelper displayWebView:]', symObjAddr: 0x108, symBinAddr: 0x4F3C, symSize: 0x94 }
+  - { offset: 0x1B6F68, size: 0x8, addend: 0x0, symName: '___34+[OneSignalHelper displayWebView:]_block_invoke', symObjAddr: 0x19C, symBinAddr: 0x4FD0, symSize: 0x7C }
+  - { offset: 0x1B6FB3, size: 0x8, addend: 0x0, symName: '___34+[OneSignalHelper displayWebView:]_block_invoke_2', symObjAddr: 0x218, symBinAddr: 0x504C, symSize: 0x90 }
+  - { offset: 0x1B706B, size: 0x8, addend: 0x0, symName: '___34+[OneSignalHelper displayWebView:]_block_invoke_3', symObjAddr: 0x2A8, symBinAddr: 0x50DC, symSize: 0x44 }
+  - { offset: 0x1B70A6, size: 0x8, addend: 0x0, symName: '+[OneSignalHelper runOnMainThread:]', symObjAddr: 0x31C, symBinAddr: 0x5120, symSize: 0x60 }
+  - { offset: 0x1B7123, size: 0x8, addend: 0x0, symName: '+[OneSignalHelper dispatch_async_on_main_queue:]', symObjAddr: 0x37C, symBinAddr: 0x5180, symSize: 0x20 }
+  - { offset: 0x1B718C, size: 0x8, addend: 0x0, symName: '+[OneSignalHelper performSelector:onMainThreadOnObject:withObject:afterDelay:]', symObjAddr: 0x39C, symBinAddr: 0x51A0, symSize: 0xC8 }
+  - { offset: 0x1B71FF, size: 0x8, addend: 0x0, symName: '___78+[OneSignalHelper performSelector:onMainThreadOnObject:withObject:afterDelay:]_block_invoke', symObjAddr: 0x464, symBinAddr: 0x5268, symSize: 0x24 }
+  - { offset: 0x1B726A, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s, symObjAddr: 0x488, symBinAddr: 0x528C, symSize: 0x2C }
+  - { offset: 0x1B7293, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s, symObjAddr: 0x4B4, symBinAddr: 0x52B8, symSize: 0x2C }
+  - { offset: 0x1B72B2, size: 0x8, addend: 0x0, symName: '+[OneSignalHelper isValidEmail:]', symObjAddr: 0x4E0, symBinAddr: 0x52E4, symSize: 0xA4 }
+  - { offset: 0x1B7325, size: 0x8, addend: 0x0, symName: '+[OneSignalHelper isTablet]', symObjAddr: 0x584, symBinAddr: 0x5388, symSize: 0x48 }
+  - { offset: 0x1B76D8, size: 0x8, addend: 0x0, symName: '-[OSUnattributedFocusTimeProcessor unsentActiveTimeUserDefaultsKey]', symObjAddr: 0x0, symBinAddr: 0x53D0, symSize: 0xC }
+  - { offset: 0x1B7762, size: 0x8, addend: 0x0, symName: '-[OSUnattributedFocusTimeProcessor unsentActiveTimeUserDefaultsKey]', symObjAddr: 0x0, symBinAddr: 0x53D0, symSize: 0xC }
+  - { offset: 0x1B7795, size: 0x8, addend: 0x0, symName: '-[OSUnattributedFocusTimeProcessor sendOnFocusCall:]', symObjAddr: 0xC, symBinAddr: 0x53DC, symSize: 0xF0 }
+  - { offset: 0x1B77F8, size: 0x8, addend: 0x0, symName: '-[OSUnattributedFocusTimeProcessor sendUnsentActiveTime:]', symObjAddr: 0xFC, symBinAddr: 0x54CC, symSize: 0xC0 }
+  - { offset: 0x1B784B, size: 0x8, addend: 0x0, symName: '-[OSUnattributedFocusTimeProcessor sendOnFocusCallWithParams:totalTimeActive:]', symObjAddr: 0x1BC, symBinAddr: 0x558C, symSize: 0x278 }
+  - { offset: 0x1B78AE, size: 0x8, addend: 0x0, symName: '-[OSUnattributedFocusTimeProcessor sendBackgroundUnattributedSessionTimeWithNSTimer:]', symObjAddr: 0x434, symBinAddr: 0x5804, symSize: 0xC4 }
+  - { offset: 0x1B7931, size: 0x8, addend: 0x0, symName: '-[OSUnattributedFocusTimeProcessor sendBackgroundUnattributedSessionTimeWithParams:withTotalTimeActive:task:]', symObjAddr: 0x4F8, symBinAddr: 0x58C8, symSize: 0x180 }
+  - { offset: 0x1B7A0C, size: 0x8, addend: 0x0, symName: '___109-[OSUnattributedFocusTimeProcessor sendBackgroundUnattributedSessionTimeWithParams:withTotalTimeActive:task:]_block_invoke', symObjAddr: 0x678, symBinAddr: 0x5A48, symSize: 0xE0 }
+  - { offset: 0x1B7A7B, size: 0x8, addend: 0x0, symName: '___109-[OSUnattributedFocusTimeProcessor sendBackgroundUnattributedSessionTimeWithParams:withTotalTimeActive:task:]_block_invoke_2', symObjAddr: 0x758, symBinAddr: 0x5B28, symSize: 0x70 }
+  - { offset: 0x1B7AD6, size: 0x8, addend: 0x0, symName: '___109-[OSUnattributedFocusTimeProcessor sendBackgroundUnattributedSessionTimeWithParams:withTotalTimeActive:task:]_block_invoke.54', symObjAddr: 0x820, symBinAddr: 0x5B98, symSize: 0x44 }
+  - { offset: 0x1B7B1D, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s48s56s, symObjAddr: 0x894, symBinAddr: 0x5BDC, symSize: 0x3C }
+  - { offset: 0x1B7B46, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s48s56s, symObjAddr: 0x8D0, symBinAddr: 0x5C18, symSize: 0x3C }
+  - { offset: 0x1B7B65, size: 0x8, addend: 0x0, symName: '-[OSUnattributedFocusTimeProcessor cancelDelayedJob]', symObjAddr: 0x90C, symBinAddr: 0x5C54, symSize: 0x54 }
+  - { offset: 0x1B7B98, size: 0x8, addend: 0x0, symName: '-[OSUnattributedFocusTimeProcessor .cxx_destruct]', symObjAddr: 0x960, symBinAddr: 0x5CA8, symSize: 0x44 }
+  - { offset: 0x1B7E93, size: 0x8, addend: 0x0, symName: '+[OSRequestOnFocus withUserId:appId:activeTime:netType:deviceType:influenceParams:]', symObjAddr: 0x0, symBinAddr: 0x5CEC, symSize: 0x330 }
+  - { offset: 0x1B7EB3, size: 0x8, addend: 0x0, symName: '+[OSRequestOnFocus withUserId:appId:activeTime:netType:deviceType:influenceParams:]', symObjAddr: 0x0, symBinAddr: 0x5CEC, symSize: 0x330 }
+  - { offset: 0x1B8042, size: 0x8, addend: 0x0, symName: '-[OSMigrationController migrate]', symObjAddr: 0x0, symBinAddr: 0x601C, symSize: 0x78 }
+  - { offset: 0x1B8067, size: 0x8, addend: 0x0, symName: '-[OSMigrationController migrate]', symObjAddr: 0x0, symBinAddr: 0x601C, symSize: 0x78 }
+  - { offset: 0x1B8177, size: 0x8, addend: 0x0, symName: '+[OneSignalLifecycleObserver sharedInstance]', symObjAddr: 0x0, symBinAddr: 0x6094, symSize: 0x8C }
+  - { offset: 0x1B8196, size: 0x8, addend: 0x0, symName: __instance, symObjAddr: 0x3388, symBinAddr: 0x27208, symSize: 0x0 }
+  - { offset: 0x1B81B7, size: 0x8, addend: 0x0, symName: '+[OneSignalLifecycleObserver sharedInstance]', symObjAddr: 0x0, symBinAddr: 0x6094, symSize: 0x8C }
+  - { offset: 0x1B81EA, size: 0x8, addend: 0x0, symName: '+[OneSignalLifecycleObserver registerLifecycleObserver]', symObjAddr: 0x8C, symBinAddr: 0x6120, symSize: 0x40 }
+  - { offset: 0x1B821D, size: 0x8, addend: 0x0, symName: '+[OneSignalLifecycleObserver registerLifecycleObserverAsUIScene]', symObjAddr: 0xCC, symBinAddr: 0x6160, symSize: 0x154 }
+  - { offset: 0x1B824C, size: 0x8, addend: 0x0, symName: '+[OneSignalLifecycleObserver registerLifecycleObserverAsUIApplication]', symObjAddr: 0x220, symBinAddr: 0x62B4, symSize: 0x154 }
+  - { offset: 0x1B827B, size: 0x8, addend: 0x0, symName: '+[OneSignalLifecycleObserver removeObserver]', symObjAddr: 0x374, symBinAddr: 0x6408, symSize: 0x64 }
+  - { offset: 0x1B82AA, size: 0x8, addend: 0x0, symName: '-[OneSignalLifecycleObserver didBecomeActive]', symObjAddr: 0x3D8, symBinAddr: 0x646C, symSize: 0x104 }
+  - { offset: 0x1B834A, size: 0x8, addend: 0x0, symName: '-[OneSignalLifecycleObserver willResignActive]', symObjAddr: 0x4DC, symBinAddr: 0x6570, symSize: 0x60 }
+  - { offset: 0x1B8379, size: 0x8, addend: 0x0, symName: '-[OneSignalLifecycleObserver didEnterBackground]', symObjAddr: 0x53C, symBinAddr: 0x65D0, symSize: 0xA4 }
+  - { offset: 0x1B83D5, size: 0x8, addend: 0x0, symName: '-[OneSignalLifecycleObserver dealloc]', symObjAddr: 0x5E0, symBinAddr: 0x6674, symSize: 0x80 }
+  - { offset: 0x1B84BC, size: 0x8, addend: 0x0, symName: '-[DelayedConsentInitializationParameters initWithLaunchOptions:withAppId:]', symObjAddr: 0x0, symBinAddr: 0x66F4, symSize: 0x58 }
+  - { offset: 0x1B8526, size: 0x8, addend: 0x0, symName: '-[DelayedConsentInitializationParameters initWithLaunchOptions:withAppId:]', symObjAddr: 0x0, symBinAddr: 0x66F4, symSize: 0x58 }
+  - { offset: 0x1B857D, size: 0x8, addend: 0x0, symName: '-[DelayedConsentInitializationParameters launchOptions]', symObjAddr: 0x58, symBinAddr: 0x674C, symSize: 0x8 }
+  - { offset: 0x1B85B4, size: 0x8, addend: 0x0, symName: '-[DelayedConsentInitializationParameters setLaunchOptions:]', symObjAddr: 0x60, symBinAddr: 0x6754, symSize: 0x34 }
+  - { offset: 0x1B85F5, size: 0x8, addend: 0x0, symName: '-[DelayedConsentInitializationParameters appId]', symObjAddr: 0x94, symBinAddr: 0x6788, symSize: 0x8 }
+  - { offset: 0x1B862C, size: 0x8, addend: 0x0, symName: '-[DelayedConsentInitializationParameters setAppId:]', symObjAddr: 0x9C, symBinAddr: 0x6790, symSize: 0x34 }
+  - { offset: 0x1B866D, size: 0x8, addend: 0x0, symName: '-[DelayedConsentInitializationParameters .cxx_destruct]', symObjAddr: 0xD0, symBinAddr: 0x67C4, symSize: 0x34 }
+  - { offset: 0x1B871E, size: 0x8, addend: 0x0, symName: '+[OneSignalAppDelegate oneSignalLoadedTagSelector]', symObjAddr: 0x0, symBinAddr: 0x67F8, symSize: 0x4 }
+  - { offset: 0x1B872C, size: 0x8, addend: 0x0, symName: '+[OneSignalAppDelegate oneSignalLoadedTagSelector]', symObjAddr: 0x0, symBinAddr: 0x67F8, symSize: 0x4 }
+  - { offset: 0x1B875B, size: 0x8, addend: 0x0, symName: '+[OneSignalAppDelegate traceCall:]', symObjAddr: 0x4, symBinAddr: 0x67FC, symSize: 0x24 }
+  - { offset: 0x1B87FF, size: 0x8, addend: 0x0, symName: '+[OSFocusTimeProcessorFactory focusTimeProcessors]', symObjAddr: 0x0, symBinAddr: 0x6820, symSize: 0x54 }
+  - { offset: 0x1B8823, size: 0x8, addend: 0x0, symName: __focusTimeProcessors, symObjAddr: 0x2F40, symBinAddr: 0x27210, symSize: 0x0 }
+  - { offset: 0x1B8832, size: 0x8, addend: 0x0, symName: '+[OSFocusTimeProcessorFactory focusTimeProcessors]', symObjAddr: 0x0, symBinAddr: 0x6820, symSize: 0x54 }
+  - { offset: 0x1B8865, size: 0x8, addend: 0x0, symName: '+[OSFocusTimeProcessorFactory cancelFocusCall]', symObjAddr: 0x54, symBinAddr: 0x6874, symSize: 0x19C }
+  - { offset: 0x1B88C6, size: 0x8, addend: 0x0, symName: '+[OSFocusTimeProcessorFactory resetUnsentActiveTime]', symObjAddr: 0x1F0, symBinAddr: 0x6A10, symSize: 0x19C }
+  - { offset: 0x1B8927, size: 0x8, addend: 0x0, symName: '+[OSFocusTimeProcessorFactory createTimeProcessorWithInfluences:focusEventType:]', symObjAddr: 0x38C, symBinAddr: 0x6BAC, symSize: 0x210 }
+  - { offset: 0x1B8AD8, size: 0x8, addend: 0x0, symName: '-[OSDialogRequest initWithTitle:withMessage:withActionTitle:withCancelTitle:withCompletion:]', symObjAddr: 0x0, symBinAddr: 0x6DBC, symSize: 0x15C }
+  - { offset: 0x1B8BB0, size: 0x8, addend: 0x0, symName: '-[OSDialogRequest initWithTitle:withMessage:withActionTitle:withCancelTitle:withCompletion:]', symObjAddr: 0x0, symBinAddr: 0x6DBC, symSize: 0x15C }
+  - { offset: 0x1B8C37, size: 0x8, addend: 0x0, symName: '-[OSDialogRequest initWithTitle:withMessage:withActionTitles:withCancelTitle:withCompletion:]', symObjAddr: 0x15C, symBinAddr: 0x6F18, symSize: 0xFC }
+  - { offset: 0x1B8CBE, size: 0x8, addend: 0x0, symName: '-[OSDialogRequest title]', symObjAddr: 0x258, symBinAddr: 0x7014, symSize: 0x8 }
+  - { offset: 0x1B8CF5, size: 0x8, addend: 0x0, symName: '-[OSDialogRequest setTitle:]', symObjAddr: 0x260, symBinAddr: 0x701C, symSize: 0x34 }
+  - { offset: 0x1B8D36, size: 0x8, addend: 0x0, symName: '-[OSDialogRequest message]', symObjAddr: 0x294, symBinAddr: 0x7050, symSize: 0x8 }
+  - { offset: 0x1B8D6D, size: 0x8, addend: 0x0, symName: '-[OSDialogRequest setMessage:]', symObjAddr: 0x29C, symBinAddr: 0x7058, symSize: 0x34 }
+  - { offset: 0x1B8DAE, size: 0x8, addend: 0x0, symName: '-[OSDialogRequest actionTitles]', symObjAddr: 0x2D0, symBinAddr: 0x708C, symSize: 0x8 }
+  - { offset: 0x1B8DE5, size: 0x8, addend: 0x0, symName: '-[OSDialogRequest setActionTitles:]', symObjAddr: 0x2D8, symBinAddr: 0x7094, symSize: 0x34 }
+  - { offset: 0x1B8E26, size: 0x8, addend: 0x0, symName: '-[OSDialogRequest cancelTitle]', symObjAddr: 0x30C, symBinAddr: 0x70C8, symSize: 0x8 }
+  - { offset: 0x1B8E5D, size: 0x8, addend: 0x0, symName: '-[OSDialogRequest setCancelTitle:]', symObjAddr: 0x314, symBinAddr: 0x70D0, symSize: 0x34 }
+  - { offset: 0x1B8E9E, size: 0x8, addend: 0x0, symName: '-[OSDialogRequest completion]', symObjAddr: 0x348, symBinAddr: 0x7104, symSize: 0x8 }
+  - { offset: 0x1B8ED5, size: 0x8, addend: 0x0, symName: '-[OSDialogRequest setCompletion:]', symObjAddr: 0x350, symBinAddr: 0x710C, symSize: 0x18 }
+  - { offset: 0x1B8F1A, size: 0x8, addend: 0x0, symName: '-[OSDialogRequest .cxx_destruct]', symObjAddr: 0x368, symBinAddr: 0x7124, symSize: 0x58 }
+  - { offset: 0x1B8FD9, size: 0x8, addend: 0x0, symName: '+[OneSignalTracker onFocus:]', symObjAddr: 0x0, symBinAddr: 0x717C, symSize: 0x58 }
+  - { offset: 0x1B8FF8, size: 0x8, addend: 0x0, symName: _lastOnFocusWasToBackground, symObjAddr: 0xBC0, symBinAddr: 0x26CE0, symSize: 0x0 }
+  - { offset: 0x1B9009, size: 0x8, addend: 0x0, symName: '+[OneSignalTracker onFocus:]', symObjAddr: 0x0, symBinAddr: 0x717C, symSize: 0x58 }
+  - { offset: 0x1B9048, size: 0x8, addend: 0x0, symName: '+[OneSignalTracker reset]', symObjAddr: 0x58, symBinAddr: 0x71D4, symSize: 0x10 }
+  - { offset: 0x1B9077, size: 0x8, addend: 0x0, symName: '+[OneSignalTracker onInitWhileActive]', symObjAddr: 0x68, symBinAddr: 0x71E4, symSize: 0xA0 }
+  - { offset: 0x1B90BA, size: 0x8, addend: 0x0, symName: '+[OneSignalTracker applicationBecameActive]', symObjAddr: 0x108, symBinAddr: 0x7284, symSize: 0x158 }
+  - { offset: 0x1B90ED, size: 0x8, addend: 0x0, symName: '+[OneSignalTracker applicationBackgrounded]', symObjAddr: 0x260, symBinAddr: 0x73DC, symSize: 0x1B8 }
+  - { offset: 0x1B9160, size: 0x8, addend: 0x0, symName: '+[OneSignalTracker onSessionEnded:]', symObjAddr: 0x418, symBinAddr: 0x7594, symSize: 0x124 }
+  - { offset: 0x1B91D3, size: 0x8, addend: 0x0, symName: '+[OneSignalTracker createFocusCallParams:onSessionEnded:]', symObjAddr: 0x53C, symBinAddr: 0x76B8, symSize: 0x2A0 }
+  - { offset: 0x1B928C, size: 0x8, addend: 0x0, symName: '+[OneSignalTracker liveActivitiesOnFocus]', symObjAddr: 0x7DC, symBinAddr: 0x7958, symSize: 0x58 }
+  - { offset: 0x1B92FF, size: 0x8, addend: 0x0, symName: '+[OneSignalTracker liveActivitiesOnUnfocus]', symObjAddr: 0x834, symBinAddr: 0x79B0, symSize: 0x58 }
+  - { offset: 0x1B934C, size: 0x8, addend: 0x0, symName: '+[OneSignalTracker updateLastClosedTime]', symObjAddr: 0x88C, symBinAddr: 0x7A08, symSize: 0x78 }
+  - { offset: 0x1B94E9, size: 0x8, addend: 0x0, symName: '-[OSBaseFocusTimeProcessor resetUnsentActiveTime]', symObjAddr: 0x0, symBinAddr: 0x7A80, symSize: 0x20 }
+  - { offset: 0x1B9547, size: 0x8, addend: 0x0, symName: '-[OSBaseFocusTimeProcessor resetUnsentActiveTime]', symObjAddr: 0x0, symBinAddr: 0x7A80, symSize: 0x20 }
+  - { offset: 0x1B957A, size: 0x8, addend: 0x0, symName: '-[OSBaseFocusTimeProcessor unsentActiveTimeUserDefaultsKey]', symObjAddr: 0x20, symBinAddr: 0x7AA0, symSize: 0xA0 }
+  - { offset: 0x1B95EE, size: 0x8, addend: 0x0, symName: '-[OSBaseFocusTimeProcessor saveUnsentActiveTime:]', symObjAddr: 0xC0, symBinAddr: 0x7B40, symSize: 0x94 }
+  - { offset: 0x1B9631, size: 0x8, addend: 0x0, symName: '-[OSBaseFocusTimeProcessor sendOnFocusCall:]', symObjAddr: 0x154, symBinAddr: 0x7BD4, symSize: 0xAC }
+  - { offset: 0x1B968A, size: 0x8, addend: 0x0, symName: '-[OSBaseFocusTimeProcessor sendUnsentActiveTime:]', symObjAddr: 0x200, symBinAddr: 0x7C80, symSize: 0xAC }
+  - { offset: 0x1B96E3, size: 0x8, addend: 0x0, symName: '-[OSBaseFocusTimeProcessor cancelDelayedJob]', symObjAddr: 0x2AC, symBinAddr: 0x7D2C, symSize: 0xA0 }
+  - { offset: 0x1B972D, size: 0x8, addend: 0x0, symName: '-[OSBaseFocusTimeProcessor getUnsentActiveTime]', symObjAddr: 0x34C, symBinAddr: 0x7DCC, symSize: 0x9C }
+  - { offset: 0x1B9764, size: 0x8, addend: 0x0, symName: '-[OSBaseFocusTimeProcessor onFocusCallEnabled]', symObjAddr: 0x3E8, symBinAddr: 0x7E68, symSize: 0x8 }
+  - { offset: 0x1B979B, size: 0x8, addend: 0x0, symName: '-[OSBaseFocusTimeProcessor .cxx_destruct]', symObjAddr: 0x3F0, symBinAddr: 0x7E70, symSize: 0x1C }
+  - { offset: 0x1B98B1, size: 0x8, addend: 0x0, symName: '-[OSFocusCallParams initWithParamsAppId:timeElapsed:influenceParams:onSessionEnded:]', symObjAddr: 0x0, symBinAddr: 0x7E8C, symSize: 0x8C }
+  - { offset: 0x1B9967, size: 0x8, addend: 0x0, symName: '-[OSFocusCallParams initWithParamsAppId:timeElapsed:influenceParams:onSessionEnded:]', symObjAddr: 0x0, symBinAddr: 0x7E8C, symSize: 0x8C }
+  - { offset: 0x1B99DA, size: 0x8, addend: 0x0, symName: '-[OSFocusCallParams description]', symObjAddr: 0x8C, symBinAddr: 0x7F18, symSize: 0xA8 }
+  - { offset: 0x1B9A11, size: 0x8, addend: 0x0, symName: '-[OSFocusCallParams appId]', symObjAddr: 0x134, symBinAddr: 0x7FC0, symSize: 0x8 }
+  - { offset: 0x1B9A48, size: 0x8, addend: 0x0, symName: '-[OSFocusCallParams influenceParams]', symObjAddr: 0x13C, symBinAddr: 0x7FC8, symSize: 0x8 }
+  - { offset: 0x1B9A7F, size: 0x8, addend: 0x0, symName: '-[OSFocusCallParams timeElapsed]', symObjAddr: 0x144, symBinAddr: 0x7FD0, symSize: 0x8 }
+  - { offset: 0x1B9AB4, size: 0x8, addend: 0x0, symName: '-[OSFocusCallParams onSessionEnded]', symObjAddr: 0x14C, symBinAddr: 0x7FD8, symSize: 0x8 }
+  - { offset: 0x1B9AEB, size: 0x8, addend: 0x0, symName: '-[OSFocusCallParams .cxx_destruct]', symObjAddr: 0x154, symBinAddr: 0x7FE0, symSize: 0x34 }
+  - { offset: 0x1B9B9A, size: 0x8, addend: 0x0, symName: '-[OSPendingCallbacks successBlock]', symObjAddr: 0x0, symBinAddr: 0x8014, symSize: 0x1C }
+  - { offset: 0x1B9CD7, size: 0x8, addend: 0x0, symName: '-[OSPendingCallbacks successBlock]', symObjAddr: 0x0, symBinAddr: 0x8014, symSize: 0x1C }
+  - { offset: 0x1B9D12, size: 0x8, addend: 0x0, symName: '-[OSPendingCallbacks setSuccessBlock:]', symObjAddr: 0x1C, symBinAddr: 0x8030, symSize: 0x18 }
+  - { offset: 0x1B9D57, size: 0x8, addend: 0x0, symName: '-[OSPendingCallbacks failureBlock]', symObjAddr: 0x34, symBinAddr: 0x8048, symSize: 0x1C }
+  - { offset: 0x1B9D92, size: 0x8, addend: 0x0, symName: '-[OSPendingCallbacks setFailureBlock:]', symObjAddr: 0x50, symBinAddr: 0x8064, symSize: 0x18 }
+  - { offset: 0x1B9DD7, size: 0x8, addend: 0x0, symName: '-[OSPendingCallbacks .cxx_destruct]', symObjAddr: 0x68, symBinAddr: 0x807C, symSize: 0x34 }
+  - { offset: 0x1B9E86, size: 0x8, addend: 0x0, symName: '+[UIApplication(OneSignal) applicationIsActive]', symObjAddr: 0x0, symBinAddr: 0x80B0, symSize: 0xC8 }
+  - { offset: 0x1B9E94, size: 0x8, addend: 0x0, symName: '+[UIApplication(OneSignal) applicationIsActive]', symObjAddr: 0x0, symBinAddr: 0x80B0, symSize: 0xC8 }
+  - { offset: 0x1B9EE6, size: 0x8, addend: 0x0, symName: '+[UIApplication(OneSignal) displayBounds]', symObjAddr: 0xC8, symBinAddr: 0x8178, symSize: 0xF4 }
+  - { offset: 0x1B9FAF, size: 0x8, addend: 0x0, symName: '-[OSBackgroundTaskHandlerImpl init]', symObjAddr: 0x0, symBinAddr: 0x826C, symSize: 0x24 }
+  - { offset: 0x1BA10A, size: 0x8, addend: 0x0, symName: '-[OSBackgroundTaskHandlerImpl init]', symObjAddr: 0x0, symBinAddr: 0x826C, symSize: 0x24 }
+  - { offset: 0x1BA141, size: 0x8, addend: 0x0, symName: '___35-[OSBackgroundTaskHandlerImpl init]_block_invoke', symObjAddr: 0x24, symBinAddr: 0x8290, symSize: 0x80 }
+  - { offset: 0x1BA18C, size: 0x8, addend: 0x0, symName: '___35-[OSBackgroundTaskHandlerImpl init]_block_invoke_2', symObjAddr: 0xA4, symBinAddr: 0x8310, symSize: 0x44 }
+  - { offset: 0x1BA1C3, size: 0x8, addend: 0x0, symName: '-[OSBackgroundTaskHandlerImpl initWithBeginTask:endTask:]', symObjAddr: 0xE8, symBinAddr: 0x8354, symSize: 0xC8 }
+  - { offset: 0x1BA21A, size: 0x8, addend: 0x0, symName: '-[OSBackgroundTaskHandlerImpl beginBackgroundTask:]', symObjAddr: 0x1B0, symBinAddr: 0x841C, symSize: 0x29C }
+  - { offset: 0x1BA2FC, size: 0x8, addend: 0x0, symName: '___51-[OSBackgroundTaskHandlerImpl beginBackgroundTask:]_block_invoke', symObjAddr: 0x44C, symBinAddr: 0x86B8, symSize: 0x158 }
+  - { offset: 0x1BA38E, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s48r56r, symObjAddr: 0x5A4, symBinAddr: 0x8810, symSize: 0x50 }
+  - { offset: 0x1BA3B7, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s48r56r, symObjAddr: 0x5F4, symBinAddr: 0x8860, symSize: 0x44 }
+  - { offset: 0x1BA3D6, size: 0x8, addend: 0x0, symName: '-[OSBackgroundTaskHandlerImpl endBackgroundTask:]', symObjAddr: 0x638, symBinAddr: 0x88A4, symSize: 0x22C }
+  - { offset: 0x1BA47B, size: 0x8, addend: 0x0, symName: '-[OSBackgroundTaskHandlerImpl setTaskInvalid:]', symObjAddr: 0x864, symBinAddr: 0x8AD0, symSize: 0x14 }
+  - { offset: 0x1BA4BE, size: 0x8, addend: 0x0, symName: '-[OSBackgroundTaskHandlerImpl removeOpenTaskLocked:named:]', symObjAddr: 0x878, symBinAddr: 0x8AE4, symSize: 0xEC }
+  - { offset: 0x1BA525, size: 0x8, addend: 0x0, symName: '-[OSBackgroundTaskHandlerImpl logEndedTask:named:]', symObjAddr: 0x964, symBinAddr: 0x8BD0, symSize: 0x64 }
+  - { offset: 0x1BA574, size: 0x8, addend: 0x0, symName: '-[OSBackgroundTaskHandlerImpl .cxx_destruct]', symObjAddr: 0x9C8, symBinAddr: 0x8C34, symSize: 0x40 }
+  - { offset: 0x1BA86B, size: 0x8, addend: 0x0, symName: '+[OneSignalTrackIAP canTrack]', symObjAddr: 0x0, symBinAddr: 0x8C74, symSize: 0x60 }
+  - { offset: 0x1BA885, size: 0x8, addend: 0x0, symName: _singleInstance, symObjAddr: 0x2FD0, symBinAddr: 0x27220, symSize: 0x0 }
+  - { offset: 0x1BA8B2, size: 0x8, addend: 0x0, symName: _skPaymentQueue, symObjAddr: 0x2FC8, symBinAddr: 0x27218, symSize: 0x0 }
+  - { offset: 0x1BA8DB, size: 0x8, addend: 0x0, symName: _sKProductsRequestClass, symObjAddr: 0x2FE0, symBinAddr: 0x27230, symSize: 0x0 }
+  - { offset: 0x1BA8F1, size: 0x8, addend: 0x0, symName: _productsRequest, symObjAddr: 0x2FD8, symBinAddr: 0x27228, symSize: 0x0 }
+  - { offset: 0x1BA927, size: 0x8, addend: 0x0, symName: _skusToTrack, symObjAddr: 0x2FE8, symBinAddr: 0x271C0, symSize: 0x0 }
+  - { offset: 0x1BA957, size: 0x8, addend: 0x0, symName: '+[OneSignalTrackIAP canTrack]', symObjAddr: 0x0, symBinAddr: 0x8C74, symSize: 0x60 }
+  - { offset: 0x1BA9B0, size: 0x8, addend: 0x0, symName: '+[OneSignalTrackIAP sharedInstance]', symObjAddr: 0x60, symBinAddr: 0x8CD4, symSize: 0x8C }
+  - { offset: 0x1BA9E3, size: 0x8, addend: 0x0, symName: '-[OneSignalTrackIAP init]', symObjAddr: 0xEC, symBinAddr: 0x8D60, symSize: 0x6C }
+  - { offset: 0x1BAA1A, size: 0x8, addend: 0x0, symName: '-[OneSignalTrackIAP dealloc]', symObjAddr: 0x158, symBinAddr: 0x8DCC, symSize: 0xBC }
+  - { offset: 0x1BAAA1, size: 0x8, addend: 0x0, symName: '-[OneSignalTrackIAP paymentQueue:updatedTransactions:]', symObjAddr: 0x214, symBinAddr: 0x8E88, symSize: 0x35C }
+  - { offset: 0x1BAB71, size: 0x8, addend: 0x0, symName: '-[OneSignalTrackIAP getProductInfo:]', symObjAddr: 0x570, symBinAddr: 0x91E4, symSize: 0xF4 }
+  - { offset: 0x1BABF4, size: 0x8, addend: 0x0, symName: '-[OneSignalTrackIAP productsRequest:didReceiveResponse:]', symObjAddr: 0x664, symBinAddr: 0x92D8, symSize: 0x320 }
+  - { offset: 0x1BAD1D, size: 0x8, addend: 0x0, symName: '-[OSAttributedFocusTimeProcessor unsentActiveTimeUserDefaultsKey]', symObjAddr: 0x0, symBinAddr: 0x95F8, symSize: 0xC }
+  - { offset: 0x1BADA7, size: 0x8, addend: 0x0, symName: '-[OSAttributedFocusTimeProcessor unsentActiveTimeUserDefaultsKey]', symObjAddr: 0x0, symBinAddr: 0x95F8, symSize: 0xC }
+  - { offset: 0x1BADDA, size: 0x8, addend: 0x0, symName: '-[OSAttributedFocusTimeProcessor sendOnFocusCall:]', symObjAddr: 0xC, symBinAddr: 0x9604, symSize: 0xF0 }
+  - { offset: 0x1BAE3D, size: 0x8, addend: 0x0, symName: '-[OSAttributedFocusTimeProcessor sendUnsentActiveTime:]', symObjAddr: 0xFC, symBinAddr: 0x96F4, symSize: 0xC0 }
+  - { offset: 0x1BAE90, size: 0x8, addend: 0x0, symName: '-[OSAttributedFocusTimeProcessor sendOnFocusCallWithParams:totalTimeActive:]', symObjAddr: 0x1BC, symBinAddr: 0x97B4, symSize: 0x278 }
+  - { offset: 0x1BAEF3, size: 0x8, addend: 0x0, symName: '-[OSAttributedFocusTimeProcessor sendBackgroundAttributedSessionTimeWithNSTimer:]', symObjAddr: 0x434, symBinAddr: 0x9A2C, symSize: 0xC4 }
+  - { offset: 0x1BAF76, size: 0x8, addend: 0x0, symName: '-[OSAttributedFocusTimeProcessor sendBackgroundAttributedSessionTimeWithParams:withTotalTimeActive:task:]', symObjAddr: 0x4F8, symBinAddr: 0x9AF0, symSize: 0x180 }
+  - { offset: 0x1BB051, size: 0x8, addend: 0x0, symName: '___105-[OSAttributedFocusTimeProcessor sendBackgroundAttributedSessionTimeWithParams:withTotalTimeActive:task:]_block_invoke', symObjAddr: 0x678, symBinAddr: 0x9C70, symSize: 0xE0 }
+  - { offset: 0x1BB0C0, size: 0x8, addend: 0x0, symName: '___105-[OSAttributedFocusTimeProcessor sendBackgroundAttributedSessionTimeWithParams:withTotalTimeActive:task:]_block_invoke_2', symObjAddr: 0x758, symBinAddr: 0x9D50, symSize: 0x70 }
+  - { offset: 0x1BB11B, size: 0x8, addend: 0x0, symName: '___105-[OSAttributedFocusTimeProcessor sendBackgroundAttributedSessionTimeWithParams:withTotalTimeActive:task:]_block_invoke.54', symObjAddr: 0x820, symBinAddr: 0x9DC0, symSize: 0x44 }
+  - { offset: 0x1BB162, size: 0x8, addend: 0x0, symName: '-[OSAttributedFocusTimeProcessor cancelDelayedJob]', symObjAddr: 0x90C, symBinAddr: 0x9E04, symSize: 0x54 }
+  - { offset: 0x1BB195, size: 0x8, addend: 0x0, symName: '-[OSAttributedFocusTimeProcessor .cxx_destruct]', symObjAddr: 0x960, symBinAddr: 0x9E58, symSize: 0x44 }
+  - { offset: 0x1BB490, size: 0x8, addend: 0x0, symName: '+[OneSignalDialogController sharedInstance]', symObjAddr: 0x0, symBinAddr: 0x9E9C, symSize: 0x48 }
+  - { offset: 0x1BB4A3, size: 0x8, addend: 0x0, symName: '+[OneSignalDialogController sharedInstance]', symObjAddr: 0x0, symBinAddr: 0x9E9C, symSize: 0x48 }
+  - { offset: 0x1BB4CD, size: 0x8, addend: 0x0, symName: _sharedInstance.sharedInstance, symObjAddr: 0x6D30, symBinAddr: 0x27238, symSize: 0x0 }
+  - { offset: 0x1BB4E3, size: 0x8, addend: 0x0, symName: _sharedInstance.onceToken, symObjAddr: 0x6D38, symBinAddr: 0x27240, symSize: 0x0 }
+  - { offset: 0x1BB5A3, size: 0x8, addend: 0x0, symName: '+[OneSignalDialogController sharedInstance].cold.1', symObjAddr: 0xADC, symBinAddr: 0x11688, symSize: 0x24 }
+  - { offset: 0x1BB5D1, size: 0x8, addend: 0x0, symName: '___43+[OneSignalDialogController sharedInstance]_block_invoke', symObjAddr: 0x48, symBinAddr: 0x9EE4, symSize: 0x5C }
+  - { offset: 0x1BB5F8, size: 0x8, addend: 0x0, symName: '-[OneSignalDialogController presentDialogWithTitle:withMessage:withActions:cancelTitle:withActionCompletion:]', symObjAddr: 0xA4, symBinAddr: 0x9F40, symSize: 0x130 }
+  - { offset: 0x1BB6A4, size: 0x8, addend: 0x0, symName: '___109-[OneSignalDialogController presentDialogWithTitle:withMessage:withActions:cancelTitle:withActionCompletion:]_block_invoke', symObjAddr: 0x1D4, symBinAddr: 0xA070, symSize: 0xEC }
+  - { offset: 0x1BB74A, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s48s56s64s72b, symObjAddr: 0x2C0, symBinAddr: 0xA15C, symSize: 0x58 }
+  - { offset: 0x1BB773, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s48s56s64s72s, symObjAddr: 0x318, symBinAddr: 0xA1B4, symSize: 0x4C }
+  - { offset: 0x1BB792, size: 0x8, addend: 0x0, symName: '-[OneSignalDialogController displayDialog:]', symObjAddr: 0x364, symBinAddr: 0xA200, symSize: 0x290 }
+  - { offset: 0x1BB833, size: 0x8, addend: 0x0, symName: '___43-[OneSignalDialogController displayDialog:]_block_invoke', symObjAddr: 0x5F4, symBinAddr: 0xA490, symSize: 0x1C }
+  - { offset: 0x1BB87E, size: 0x8, addend: 0x0, symName: '___43-[OneSignalDialogController displayDialog:]_block_invoke.23', symObjAddr: 0x640, symBinAddr: 0xA4AC, symSize: 0x20 }
+  - { offset: 0x1BB8D9, size: 0x8, addend: 0x0, symName: '-[OneSignalDialogController alertView:clickedButtonAtIndex:]', symObjAddr: 0x660, symBinAddr: 0xA4CC, symSize: 0x18 }
+  - { offset: 0x1BB928, size: 0x8, addend: 0x0, symName: '-[OneSignalDialogController delayResult:]', symObjAddr: 0x678, symBinAddr: 0xA4E4, symSize: 0x7C }
+  - { offset: 0x1BB9CD, size: 0x8, addend: 0x0, symName: '___41-[OneSignalDialogController delayResult:]_block_invoke', symObjAddr: 0x6F4, symBinAddr: 0xA560, symSize: 0x1A8 }
+  - { offset: 0x1BBA5E, size: 0x8, addend: 0x0, symName: '-[OneSignalDialogController clearQueue]', symObjAddr: 0x89C, symBinAddr: 0xA708, symSize: 0x40 }
+  - { offset: 0x1BBA91, size: 0x8, addend: 0x0, symName: '+[OneSignalDialogController visibleViewController]', symObjAddr: 0x8DC, symBinAddr: 0xA748, symSize: 0x94 }
+  - { offset: 0x1BBAD4, size: 0x8, addend: 0x0, symName: '+[OneSignalDialogController getVisibleViewControllerFrom:]', symObjAddr: 0x970, symBinAddr: 0xA7DC, symSize: 0x114 }
+  - { offset: 0x1BBB17, size: 0x8, addend: 0x0, symName: '-[OneSignalDialogController queue]', symObjAddr: 0xA84, symBinAddr: 0xA8F0, symSize: 0x8 }
+  - { offset: 0x1BBB4E, size: 0x8, addend: 0x0, symName: '-[OneSignalDialogController setQueue:]', symObjAddr: 0xA8C, symBinAddr: 0xA8F8, symSize: 0x34 }
+  - { offset: 0x1BBB8F, size: 0x8, addend: 0x0, symName: '-[OneSignalDialogController .cxx_destruct]', symObjAddr: 0xAC0, symBinAddr: 0xA92C, symSize: 0x1C }
+  - { offset: 0x1BBFD8, size: 0x8, addend: 0x0, symName: '_$sSo9OneSignalC0aB9FrameworkE29addUserJwtInvalidatedListeneryy0abE006OSUserfgH0_pFZ', symObjAddr: 0x0, symBinAddr: 0xA948, symSize: 0x28 }
+  - { offset: 0x1BC10B, size: 0x8, addend: 0x0, symName: '_$sSo9OneSignalC0aB9FrameworkE29addUserJwtInvalidatedListeneryy0abE006OSUserfgH0_pFZ', symObjAddr: 0x0, symBinAddr: 0xA948, symSize: 0x28 }
+  - { offset: 0x1BC140, size: 0x8, addend: 0x0, symName: '_$sSo9OneSignalC0aB9FrameworkE32removeUserJwtInvalidatedListeneryy0abE006OSUserfgH0_pFZ', symObjAddr: 0x28, symBinAddr: 0xA970, symSize: 0x28 }
+  - { offset: 0x1BC17C, size: 0x8, addend: 0x0, symName: '_$sSo9OneSignalC0aB9FrameworkE4User0abD06OSUser_pvgZ', symObjAddr: 0x50, symBinAddr: 0xA998, symSize: 0x2C }
+  - { offset: 0x1BC1C0, size: 0x8, addend: 0x0, symName: '_$sSo9OneSignalC0aB9FrameworkE13NotificationsSo15OSNotifications_pXpvgZ', symObjAddr: 0x7C, symBinAddr: 0xA9C4, symSize: 0x24 }
+  - { offset: 0x1BC204, size: 0x8, addend: 0x0, symName: '_$sSo9OneSignalC0aB9FrameworkE7SessionSo9OSSession_pXpvgZ', symObjAddr: 0xA0, symBinAddr: 0xA9E8, symSize: 0x24 }
+  - { offset: 0x1BC248, size: 0x8, addend: 0x0, symName: '_$sSo9OneSignalC0aB9FrameworkE13InAppMessagesSo04OSIneF0_pXpvgZ', symObjAddr: 0xC4, symBinAddr: 0xAA0C, symSize: 0x24 }
+  - { offset: 0x1BC28C, size: 0x8, addend: 0x0, symName: '_$sSo9OneSignalC0aB9FrameworkE5DebugSo7OSDebug_pXpvgZ', symObjAddr: 0xE8, symBinAddr: 0xAA30, symSize: 0x24 }
+  - { offset: 0x1BC2D0, size: 0x8, addend: 0x0, symName: '_$sSo9OneSignalC0aB9FrameworkE8LocationSo10OSLocation_pXpvgZ', symObjAddr: 0x10C, symBinAddr: 0xAA54, symSize: 0x24 }
+  - { offset: 0x1BC314, size: 0x8, addend: 0x0, symName: '_$sSo9OneSignalC0aB9FrameworkE14LiveActivities0aB6OSCore06OSLiveE0_pXpvgZ', symObjAddr: 0x130, symBinAddr: 0xAA78, symSize: 0x24 }
+  - { offset: 0x1BC54F, size: 0x8, addend: 0x0, symName: '_$sSo7OSDebugP18OneSignalFrameworkE13setAlertLevelyySo15ONE_S_LOG_LEVELVFZ', symObjAddr: 0x154, symBinAddr: 0xAA9C, symSize: 0x28 }
+  - { offset: 0x1BC58E, size: 0x8, addend: 0x0, symName: '_$sSo7OSDebugP18OneSignalFrameworkE14addLogListeneryySo05OSLogG0_pFZ', symObjAddr: 0x17C, symBinAddr: 0xAAC4, symSize: 0x28 }
+  - { offset: 0x1BC5CD, size: 0x8, addend: 0x0, symName: '_$sSo7OSDebugP18OneSignalFrameworkE17removeLogListeneryySo05OSLogG0_pFZ', symObjAddr: 0x1A4, symBinAddr: 0xAAEC, symSize: 0x28 }
+  - { offset: 0x1BC654, size: 0x8, addend: 0x0, symName: '_$sSo15OSInAppMessagesP18OneSignalFrameworkE6pausedSbvgZ', symObjAddr: 0x1CC, symBinAddr: 0xAB14, symSize: 0x1C }
+  - { offset: 0x1BC683, size: 0x8, addend: 0x0, symName: '_$sSo15OSInAppMessagesP18OneSignalFrameworkE6pausedSbvpZSoAARzlxmTK', symObjAddr: 0x1E8, symBinAddr: 0xAB30, symSize: 0x2C }
+  - { offset: 0x1BC6A6, size: 0x8, addend: 0x0, symName: '_$sSo15OSInAppMessagesP18OneSignalFrameworkE6pausedSbvpZSoAARzlxmTk', symObjAddr: 0x214, symBinAddr: 0xAB5C, symSize: 0x24 }
+  - { offset: 0x1BC6C9, size: 0x8, addend: 0x0, symName: '_$sSbIegy_SbIeyBy_TR', symObjAddr: 0x4B4, symBinAddr: 0xADFC, symSize: 0x3C }
+  - { offset: 0x1BC6E1, size: 0x8, addend: 0x0, symName: _block_copy_helper, symObjAddr: 0x4F0, symBinAddr: 0xAE38, symSize: 0x14 }
+  - { offset: 0x1BC6F5, size: 0x8, addend: 0x0, symName: _block_destroy_helper, symObjAddr: 0x504, symBinAddr: 0xAE4C, symSize: 0x8 }
+  - { offset: 0x1BC709, size: 0x8, addend: 0x0, symName: '_$sSo10OSLocationP18OneSignalFrameworkE8isSharedSbvpZSoAARzlxmTK', symObjAddr: 0x578, symBinAddr: 0xAEC0, symSize: 0x2C }
+  - { offset: 0x1BC72C, size: 0x8, addend: 0x0, symName: '_$sSo10OSLocationP18OneSignalFrameworkE8isSharedSbvpZSoAARzlxmTk', symObjAddr: 0x5A4, symBinAddr: 0xAEEC, symSize: 0x24 }
+  - { offset: 0x1BC750, size: 0x8, addend: 0x0, symName: '_$sSo15OSInAppMessagesP18OneSignalFrameworkE6pausedSbvsZ', symObjAddr: 0x238, symBinAddr: 0xAB80, symSize: 0x28 }
+  - { offset: 0x1BC7B4, size: 0x8, addend: 0x0, symName: '_$sSo15OSInAppMessagesP18OneSignalFrameworkE6pausedSbvMZ', symObjAddr: 0x260, symBinAddr: 0xABA8, symSize: 0x3C }
+  - { offset: 0x1BC82F, size: 0x8, addend: 0x0, symName: '_$sSo15OSInAppMessagesP18OneSignalFrameworkE6pausedSbvMZ.resume.0', symObjAddr: 0x29C, symBinAddr: 0xABE4, symSize: 0x2C }
+  - { offset: 0x1BC86E, size: 0x8, addend: 0x0, symName: '_$sSo15OSInAppMessagesP18OneSignalFrameworkE20addLifecycleListeneryySo0ab7MessagehI0_pFZ', symObjAddr: 0x2C8, symBinAddr: 0xAC10, symSize: 0x28 }
+  - { offset: 0x1BC8AD, size: 0x8, addend: 0x0, symName: '_$sSo15OSInAppMessagesP18OneSignalFrameworkE23removeLifecycleListeneryySo0ab7MessagehI0_pFZ', symObjAddr: 0x2F0, symBinAddr: 0xAC38, symSize: 0x28 }
+  - { offset: 0x1BC8EC, size: 0x8, addend: 0x0, symName: '_$sSo15OSInAppMessagesP18OneSignalFrameworkE16addClickListeneryySo0ab7MessagehI0_pFZ', symObjAddr: 0x318, symBinAddr: 0xAC60, symSize: 0x28 }
+  - { offset: 0x1BC92B, size: 0x8, addend: 0x0, symName: '_$sSo15OSInAppMessagesP18OneSignalFrameworkE19removeClickListeneryySo0ab7MessagehI0_pFZ', symObjAddr: 0x340, symBinAddr: 0xAC88, symSize: 0x28 }
+  - { offset: 0x1BC9B8, size: 0x8, addend: 0x0, symName: '_$sSo9OSSessionP18OneSignalFrameworkE10addOutcomeyySS_So8NSNumberCtFZ', symObjAddr: 0x368, symBinAddr: 0xACB0, symSize: 0x5C }
+  - { offset: 0x1BCAD8, size: 0x8, addend: 0x0, symName: '_$sSo15OSNotificationsP18OneSignalFrameworkE10permissionSbvgZ', symObjAddr: 0x3C4, symBinAddr: 0xAD0C, symSize: 0x1C }
+  - { offset: 0x1BCB07, size: 0x8, addend: 0x0, symName: '_$sSo15OSNotificationsP18OneSignalFrameworkE20canRequestPermissionSbvgZ', symObjAddr: 0x3E0, symBinAddr: 0xAD28, symSize: 0x1C }
+  - { offset: 0x1BCB36, size: 0x8, addend: 0x0, symName: '_$sSo15OSNotificationsP18OneSignalFrameworkE16permissionNativeSo24OSNotificationPermissionVvgZ', symObjAddr: 0x3FC, symBinAddr: 0xAD44, symSize: 0x18 }
+  - { offset: 0x1BCB65, size: 0x8, addend: 0x0, symName: '_$sSo15OSNotificationsP18OneSignalFrameworkE35registerForProvisionalAuthorizationyyySbcSgFZ', symObjAddr: 0x414, symBinAddr: 0xAD5C, symSize: 0xA0 }
+  - { offset: 0x1BCBA4, size: 0x8, addend: 0x0, symName: '_$sSo15OSNotificationsP18OneSignalFrameworkE21addPermissionObserveryySo014OSNotificationfG0_pFZ', symObjAddr: 0x50C, symBinAddr: 0xAE54, symSize: 0x28 }
+  - { offset: 0x1BCBE3, size: 0x8, addend: 0x0, symName: '_$sSo15OSNotificationsP18OneSignalFrameworkE24removePermissionObserveryySo014OSNotificationfG0_pFZ', symObjAddr: 0x534, symBinAddr: 0xAE7C, symSize: 0x28 }
+  - { offset: 0x1BCC22, size: 0x8, addend: 0x0, symName: '_$sSo10OSLocationP18OneSignalFrameworkE8isSharedSbvgZ', symObjAddr: 0x55C, symBinAddr: 0xAEA4, symSize: 0x1C }
+  - { offset: 0x1BCC47, size: 0x8, addend: 0x0, symName: '_$sSo10OSLocationP18OneSignalFrameworkE8isSharedSbvsZ', symObjAddr: 0x5C8, symBinAddr: 0xAF10, symSize: 0x28 }
+  - { offset: 0x1BCC90, size: 0x8, addend: 0x0, symName: '_$sSo10OSLocationP18OneSignalFrameworkE8isSharedSbvMZ', symObjAddr: 0x5F0, symBinAddr: 0xAF38, symSize: 0x3C }
+  - { offset: 0x1BCD06, size: 0x8, addend: 0x0, symName: '_$sSo10OSLocationP18OneSignalFrameworkE8isSharedSbvMZ.resume.0', symObjAddr: 0x62C, symBinAddr: 0xAF74, symSize: 0x2C }
+  - { offset: 0x1BD3C8, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC6shared33_F39A6AE15C6363C6D631ABDC5E87027DLL_WZ', symObjAddr: 0x0, symBinAddr: 0xAFD0, symSize: 0x308 }
+  - { offset: 0x1BD4C7, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC18notificationCenter10usesScenes19beginBackgroundTask03endlM019remoteLoggerFactoryACSo014NSNotificationH0C_SbycySScySSc0aB6OSCore018OSStructuredRemoteP8Protocol_pAA0dP9ProvidersVctcfcfA_', symObjAddr: 0x308, symBinAddr: 0xB2D8, symSize: 0x24 }
+  - { offset: 0x1BD4DB, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC9installId33_F39A6AE15C6363C6D631ABDC5E87027DLL_WZ', symObjAddr: 0x650, symBinAddr: 0xB620, symSize: 0x24 }
+  - { offset: 0x1BD4F5, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC10stateQueue33_F39A6AE15C6363C6D631ABDC5E87027DLLSo17OS_dispatch_queueCvpfi', symObjAddr: 0x7E8, symBinAddr: 0xB7B8, symSize: 0x190 }
+  - { offset: 0x1BD55A, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC12appStateLock33_F39A6AE15C6363C6D631ABDC5E87027DLLSo6NSLockCvpfi', symObjAddr: 0x978, symBinAddr: 0xB948, symSize: 0x1C }
+  - { offset: 0x1BD59E, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC13configuration33_F39A6AE15C6363C6D631ABDC5E87027DLLAA0dE13ConfigurationVvpfi', symObjAddr: 0x994, symBinAddr: 0xB964, symSize: 0x34 }
+  - { offset: 0x1BD5B6, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC23configurationGeneration33_F39A6AE15C6363C6D631ABDC5E87027DLLSivpfi', symObjAddr: 0x9C8, symBinAddr: 0xB998, symSize: 0x8 }
+  - { offset: 0x1BD5CE, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC12remoteLogger33_F39A6AE15C6363C6D631ABDC5E87027DLL0aB6OSCore018OSStructuredRemoteH8Protocol_pSgvpfi', symObjAddr: 0x9D0, symBinAddr: 0xB9A0, symSize: 0xC }
+  - { offset: 0x1BD5E6, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC8appState33_F39A6AE15C6363C6D631ABDC5E87027DLLSSvpfi', symObjAddr: 0x9DC, symBinAddr: 0xB9AC, symSize: 0x18 }
+  - { offset: 0x1BD5FE, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC18notificationTokens33_F39A6AE15C6363C6D631ABDC5E87027DLLSaySo8NSObject_pGvpfi', symObjAddr: 0x9F4, symBinAddr: 0xB9C4, symSize: 0xC }
+  - { offset: 0x1BD6E9, size: 0x8, addend: 0x0, symName: '_$sSo17OS_dispatch_queueCMa', symObjAddr: 0xE5C, symBinAddr: 0xBE2C, symSize: 0x44 }
+  - { offset: 0x1BD6FD, size: 0x8, addend: 0x0, symName: '_$sSo17OS_dispatch_queueC8DispatchE10AttributesVAEs10SetAlgebraACWl', symObjAddr: 0xEA0, symBinAddr: 0xBE70, symSize: 0x44 }
+  - { offset: 0x1BD711, size: 0x8, addend: 0x0, symName: ___swift_instantiateConcreteTypeFromMangledNameV2, symObjAddr: 0xEE4, symBinAddr: 0xBEB4, symSize: 0x50 }
+  - { offset: 0x1BD725, size: 0x8, addend: 0x0, symName: '_$sSaySo17OS_dispatch_queueC8DispatchE10AttributesVGSayxGSTsWl', symObjAddr: 0xF34, symBinAddr: 0xBF04, symSize: 0x50 }
+  - { offset: 0x1BD739, size: 0x8, addend: 0x0, symName: ___swift_instantiateConcreteTypeFromMangledNameAbstractV2, symObjAddr: 0xF84, symBinAddr: 0xBF54, symSize: 0x54 }
+  - { offset: 0x1BD81A, size: 0x8, addend: 0x0, symName: '_$sIeg_IeyB_TR', symObjAddr: 0x2150, symBinAddr: 0xD120, symSize: 0x2C }
+  - { offset: 0x1BD8F0, size: 0x8, addend: 0x0, symName: '_$sIeg_IyB_TR', symObjAddr: 0x258C, symBinAddr: 0xD55C, symSize: 0x20 }
+  - { offset: 0x1BD91E, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerCfETo', symObjAddr: 0x2650, symBinAddr: 0xD5C8, symSize: 0xCC }
+  - { offset: 0x1BD99A, size: 0x8, addend: 0x0, symName: '_$s10Foundation12NotificationVIeghn_So14NSNotificationCIeyBhy_TR', symObjAddr: 0x2A88, symBinAddr: 0xDA00, symSize: 0xA4 }
+  - { offset: 0x1BD9B2, size: 0x8, addend: 0x0, symName: '_$ss29getContiguousArrayStorageType3fors01_bcD0CyxGmxm_tlFSo8NSObject_p_Ttg5', symObjAddr: 0x2D7C, symBinAddr: 0xDCF4, symSize: 0x14 }
+  - { offset: 0x1BD9D5, size: 0x8, addend: 0x0, symName: '_$ss22__RawDictionaryStorageC4find_9hashValues10_HashTableV6BucketV6bucket_Sb5foundtx_SitSHRzlFs11AnyHashableV_Tg5', symObjAddr: 0x2D90, symBinAddr: 0xDD08, symSize: 0xBC }
+  - { offset: 0x1BDA02, size: 0x8, addend: 0x0, symName: '_$ss22__RawDictionaryStorageC4findys10_HashTableV6BucketV6bucket_Sb5foundtxSHRzlFs11AnyHashableV_Tg5', symObjAddr: 0x2E4C, symBinAddr: 0xDDC4, symSize: 0x30 }
+  - { offset: 0x1BDA3A, size: 0x8, addend: 0x0, symName: '_$ss22_ContiguousArrayBufferV19_uninitializedCount15minimumCapacityAByxGSi_SitcfCSo8NSObject_p_Tt1g5', symObjAddr: 0x2E7C, symBinAddr: 0xDDF4, symSize: 0x80 }
+  - { offset: 0x1BDABD, size: 0x8, addend: 0x0, symName: '_$ss12_ArrayBufferV20_consumeAndCreateNew14bufferIsUnique15minimumCapacity13growForAppendAByxGSb_SiSbtFSo8NSObject_p_Tg5', symObjAddr: 0x2EFC, symBinAddr: 0xDE74, symSize: 0x128 }
+  - { offset: 0x1BDC0B, size: 0x8, addend: 0x0, symName: '_$ss12_ArrayBufferV13_copyContents8subRange12initializingSpyxGSnySiG_AFtFSo8NSObject_p_Tg5', symObjAddr: 0x3024, symBinAddr: 0xDF9C, symSize: 0x124 }
+  - { offset: 0x1BDD01, size: 0x8, addend: 0x0, symName: '_$sSa034_makeUniqueAndReserveCapacityIfNotB0yyFSo8NSObject_p_Tg5', symObjAddr: 0x3148, symBinAddr: 0xE0C0, symSize: 0x70 }
+  - { offset: 0x1BDD91, size: 0x8, addend: 0x0, symName: '_$ss12_ArrayBufferV19_getElementSlowPathyyXlSiFSo8NSObject_p_Tg5', symObjAddr: 0x31B8, symBinAddr: 0xE130, symSize: 0x1A4 }
+  - { offset: 0x1BDE44, size: 0x8, addend: 0x0, symName: '_$sIg_Ieg_TRTA', symObjAddr: 0x3890, symBinAddr: 0xE808, symSize: 0x20 }
+  - { offset: 0x1BDE6D, size: 0x8, addend: 0x0, symName: _block_copy_helper, symObjAddr: 0x38B0, symBinAddr: 0xE828, symSize: 0x14 }
+  - { offset: 0x1BDE81, size: 0x8, addend: 0x0, symName: _block_destroy_helper, symObjAddr: 0x38C4, symBinAddr: 0xE83C, symSize: 0x8 }
+  - { offset: 0x1BDE95, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC10captureLog4with7message13exceptionType0K7Message0K10StacktraceySo15ONE_S_LOG_LEVELV_S2SSgA2LtFyycfU_TA', symObjAddr: 0x3934, symBinAddr: 0xE8AC, symSize: 0x130 }
+  - { offset: 0x1BDF1B, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC10forceFlush10completionyyyc_tFyycfU_TA', symObjAddr: 0x3A74, symBinAddr: 0xE9EC, symSize: 0xB0 }
+  - { offset: 0x1BDF64, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerCMa', symObjAddr: 0x3B24, symBinAddr: 0xEA9C, symSize: 0x20 }
+  - { offset: 0x1BDF78, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework23OSRemoteLoggerProvidersVwCP', symObjAddr: 0x3B44, symBinAddr: 0xEABC, symSize: 0x2C }
+  - { offset: 0x1BDF8C, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework23OSRemoteLoggerProvidersVwxx', symObjAddr: 0x3B70, symBinAddr: 0xEAE8, symSize: 0x50 }
+  - { offset: 0x1BDFA0, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework23OSRemoteLoggerProvidersVwcp', symObjAddr: 0x3BC0, symBinAddr: 0xEB38, symSize: 0xA8 }
+  - { offset: 0x1BDFB4, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework23OSRemoteLoggerProvidersVwca', symObjAddr: 0x3C68, symBinAddr: 0xEBE0, symSize: 0xF0 }
+  - { offset: 0x1BDFC8, size: 0x8, addend: 0x0, symName: ___swift_memcpy112_8, symObjAddr: 0x3D58, symBinAddr: 0xECD0, symSize: 0x24 }
+  - { offset: 0x1BDFDC, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework23OSRemoteLoggerProvidersVwta', symObjAddr: 0x3D7C, symBinAddr: 0xECF4, symSize: 0x94 }
+  - { offset: 0x1BDFF0, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework23OSRemoteLoggerProvidersVwet', symObjAddr: 0x3E10, symBinAddr: 0xED88, symSize: 0x48 }
+  - { offset: 0x1BE004, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework23OSRemoteLoggerProvidersVwst', symObjAddr: 0x3E58, symBinAddr: 0xEDD0, symSize: 0x5C }
+  - { offset: 0x1BE018, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework23OSRemoteLoggerProvidersVMa', symObjAddr: 0x3EB4, symBinAddr: 0xEE2C, symSize: 0x10 }
+  - { offset: 0x1BE02C, size: 0x8, addend: 0x0, symName: ___swift_destroy_boxed_opaque_existential_0, symObjAddr: 0x3ED8, symBinAddr: 0xEE50, symSize: 0x20 }
+  - { offset: 0x1BE040, size: 0x8, addend: 0x0, symName: '_$ss11AnyHashableVWOh', symObjAddr: 0x3F34, symBinAddr: 0xEEAC, symSize: 0x34 }
+  - { offset: 0x1BE054, size: 0x8, addend: 0x0, symName: '_$sypSgWOh', symObjAddr: 0x3F68, symBinAddr: 0xEEE0, symSize: 0x48 }
+  - { offset: 0x1BE068, size: 0x8, addend: 0x0, symName: '_$sypWOc', symObjAddr: 0x3FB0, symBinAddr: 0xEF28, symSize: 0x3C }
+  - { offset: 0x1BE07C, size: 0x8, addend: 0x0, symName: '_$ss11AnyHashableVWOc', symObjAddr: 0x3FEC, symBinAddr: 0xEF64, symSize: 0x3C }
+  - { offset: 0x1BE090, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC13makeProviders33_F39A6AE15C6363C6D631ABDC5E87027DLL13configurationAA0d6LoggerH0VAA0dE13ConfigurationV_tFSSycfU2_TA', symObjAddr: 0x4028, symBinAddr: 0xEFA0, symSize: 0xAC }
+  - { offset: 0x1BE0EA, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC13makeProviders33_F39A6AE15C6363C6D631ABDC5E87027DLL13configurationAA0d6LoggerH0VAA0dE13ConfigurationV_tFSSSgycfU4_TA', symObjAddr: 0x40E4, symBinAddr: 0xF05C, symSize: 0x20 }
+  - { offset: 0x1BE11E, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC9configure33_F39A6AE15C6363C6D631ABDC5E87027DLL4withyAA0dE13ConfigurationV_tF0aB6OSCore32OSStructuredRemoteLoggerProtocol_pyXEfU_TA', symObjAddr: 0x4104, symBinAddr: 0xF07C, symSize: 0x38 }
+  - { offset: 0x1BE15C, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC9configure33_F39A6AE15C6363C6D631ABDC5E87027DLL4withyAA0dE13ConfigurationV_tFyyXEfU0_TA', symObjAddr: 0x4168, symBinAddr: 0xF0E0, symSize: 0xCC }
+  - { offset: 0x1BE1A6, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework23OSRemoteLoggerProvidersVWOh', symObjAddr: 0x4234, symBinAddr: 0xF1AC, symSize: 0x24 }
+  - { offset: 0x1BE1BA, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC9configure33_F39A6AE15C6363C6D631ABDC5E87027DLL4withyAA0dE13ConfigurationV_tFyyXEfU1_TA', symObjAddr: 0x4284, symBinAddr: 0xF1FC, symSize: 0x290 }
+  - { offset: 0x1BE2C8, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC26registerLifecycleObservers33_F39A6AE15C6363C6D631ABDC5E87027DLLyyFy10Foundation12NotificationVYbcfU_TA', symObjAddr: 0x4514, symBinAddr: 0xF48C, symSize: 0x54 }
+  - { offset: 0x1BE2F1, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC17flushForLifecycle33_F39A6AE15C6363C6D631ABDC5E87027DLL18shutdownAfterFlushySb_tFyycfU_TA', symObjAddr: 0x456C, symBinAddr: 0xF4E4, symSize: 0x170 }
+  - { offset: 0x1BE34D, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC17flushForLifecycle33_F39A6AE15C6363C6D631ABDC5E87027DLL18shutdownAfterFlushySb_tFyycfU_yycfU_TA', symObjAddr: 0x4710, symBinAddr: 0xF688, symSize: 0x154 }
+  - { offset: 0x1BE396, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC17flushForLifecycle33_F39A6AE15C6363C6D631ABDC5E87027DLL18shutdownAfterFlushySb_tFyycfU_yycfU_yycfU_TA', symObjAddr: 0x4898, symBinAddr: 0xF810, symSize: 0x54 }
+  - { offset: 0x1BE3E0, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC7observe33_F39A6AE15C6363C6D631ABDC5E87027DLL_8appState5flushySo18NSNotificationNamea_SSSbtFy10Foundation12NotificationVYbcfU_TA', symObjAddr: 0x4940, symBinAddr: 0xF8B8, symSize: 0xE8 }
+  - { offset: 0x1BE443, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC18applyConfiguration33_F39A6AE15C6363C6D631ABDC5E87027DLLySiSgAA0deH0VFyyXEfU_TA', symObjAddr: 0x4A4C, symBinAddr: 0xF9C4, symSize: 0xF0 }
+  - { offset: 0x1BE4C0, size: 0x8, addend: 0x0, symName: '_$sypWOb', symObjAddr: 0x4BA4, symBinAddr: 0xFB1C, symSize: 0x10 }
+  - { offset: 0x1BE6D5, size: 0x8, addend: 0x0, symName: '_$ss17_dictionaryUpCastySDyq0_q1_GSDyxq_GSHRzSHR0_r2_lFSS_yps11AnyHashableVypTg5', symObjAddr: 0x1D2C, symBinAddr: 0xCCFC, symSize: 0x2AC }
+  - { offset: 0x1BEA8C, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC18notificationCenter10usesScenes19beginBackgroundTask03endlM019remoteLoggerFactoryACSo014NSNotificationH0C_SbycySScySSc0aB6OSCore018OSStructuredRemoteP8Protocol_pAA0dP9ProvidersVctcfcfA0_', symObjAddr: 0x32C, symBinAddr: 0xB2FC, symSize: 0x10 }
+  - { offset: 0x1BEAA0, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC18notificationCenter10usesScenes19beginBackgroundTask03endlM019remoteLoggerFactoryACSo014NSNotificationH0C_SbycySScySSc0aB6OSCore018OSStructuredRemoteP8Protocol_pAA0dP9ProvidersVctcfcfA1_', symObjAddr: 0x33C, symBinAddr: 0xB30C, symSize: 0x10 }
+  - { offset: 0x1BEAB4, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC18notificationCenter10usesScenes19beginBackgroundTask03endlM019remoteLoggerFactoryACSo014NSNotificationH0C_SbycySScySSc0aB6OSCore018OSStructuredRemoteP8Protocol_pAA0dP9ProvidersVctcfcfA2_', symObjAddr: 0x34C, symBinAddr: 0xB31C, symSize: 0x10 }
+  - { offset: 0x1BEAC8, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC18notificationCenter10usesScenes19beginBackgroundTask03endlM019remoteLoggerFactoryACSo014NSNotificationH0C_SbycySScySSc0aB6OSCore018OSStructuredRemoteP8Protocol_pAA0dP9ProvidersVctcfcfA3_', symObjAddr: 0x35C, symBinAddr: 0xB32C, symSize: 0x10 }
+  - { offset: 0x1BEADC, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC18notificationCenter10usesScenes19beginBackgroundTask03endlM019remoteLoggerFactoryACSo014NSNotificationH0C_SbycySScySSc0aB6OSCore018OSStructuredRemoteP8Protocol_pAA0dP9ProvidersVctcfC', symObjAddr: 0x36C, symBinAddr: 0xB33C, symSize: 0x2E4 }
+  - { offset: 0x1BEBB2, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC9installId33_F39A6AE15C6363C6D631ABDC5E87027DLLSSvpZfiSSyXEfU_', symObjAddr: 0x674, symBinAddr: 0xB644, symSize: 0x174 }
+  - { offset: 0x1BEBF5, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC18notificationCenter10usesScenes19beginBackgroundTask03endlM019remoteLoggerFactoryACSo014NSNotificationH0C_SbycySScySSc0aB6OSCore018OSStructuredRemoteP8Protocol_pAA0dP9ProvidersVctcfcfA0_SbycfU_', symObjAddr: 0xA00, symBinAddr: 0xB9D0, symSize: 0x20 }
+  - { offset: 0x1BEC14, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC18notificationCenter10usesScenes19beginBackgroundTask03endlM019remoteLoggerFactoryACSo014NSNotificationH0C_SbycySScySSc0aB6OSCore018OSStructuredRemoteP8Protocol_pAA0dP9ProvidersVctcfcfA1_ySScfu_', symObjAddr: 0xA20, symBinAddr: 0xB9F0, symSize: 0x3C }
+  - { offset: 0x1BEC37, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC18notificationCenter10usesScenes19beginBackgroundTask03endlM019remoteLoggerFactoryACSo014NSNotificationH0C_SbycySScySSc0aB6OSCore018OSStructuredRemoteP8Protocol_pAA0dP9ProvidersVctcfcfA2_ySScfu_', symObjAddr: 0xA5C, symBinAddr: 0xBA2C, symSize: 0x3C }
+  - { offset: 0x1BEC71, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC18notificationCenter10usesScenes19beginBackgroundTask03endlM019remoteLoggerFactoryACSo014NSNotificationH0C_SbycySScySSc0aB6OSCore018OSStructuredRemoteP8Protocol_pAA0dP9ProvidersVctcfcfA3_AkL_pANcfU_', symObjAddr: 0xA98, symBinAddr: 0xBA68, symSize: 0xE0 }
+  - { offset: 0x1BEC96, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC18notificationCenter10usesScenes19beginBackgroundTask03endlM019remoteLoggerFactoryACSo014NSNotificationH0C_SbycySScySSc0aB6OSCore018OSStructuredRemoteP8Protocol_pAA0dP9ProvidersVctcfc', symObjAddr: 0xB78, symBinAddr: 0xBB48, symSize: 0x2E4 }
+  - { offset: 0x1BED65, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC9configureyyFZ', symObjAddr: 0xFD8, symBinAddr: 0xBFA8, symSize: 0x70 }
+  - { offset: 0x1BEF1F, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC9configure33_F39A6AE15C6363C6D631ABDC5E87027DLL4withyAA0dE13ConfigurationV_tF', symObjAddr: 0x1048, symBinAddr: 0xC018, symSize: 0x808 }
+  - { offset: 0x1BF3B3, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC9configureyyFZTo', symObjAddr: 0x1850, symBinAddr: 0xC820, symSize: 0x70 }
+  - { offset: 0x1BF405, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC18configureFromCache5appIdySSSg_tFZ', symObjAddr: 0x18C0, symBinAddr: 0xC890, symSize: 0x4 }
+  - { offset: 0x1BF419, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC8shutdownyyF', symObjAddr: 0x18C4, symBinAddr: 0xC894, symSize: 0x130 }
+  - { offset: 0x1BF454, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC18configureFromCache5appIdySSSg_tFZTo', symObjAddr: 0x19F4, symBinAddr: 0xC9C4, symSize: 0x40 }
+  - { offset: 0x1BF492, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC5resetyyFZ', symObjAddr: 0x1A34, symBinAddr: 0xCA04, symSize: 0x17C }
+  - { offset: 0x1BF4FF, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC5resetyyFZTo', symObjAddr: 0x1BB0, symBinAddr: 0xCB80, symSize: 0x17C }
+  - { offset: 0x1BF56A, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC9configure12remoteParamsySDySSypG_tF', symObjAddr: 0x1FD8, symBinAddr: 0xCFA8, symSize: 0x1C }
+  - { offset: 0x1BF5B7, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC10captureLog4with7message13exceptionType0K7Message0K10StacktraceySo15ONE_S_LOG_LEVELV_S2SSgA2LtF', symObjAddr: 0x1FF4, symBinAddr: 0xCFC4, symSize: 0x15C }
+  - { offset: 0x1BF6A0, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC10captureLog4with7message13exceptionType0K7Message0K10StacktraceySo15ONE_S_LOG_LEVELV_S2SSgA2LtFTo', symObjAddr: 0x217C, symBinAddr: 0xD14C, symSize: 0x114 }
+  - { offset: 0x1BF6C0, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC10forceFlush10completionyyyc_tF', symObjAddr: 0x22A4, symBinAddr: 0xD274, symSize: 0x100 }
+  - { offset: 0x1BF6D4, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC10forceFlush10completionyyyc_tFfA_', symObjAddr: 0x2290, symBinAddr: 0xD260, symSize: 0x10 }
+  - { offset: 0x1BF6EE, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC10forceFlush10completionyyyc_tFfA_yycfU_', symObjAddr: 0x22A0, symBinAddr: 0xD270, symSize: 0x4 }
+  - { offset: 0x1BF789, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC010stopRemoteE033_F39A6AE15C6363C6D631ABDC5E87027DLLyyF', symObjAddr: 0x23A4, symBinAddr: 0xD374, symSize: 0x1E8 }
+  - { offset: 0x1BF94D, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerCACycfC', symObjAddr: 0x25AC, symBinAddr: 0xD57C, symSize: 0x18 }
+  - { offset: 0x1BF961, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerCACycfc', symObjAddr: 0x25C4, symBinAddr: 0x116AC, symSize: 0x2C }
+  - { offset: 0x1BF9BC, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerCACycfcTo', symObjAddr: 0x25F0, symBinAddr: 0x116D8, symSize: 0x2C }
+  - { offset: 0x1BFA11, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerCfD', symObjAddr: 0x261C, symBinAddr: 0xD594, symSize: 0x34 }
+  - { offset: 0x1BFA3B, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC7observe33_F39A6AE15C6363C6D631ABDC5E87027DLL_8appState5flushySo18NSNotificationNamea_SSSbtF', symObjAddr: 0x271C, symBinAddr: 0xD694, symSize: 0x194 }
+  - { offset: 0x1BFB8D, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC17flushForLifecycle33_F39A6AE15C6363C6D631ABDC5E87027DLL18shutdownAfterFlushySb_tF', symObjAddr: 0x28B0, symBinAddr: 0xD828, symSize: 0x1D8 }
+  - { offset: 0x1BFCF7, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC13makeProviders33_F39A6AE15C6363C6D631ABDC5E87027DLL13configurationAA0d6LoggerH0VAA0dE13ConfigurationV_tFSaySSGycfU3_', symObjAddr: 0x2B98, symBinAddr: 0xDB10, symSize: 0x28 }
+  - { offset: 0x1BFD0B, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC13makeProviders33_F39A6AE15C6363C6D631ABDC5E87027DLL13configurationAA0d6LoggerH0VAA0dE13ConfigurationV_tFSbycfU5_', symObjAddr: 0x2BC0, symBinAddr: 0xDB38, symSize: 0x8 }
+  - { offset: 0x1BFD1F, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework23OSRemoteLoggerProvidersV9installId09onesignalH0016pushSubscriptionH08appState12featureFlags14remoteLogLevel22exporterLoggingEnabledACSSyc_SSSgycAKycSSycSaySSGycAKycSbyctcfC', symObjAddr: 0x2BC8, symBinAddr: 0xDB40, symSize: 0x24 }
+  - { offset: 0x1BFD33, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC23currentApplicationState33_F39A6AE15C6363C6D631ABDC5E87027DLLSSyFZSo013UIApplicationI0VyScMYcXEfU_', symObjAddr: 0x2BEC, symBinAddr: 0xDB64, symSize: 0x5C }
+  - { offset: 0x1BFD47, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework23OSRemoteLoggerProvidersV9installIdSSycvg', symObjAddr: 0x2C48, symBinAddr: 0xDBC0, symSize: 0x2C }
+  - { offset: 0x1BFD5B, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework23OSRemoteLoggerProvidersV11onesignalIdSSSgycvg', symObjAddr: 0x2C74, symBinAddr: 0xDBEC, symSize: 0x2C }
+  - { offset: 0x1BFD6F, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework23OSRemoteLoggerProvidersV18pushSubscriptionIdSSSgycvg', symObjAddr: 0x2CA0, symBinAddr: 0xDC18, symSize: 0x2C }
+  - { offset: 0x1BFD83, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework23OSRemoteLoggerProvidersV8appStateSSycvg', symObjAddr: 0x2CCC, symBinAddr: 0xDC44, symSize: 0x2C }
+  - { offset: 0x1BFD97, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework23OSRemoteLoggerProvidersV12featureFlagsSaySSGycvg', symObjAddr: 0x2CF8, symBinAddr: 0xDC70, symSize: 0x2C }
+  - { offset: 0x1BFDAB, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework23OSRemoteLoggerProvidersV14remoteLogLevelSSSgycvg', symObjAddr: 0x2D24, symBinAddr: 0xDC9C, symSize: 0x2C }
+  - { offset: 0x1BFDBF, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework23OSRemoteLoggerProvidersV22exporterLoggingEnabledSbycvg', symObjAddr: 0x2D50, symBinAddr: 0xDCC8, symSize: 0x2C }
+  - { offset: 0x1BFDE8, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC13makeProviders33_F39A6AE15C6363C6D631ABDC5E87027DLL13configurationAA0d6LoggerH0VAA0dE13ConfigurationV_tFSSycfU_Tf4d_n', symObjAddr: 0x335C, symBinAddr: 0xE2D4, symSize: 0x60 }
+  - { offset: 0x1BFE18, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC5cache33_F39A6AE15C6363C6D631ABDC5E87027DLL13configurationyAA0dE13ConfigurationV_tFZTf4nd_n', symObjAddr: 0x33BC, symBinAddr: 0xE334, symSize: 0x124 }
+  - { offset: 0x1BFE5B, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework25OSRemoteLoggingControllerC18configureFromCache5appIdySSSg_tFZTf4nd_n', symObjAddr: 0x34E0, symBinAddr: 0xE458, symSize: 0x388 }
+  - { offset: 0x1C0158, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV16loggingConfigKeySSvau', symObjAddr: 0x0, symBinAddr: 0xFBBC, symSize: 0xC }
+  - { offset: 0x1C017C, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV16loggingConfigKeySSvpZ', symObjAddr: 0x1D50, symBinAddr: 0x16A30, symSize: 0x0 }
+  - { offset: 0x1C0196, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV11logLevelKeySSvpZ', symObjAddr: 0x1D60, symBinAddr: 0x16A40, symSize: 0x0 }
+  - { offset: 0x1C01B0, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV14cachedAppIdKeySSvpZ', symObjAddr: 0x1D70, symBinAddr: 0x16A50, symSize: 0x0 }
+  - { offset: 0x1C01CA, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV17cachedLogLevelKeySSvpZ', symObjAddr: 0x1D80, symBinAddr: 0x16A60, symSize: 0x0 }
+  - { offset: 0x1C01E4, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV18cachedIsEnabledKeySSvpZ', symObjAddr: 0x1D90, symBinAddr: 0x16A70, symSize: 0x0 }
+  - { offset: 0x1C01FE, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV8disabledACvpZ', symObjAddr: 0x1DA0, symBinAddr: 0x16A80, symSize: 0x0 }
+  - { offset: 0x1C0493, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV16loggingConfigKeySSvau', symObjAddr: 0x0, symBinAddr: 0xFBBC, symSize: 0xC }
+  - { offset: 0x1C04B1, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV11logLevelKeySSvau', symObjAddr: 0x30, symBinAddr: 0xFBEC, symSize: 0xC }
+  - { offset: 0x1C04CF, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV14cachedAppIdKeySSvau', symObjAddr: 0x58, symBinAddr: 0xFC14, symSize: 0xC }
+  - { offset: 0x1C04ED, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV17cachedLogLevelKeySSvau', symObjAddr: 0x78, symBinAddr: 0xFC34, symSize: 0xC }
+  - { offset: 0x1C050B, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV18cachedIsEnabledKeySSvau', symObjAddr: 0xA0, symBinAddr: 0xFC40, symSize: 0xC }
+  - { offset: 0x1C05AD, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV8disabledACvau', symObjAddr: 0x564, symBinAddr: 0x10100, symSize: 0xC }
+  - { offset: 0x1C06D3, size: 0x8, addend: 0x0, symName: '_$ss22__RawDictionaryStorageC4findys10_HashTableV6BucketV6bucket_Sb5foundtxSHRzlFSS_Tg5', symObjAddr: 0xB4C, symBinAddr: 0x106E8, symSize: 0x64 }
+  - { offset: 0x1C0700, size: 0x8, addend: 0x0, symName: '_$ss17_NativeDictionaryV7_insert2at3key5valueys10_HashTableV6BucketV_xnq_ntFSS_ypTg5', symObjAddr: 0xBE0, symBinAddr: 0x1074C, symSize: 0x68 }
+  - { offset: 0x1C079A, size: 0x8, addend: 0x0, symName: '_$ss22__RawDictionaryStorageC4find_9hashValues10_HashTableV6BucketV6bucket_Sb5foundtx_SitSHRzlFSS_Tg5', symObjAddr: 0xC48, symBinAddr: 0x107B4, symSize: 0xAC }
+  - { offset: 0x1C0807, size: 0x8, addend: 0x0, symName: '_$ss17_NativeDictionaryV8setValue_6forKey8isUniqueyq_n_xSbtFSS_ypTg5', symObjAddr: 0xDB0, symBinAddr: 0x10860, symSize: 0x124 }
+  - { offset: 0x1C086C, size: 0x8, addend: 0x0, symName: '_$ss17_NativeDictionaryV4copyyyFSS_ypTg5', symObjAddr: 0xED4, symBinAddr: 0x10984, symSize: 0x1A4 }
+  - { offset: 0x1C0935, size: 0x8, addend: 0x0, symName: '_$ss17_NativeDictionaryV20_copyOrMoveAndResize8capacity12moveElementsySi_SbtFSS_ypTg5', symObjAddr: 0x1078, symBinAddr: 0x10B28, symSize: 0x2BC }
+  - { offset: 0x1C0A67, size: 0x8, addend: 0x0, symName: ___swift_memcpy10_8, symObjAddr: 0x1A44, symBinAddr: 0x11424, symSize: 0x14 }
+  - { offset: 0x1C0A7B, size: 0x8, addend: 0x0, symName: ___swift_noop_void_return, symObjAddr: 0x1A58, symBinAddr: 0x11438, symSize: 0x4 }
+  - { offset: 0x1C0A8F, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationVwet', symObjAddr: 0x1A5C, symBinAddr: 0x1143C, symSize: 0x54 }
+  - { offset: 0x1C0AA3, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationVwst', symObjAddr: 0x1AB0, symBinAddr: 0x11490, symSize: 0x44 }
+  - { offset: 0x1C0AB7, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationVMa', symObjAddr: 0x1AF4, symBinAddr: 0x114D4, symSize: 0x10 }
+  - { offset: 0x1C0ACB, size: 0x8, addend: 0x0, symName: ___swift_memcpy17_8, symObjAddr: 0x1B04, symBinAddr: 0x114E4, symSize: 0x14 }
+  - { offset: 0x1C0ADF, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework27OSRemoteLoggingConfigActionOwet', symObjAddr: 0x1B18, symBinAddr: 0x114F8, symSize: 0x48 }
+  - { offset: 0x1C0AF3, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework27OSRemoteLoggingConfigActionOwst', symObjAddr: 0x1B60, symBinAddr: 0x11540, symSize: 0x44 }
+  - { offset: 0x1C0B07, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework27OSRemoteLoggingConfigActionOwug', symObjAddr: 0x1BA4, symBinAddr: 0x11584, symSize: 0x18 }
+  - { offset: 0x1C0B1B, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework27OSRemoteLoggingConfigActionOwui', symObjAddr: 0x1BC0, symBinAddr: 0x1159C, symSize: 0x18 }
+  - { offset: 0x1C0B2F, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework27OSRemoteLoggingConfigActionOMa', symObjAddr: 0x1BD8, symBinAddr: 0x115B4, symSize: 0x10 }
+  - { offset: 0x1C0B43, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework30OSRemoteLoggingConfigEvaluatorOMa', symObjAddr: 0x1BE8, symBinAddr: 0x115C4, symSize: 0x10 }
+  - { offset: 0x1C0B57, size: 0x8, addend: 0x0, symName: '_$sSS_yptWOc', symObjAddr: 0x1CA4, symBinAddr: 0x115D4, symSize: 0x50 }
+  - { offset: 0x1C0D0E, size: 0x8, addend: 0x0, symName: '_$ss30_dictionaryDownCastConditionalySDyq0_q1_GSgSDyxq_GSHRzSHR0_r2_lFs11AnyHashableV_ypSSypTg5', symObjAddr: 0x298, symBinAddr: 0xFE34, symSize: 0x29C }
+  - { offset: 0x1C0EDE, size: 0x8, addend: 0x0, symName: '_$sSo15ONE_S_LOG_LEVELVSQSCSQ2eeoiySbx_xtFZTW', symObjAddr: 0xB1C, symBinAddr: 0x106B8, symSize: 0x14 }
+  - { offset: 0x1C0FBF, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV16loggingConfigKeySSvgZ', symObjAddr: 0xC, symBinAddr: 0xFBC8, symSize: 0x24 }
+  - { offset: 0x1C0FD3, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV11logLevelKeySSvgZ', symObjAddr: 0x3C, symBinAddr: 0xFBF8, symSize: 0x1C }
+  - { offset: 0x1C0FE7, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV14cachedAppIdKeySSvgZ', symObjAddr: 0x64, symBinAddr: 0xFC20, symSize: 0x14 }
+  - { offset: 0x1C0FFB, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV18cachedIsEnabledKeySSvgZ', symObjAddr: 0xAC, symBinAddr: 0xFC4C, symSize: 0x1C }
+  - { offset: 0x1C100F, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV9isEnabledSbvg', symObjAddr: 0xCC, symBinAddr: 0xFC68, symSize: 0x8 }
+  - { offset: 0x1C10A7, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV12logLevelNameSSSgvg', symObjAddr: 0xD4, symBinAddr: 0xFC70, symSize: 0x50 }
+  - { offset: 0x1C1137, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV9levelNameySSSo15ONE_S_LOG_LEVELVFZ', symObjAddr: 0x124, symBinAddr: 0xFCC0, symSize: 0xBC }
+  - { offset: 0x1C117D, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV7currentACvgZ', symObjAddr: 0x1E0, symBinAddr: 0xFD7C, symSize: 0xB8 }
+  - { offset: 0x1C120E, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV12remoteParamsACSDySSypG_tcfC', symObjAddr: 0x534, symBinAddr: 0x100D0, symSize: 0x18 }
+  - { offset: 0x1C1222, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV8logLevel9isEnabledACSo15ONE_S_LOG_LEVELVSg_SbtcfC', symObjAddr: 0x54C, symBinAddr: 0x100E8, symSize: 0x18 }
+  - { offset: 0x1C1265, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV8disabledACvgZ', symObjAddr: 0x570, symBinAddr: 0x1010C, symSize: 0xC }
+  - { offset: 0x1C1279, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV03oneB5LevelySo15ONE_S_LOG_LEVELVSgSSFZ', symObjAddr: 0x57C, symBinAddr: 0x10118, symSize: 0x4 }
+  - { offset: 0x1C12E5, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV6cachedACSDys11AnyHashableVypG_tcfC', symObjAddr: 0x580, symBinAddr: 0x1011C, symSize: 0x258 }
+  - { offset: 0x1C1477, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV12cachePayload5appIdSDySSypGSS_tF', symObjAddr: 0x7D8, symBinAddr: 0x10374, symSize: 0x170 }
+  - { offset: 0x1C15E1, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV6allowsySbSo15ONE_S_LOG_LEVELVF', symObjAddr: 0x948, symBinAddr: 0x104E4, symSize: 0x30 }
+  - { offset: 0x1C162B, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV7matchesySbACF', symObjAddr: 0x978, symBinAddr: 0x10514, symSize: 0x48 }
+  - { offset: 0x1C1660, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV2eeoiySbAC_ACtFZ', symObjAddr: 0x9C0, symBinAddr: 0x1055C, symSize: 0x48 }
+  - { offset: 0x1C16C1, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationVSQAASQ2eeoiySbx_xtFZTW', symObjAddr: 0xA08, symBinAddr: 0x105A4, symSize: 0x50 }
+  - { offset: 0x1C16ED, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework27OSRemoteLoggingConfigActionO2eeoiySbAC_ACtFZ', symObjAddr: 0xA58, symBinAddr: 0x105F4, symSize: 0x4 }
+  - { offset: 0x1C1713, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework27OSRemoteLoggingConfigActionOSQAASQ2eeoiySbx_xtFZTW', symObjAddr: 0xA5C, symBinAddr: 0x105F8, symSize: 0x1C }
+  - { offset: 0x1C1748, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework30OSRemoteLoggingConfigEvaluatorO8evaluate3old3newAA0deF6ActionOAA0dE13ConfigurationVSg_AJtFZ', symObjAddr: 0xA78, symBinAddr: 0x10614, symSize: 0xA4 }
+  - { offset: 0x1C17CF, size: 0x8, addend: 0x0, symName: '_$sSo15ONE_S_LOG_LEVELVSYSCSY8rawValuexSg03RawE0Qz_tcfCTW', symObjAddr: 0xB30, symBinAddr: 0x106CC, symSize: 0x10 }
+  - { offset: 0x1C17E3, size: 0x8, addend: 0x0, symName: '_$sSo15ONE_S_LOG_LEVELVSYSCSY8rawValue03RawE0QzvgTW', symObjAddr: 0xB40, symBinAddr: 0x106DC, symSize: 0xC }
+  - { offset: 0x1C181B, size: 0x8, addend: 0x0, symName: '_$sSD17dictionaryLiteralSDyxq_Gx_q_td_tcfCSS_ypTt0g5Tf4g_n', symObjAddr: 0x1334, symBinAddr: 0x10DE4, symSize: 0x10C }
+  - { offset: 0x1C1920, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV03oneB5LevelySo15ONE_S_LOG_LEVELVSgSSFZTf4nd_n', symObjAddr: 0x1440, symBinAddr: 0x10EF0, symSize: 0x2B4 }
+  - { offset: 0x1C1AEC, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework28OSRemoteLoggingConfigurationV12remoteParamsACSDySSypG_tcfCTf4nd_n', symObjAddr: 0x16F4, symBinAddr: 0x111A4, symSize: 0x1F4 }
+  - { offset: 0x1C1C12, size: 0x8, addend: 0x0, symName: '_$s18OneSignalFramework27OSRemoteLoggingConfigActionO2eeoiySbAC_ACtFZTf4nnd_n', symObjAddr: 0x19B8, symBinAddr: 0x11398, symSize: 0x8C }
+  - { offset: 0x1C1DD1, size: 0x8, addend: 0x0, symName: _OneSignalFrameworkVersionString, symObjAddr: 0x0, symBinAddr: 0x16910, symSize: 0x0 }
+  - { offset: 0x1C1E06, size: 0x8, addend: 0x0, symName: _OneSignalFrameworkVersionNumber, symObjAddr: 0x38, symBinAddr: 0x16948, symSize: 0x0 }
 ...

@@ -34,11 +34,11 @@ struct OutcomesSection: View {
 
     var body: some View {
         SectionCard(
-            title: "OUTCOME EVENTS",
+            title: "Outcome Events",
             sectionKey: "outcomes",
             onInfoTap: { viewModel.showTooltip(for: "outcomes") }
         ) {
-            ActionButton("SEND OUTCOME", accessibilityID: "send_outcome_button") {
+            ActionButton("Send Outcome", accessibilityID: "send_outcome_button") {
                 open = true
             }
         }

@@ -27,42 +27,82 @@
 
 import SwiftUI
 
-/// App ID display + consent toggles, mirroring the Capacitor AppSection
+/// Guidance banner, App ID, and consent toggles.
 struct AppSection: View {
     @EnvironmentObject var viewModel: OneSignalViewModel
 
     var body: some View {
-        SectionCard(title: "APP", sectionKey: "app") {
-            ValueCard(rows: [
-                ValueCard.Row(
+        SectionCard(title: "App", sectionKey: "app") {
+            // Builds configured with their own App ID, Appium runs included, hide it.
+            if viewModel.appId == SecretsConfig.defaultAppId {
+                GuidanceBanner()
+            }
+
+            VStack(spacing: 0) {
+                CardKvRow(
                     label: "App ID",
                     value: viewModel.appId,
                     valueAccessibilityID: "app_id_value",
-                    monospaced: true
+                    copyable: true
                 )
-            ])
-
-            ToggleRow(
-                label: "Consent Required",
-                description: "Require consent before SDK processes data",
-                isOn: Binding(
-                    get: { viewModel.consentRequired },
-                    set: { viewModel.setConsentRequired($0) }
-                ),
-                accessibilityID: "consent_required_toggle"
-            )
-
-            if viewModel.consentRequired {
+                CardDivider()
                 ToggleRow(
-                    label: "Privacy Consent",
-                    description: "Consent given for data collection",
+                    label: "Consent Required",
+                    description: "Require consent before SDK processes data",
                     isOn: Binding(
-                        get: { viewModel.consentGiven },
-                        set: { viewModel.setConsentGiven($0) }
+                        get: { viewModel.consentRequired },
+                        set: { viewModel.setConsentRequired($0) }
                     ),
-                    accessibilityID: "privacy_consent_toggle"
+                    accessibilityID: "consent_required_toggle"
                 )
+
+                if viewModel.consentRequired {
+                    CardDivider()
+                    ToggleRow(
+                        label: "Privacy Consent",
+                        description: "Consent given for data collection",
+                        isOn: Binding(
+                            get: { viewModel.consentGiven },
+                            set: { viewModel.setConsentGiven($0) }
+                        ),
+                        accessibilityID: "privacy_consent_toggle"
+                    )
+                }
             }
+            .osCard()
         }
+    }
+}
+
+private struct GuidanceBanner: View {
+    @Environment(\.openURL) private var openURL
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 10) {
+            Image(systemName: "info.circle")
+                .font(.system(size: 16))
+                .foregroundColor(OS.Color.warningIcon)
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Set your App ID and rebuild to test all features")
+                    .font(OS.Font.bodySmall)
+                    .foregroundColor(OS.Color.warningText)
+                Button {
+                    if let url = URL(string: "https://onesignal.com") { openURL(url) }
+                } label: {
+                    Text("Create an app at onesignal.com")
+                        .font(OS.Font.sans(12, .semibold))
+                        .foregroundColor(OS.Color.primary)
+                }
+                .buttonStyle(.plain)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 10)
+        .background(OS.Color.warningBackground, in: RoundedRectangle(cornerRadius: OS.Radius.card))
+        .overlay(
+            RoundedRectangle(cornerRadius: OS.Radius.card)
+                .strokeBorder(OS.Color.warningBorder, lineWidth: 1)
+        )
     }
 }

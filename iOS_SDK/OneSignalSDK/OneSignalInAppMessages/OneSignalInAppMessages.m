@@ -49,6 +49,10 @@
     [OSMessagingController.sharedInstance onApplicationDidBecomeActive];
 }
 
++ (void)onPrivacyConsentGiven {
+    [OSMessagingController.sharedInstance onPrivacyConsentGiven];
+}
+
 + (void)migrate {
     [OSInAppMessageMigrationController migrate];
 }

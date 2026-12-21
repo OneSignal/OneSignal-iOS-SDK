@@ -207,4 +207,36 @@ final class UserJwtApiTests: XCTestCase {
 
         XCTAssertTrue(listener.invalidatedExternalIds.isEmpty)
     }
+
+    /// The replay hops to the main queue, so a listener removed before it runs must not hear it.
+    func testAListenerRemovedBeforeTheReplayRunsIsNotTold() {
+        OneSignalUserManagerImpl.sharedInstance.removeUserJwtInvalidatedListener(listener)
+        let user = OneSignalUserMocks.setUserManagerInternalUser(externalId: "user-a", onesignalId: "osid-a")
+        user.identityModel.jwtBearerToken = "token-a"
+        invalidate(externalId: "user-a", rejectedToken: "token-a")
+        drainMainQueue()
+
+        OneSignalUserManagerImpl.sharedInstance.addUserJwtInvalidatedListener(listener)
+        OneSignalUserManagerImpl.sharedInstance.removeUserJwtInvalidatedListener(listener)
+        drainMainQueue()
+
+        XCTAssertTrue(listener.invalidatedExternalIds.isEmpty)
+    }
+
+    /// An ask answered and asked again before the replay runs reaches the listener through the
+    /// observer, so the replay must not deliver it a second time.
+    func testAnAskAnsweredAndAskedAgainBeforeTheReplayRunsIsDeliveredOnce() {
+        OneSignalUserManagerImpl.sharedInstance.removeUserJwtInvalidatedListener(listener)
+        let user = OneSignalUserMocks.setUserManagerInternalUser(externalId: "user-a", onesignalId: "osid-a")
+        user.identityModel.jwtBearerToken = "token-a"
+        invalidate(externalId: "user-a", rejectedToken: "token-a")
+        drainMainQueue()
+
+        OneSignalUserManagerImpl.sharedInstance.addUserJwtInvalidatedListener(listener)
+        OneSignalUserManagerImpl.sharedInstance.updateUserJwt(externalId: "user-a", token: "token-b")
+        invalidate(externalId: "user-a", rejectedToken: "token-b")
+        drainMainQueue()
+
+        XCTAssertEqual(listener.invalidatedExternalIds, ["user-a"])
+    }
 }

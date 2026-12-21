@@ -50,14 +50,16 @@ struct OutcomeDialog: View {
             },
             onCancel: onCancel
         ) {
-            VStack(spacing: 14) {
-                ForEach(OutcomeMode.allCases) { option in
-                    OutcomeRadioRow(
-                        title: option.rawValue,
-                        isSelected: mode == option,
-                        accessibilityID: "outcome_type_\(option.accessibilityKey)_radio",
-                        onTap: { mode = option }
-                    )
+            VStack(spacing: 12) {
+                VStack(spacing: 0) {
+                    ForEach(OutcomeMode.allCases) { option in
+                        OutcomeRadioRow(
+                            title: option.rawValue,
+                            isSelected: mode == option,
+                            accessibilityID: "outcome_type_\(option.accessibilityKey)_radio",
+                            onTap: { mode = option }
+                        )
+                    }
                 }
 
                 OSTextField(
@@ -88,6 +90,7 @@ struct OutcomeDialog: View {
     }
 }
 
+/// Compact row: the control sits on the content edge and the whole row selects it.
 private struct OutcomeRadioRow: View {
     let title: String
     let isSelected: Bool
@@ -98,13 +101,15 @@ private struct OutcomeRadioRow: View {
         Button(action: onTap) {
             HStack(alignment: .center, spacing: 12) {
                 Image(systemName: isSelected ? "largecircle.fill.circle" : "circle")
-                    .font(.system(size: 24))
-                    .foregroundColor(isSelected ? OS.Color.primary : OS.Color.grey700)
+                    .font(.system(size: 20))
+                    .foregroundColor(isSelected ? OS.Color.primary : OS.Color.grey600)
                 Text(title)
                     .font(OS.Font.bodyLarge)
-                    .foregroundColor(OS.Color.bodyText)
+                    .foregroundColor(OS.Color.ink)
                 Spacer(minLength: 0)
             }
+            .padding(.vertical, 6)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier(accessibilityID)

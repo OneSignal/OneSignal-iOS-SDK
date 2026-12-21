@@ -21,4 +21,5 @@
 + (void)start;
 + (void)removeInstance;
 - (void)presentInAppPreviewMessage:(OSInAppMessageInternal *)message;
+- (void)presentInAppMessage:(OSInAppMessageInternal *)message;
 @end

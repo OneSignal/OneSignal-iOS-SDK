@@ -168,7 +168,10 @@ final class OSRemoteLoggingController: NSObject, OSInternalLogSink {
         }
     }
 
-    private func configure(with newConfiguration: OSRemoteLoggingConfiguration) {
+    private func configure(with requestedConfiguration: OSRemoteLoggingConfiguration) {
+        let newConfiguration = OSPrivacyConsentController.requiresUserPrivacyConsent()
+            ? OSRemoteLoggingConfiguration.disabled
+            : requestedConfiguration
         updateAppState(Self.currentApplicationState())
         guard let startGeneration = applyConfiguration(newConfiguration) else {
             return

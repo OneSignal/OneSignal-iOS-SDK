@@ -129,20 +129,9 @@ final class OneSignalService {
         OneSignal.User.setLanguage(language)
     }
 
-    /// Called when the SDK rejects the token, so the REST fetch stops sending it.
-    func clearSessionJwtToken() {
-        prefs.setSessionJwtToken(nil)
-    }
+    // MARK: - Demo REST fetch
 
-    // MARK: - Identity Verification (demo REST fetch)
-
-    /// Demo toggle for addressing the REST user fetch by `external_id`. Persisted across launches.
-    var useIdentityVerification: Bool {
-        get { prefs.getUseIdentityVerification() }
-        set { prefs.setUseIdentityVerification(newValue) }
-    }
-
-    /// Token from the last login / updateUserJwt, for the demo REST fetch only. Cleared when the SDK rejects it.
+    /// Token from the last login / updateUserJwt, for the demo REST fetch only. Cleared on logout.
     var sessionJwtToken: String? { prefs.getSessionJwtToken() }
 
     // MARK: - Aliases

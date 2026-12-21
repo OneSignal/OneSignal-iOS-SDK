@@ -291,6 +291,10 @@ OSInAppMessageInternal *_dismissingMessage = nil;
 - (OSResultSuccessBlock)messageContentOnSuccess {
     return ^(NSDictionary *data) {
         [OneSignalCoreHelper dispatch_async_on_main_queue:^{
+            if ([OSPrivacyConsentController requiresUserPrivacyConsent]) {
+                [self.delegate messageWasRefusedWithoutPrivacyConsent:self.message];
+                return;
+            }
             if (!data) {
                 [self encounteredErrorLoadingMessageContent:nil];
                 return;
@@ -395,6 +399,8 @@ OSInAppMessageInternal *_dismissingMessage = nil;
     let message = [NSString stringWithFormat:@"An error occurred while attempting to load message content: %@", error.description ?: @"Unknown Error"];
     if (error.code == 410 || error.code == 404) {
         [self.delegate messageIsNotActive:self.message];
+    } else if ([OSPrivacyConsentController requiresUserPrivacyConsent]) {
+        [self.delegate messageWasRefusedWithoutPrivacyConsent:self.message];
     }
     [OneSignalLog onesignalLog:ONE_S_LL_WARN message:message];
 }

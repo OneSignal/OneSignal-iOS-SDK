@@ -10,11 +10,11 @@
 		</data>
 		<key>ios-arm64/OneSignalLocation.framework/Info.plist</key>
 		<data>
-		ykE6Plo1p2znZaorNDSOZF8SK24=
+		p9GfWTo0+aeioS0EAQEGQ+FQ3iA=
 		</data>
 		<key>ios-arm64/OneSignalLocation.framework/OneSignalLocation</key>
 		<data>
-		qVtRltqCBA+5DLQJ5YcoeU2FUfg=
+		860rlREMWzwihPD1cNO4o4Vr8EU=
 		</data>
 		<key>ios-arm64/OneSignalLocation.framework/PrivacyInfo.xcprivacy</key>
 		<data>
@@ -22,7 +22,7 @@
 		</data>
 		<key>ios-arm64/OneSignalLocation.framework/_CodeSignature/CodeResources</key>
 		<data>
-		j2dtufJ6SoBSTdsbNkPUYbanKg8=
+		SGXj4v/uLLJGSM1fTiD7j1G/J2g=
 		</data>
 		<key>ios-arm64/dSYMs/OneSignalLocation.framework.dSYM/Contents/Info.plist</key>
 		<data>
@@ -30,11 +30,11 @@
 		</data>
 		<key>ios-arm64/dSYMs/OneSignalLocation.framework.dSYM/Contents/Resources/DWARF/OneSignalLocation</key>
 		<data>
-		IU3jCJnpcdIis1b/Il9r6098zwI=
+		Kl4pM+1Gf6yf0T89r0vDUiFjroA=
 		</data>
 		<key>ios-arm64/dSYMs/OneSignalLocation.framework.dSYM/Contents/Resources/Relocations/aarch64/OneSignalLocation.yml</key>
 		<data>
-		DFFA9S/1dUcwZ/hWHNwwKLl5u8c=
+		FmF6vkQn+tIdF4+SNRM6zJ2rGPU=
 		</data>
 		<key>ios-arm64_x86_64-maccatalyst/OneSignalLocation.framework/Versions/A/Headers/OneSignalLocationManager.h</key>
 		<data>
@@ -42,11 +42,11 @@
 		</data>
 		<key>ios-arm64_x86_64-maccatalyst/OneSignalLocation.framework/Versions/A/OneSignalLocation</key>
 		<data>
-		NvmDLk9+6QPzWgrCPEGK6PL9tGI=
+		8/tQFas3V4RB6VAYpyfxHDTV/2I=
 		</data>
 		<key>ios-arm64_x86_64-maccatalyst/OneSignalLocation.framework/Versions/A/Resources/Info.plist</key>
 		<data>
-		Zo+LDyjcSyhzhauJ5vfLgeQMb3k=
+		Ru0QeXVKEpshtRT9e1duFsLscUY=
 		</data>
 		<key>ios-arm64_x86_64-maccatalyst/OneSignalLocation.framework/Versions/A/Resources/PrivacyInfo.xcprivacy</key>
 		<data>
@@ -54,7 +54,7 @@
 		</data>
 		<key>ios-arm64_x86_64-maccatalyst/OneSignalLocation.framework/Versions/A/_CodeSignature/CodeResources</key>
 		<data>
-		cgD+3GOzbTxAiPR6g6WSCIeUeOw=
+		KoFL+ytEMPSfEZVJ2p9HGY7ahk0=
 		</data>
 		<key>ios-arm64_x86_64-maccatalyst/dSYMs/OneSignalLocation.framework.dSYM/Contents/Info.plist</key>
 		<data>
@@ -62,15 +62,15 @@
 		</data>
 		<key>ios-arm64_x86_64-maccatalyst/dSYMs/OneSignalLocation.framework.dSYM/Contents/Resources/DWARF/OneSignalLocation</key>
 		<data>
-		5SXfRsyMAY8XqkyIYR5zX3a9F6g=
+		Is3e4BDYuDXftOot/72KzqXeaw4=
 		</data>
 		<key>ios-arm64_x86_64-maccatalyst/dSYMs/OneSignalLocation.framework.dSYM/Contents/Resources/Relocations/aarch64/OneSignalLocation.yml</key>
 		<data>
-		H63uzlYRX2E6Te0yUzPPZpJ4Olw=
+		UNa/t87eFypvyTufNSUiSFgo8KM=
 		</data>
 		<key>ios-arm64_x86_64-maccatalyst/dSYMs/OneSignalLocation.framework.dSYM/Contents/Resources/Relocations/x86_64/OneSignalLocation.yml</key>
 		<data>
-		8bnFe304vrx4ehuiWZQ0C8cFdlM=
+		0/s+kX83fzl0GtvQWjTN0MMwJhI=
 		</data>
 		<key>ios-arm64_x86_64-simulator/OneSignalLocation.framework/Headers/OneSignalLocationManager.h</key>
 		<data>
@@ -78,11 +78,11 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/OneSignalLocation.framework/Info.plist</key>
 		<data>
-		qRtdqDY8xmapMexhNDvZ+QTifXE=
+		ukwyu0XlyzB8OL6OFGbtjX8UlK0=
 		</data>
 		<key>ios-arm64_x86_64-simulator/OneSignalLocation.framework/OneSignalLocation</key>
 		<data>
-		CykVBPUHXRmZTUIcF8hpcue4dSk=
+		rPgt9Qv5LrGBEQ8IzcabqlZY7HY=
 		</data>
 		<key>ios-arm64_x86_64-simulator/OneSignalLocation.framework/PrivacyInfo.xcprivacy</key>
 		<data>
@@ -90,7 +90,7 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/OneSignalLocation.framework/_CodeSignature/CodeResources</key>
 		<data>
-		tmS9iS/ix9ZhqzkWWH8G+qnzW7I=
+		y8AAe7dqySSm6tRhWOPBq82B4u8=
 		</data>
 		<key>ios-arm64_x86_64-simulator/dSYMs/OneSignalLocation.framework.dSYM/Contents/Info.plist</key>
 		<data>
@@ -98,15 +98,15 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/dSYMs/OneSignalLocation.framework.dSYM/Contents/Resources/DWARF/OneSignalLocation</key>
 		<data>
-		9m+U6l6m5ZTes3oVbntZ6HHEnSE=
+		avkfQ6tu4Pc2w1WjMsMxPvgsi54=
 		</data>
 		<key>ios-arm64_x86_64-simulator/dSYMs/OneSignalLocation.framework.dSYM/Contents/Resources/Relocations/aarch64/OneSignalLocation.yml</key>
 		<data>
-		bwPdwjaRAsf7oAUIADWWrl70m94=
+		UpnDr9VCC+v9cillpkvpqTL+zv8=
 		</data>
 		<key>ios-arm64_x86_64-simulator/dSYMs/OneSignalLocation.framework.dSYM/Contents/Resources/Relocations/x86_64/OneSignalLocation.yml</key>
 		<data>
-		3bFvGvDlf0PXe8I/UpbAzaFj+F8=
+		ljlaTliPbmG7ktjfV2NHS/3GBvk=
 		</data>
 	</dict>
 	<key>files2</key>
@@ -122,14 +122,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			GZWVn5Ew7kNqZi8nCVWgn2NmMy/3KkefoGNZrovUdC4=
+			rju4uY4zyUZl0gALl3LL9nSQ1NWeQBy2UppM9rXnQRg=
 			</data>
 		</dict>
 		<key>ios-arm64/OneSignalLocation.framework/OneSignalLocation</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			lRfPJ9daStWypQ+C0YrM8BfXCQgnLBf1iXRr7mAM57U=
+			JazCfYYlATB4vjH8TDZ0g8PEZYYv1NiwjhP700fSa14=
 			</data>
 		</dict>
 		<key>ios-arm64/OneSignalLocation.framework/PrivacyInfo.xcprivacy</key>
@@ -143,7 +143,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			prIO4qgfTlWRVKlGukjp4zPrLyGmejs7oeSNmtnFuWM=
+			oG5Ozw5tFyCgVNIrUIbEiWrzz7P0Kv6I82rWBy03yHo=
 			</data>
 		</dict>
 		<key>ios-arm64/dSYMs/OneSignalLocation.framework.dSYM/Contents/Info.plist</key>
@@ -157,14 +157,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			fSMqaC1rOkda9EKuFbutaBmwZ2PZ3HAhwvkRIpQiINM=
+			z/JAkMCq8V/i97RY7olVJdJYGC/cydKhr9pUNNmc4l4=
 			</data>
 		</dict>
 		<key>ios-arm64/dSYMs/OneSignalLocation.framework.dSYM/Contents/Resources/Relocations/aarch64/OneSignalLocation.yml</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			zwpnSxldqmxko7Kr5OV6ZCpfgcqBrRaYPq7pCvV4Mo0=
+			zGcX4AUP4UEVdjghVyHVZqyOzHTnk8TE59KyvrhPIwo=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-maccatalyst/OneSignalLocation.framework/Headers</key>
@@ -193,14 +193,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			eImUCvacEnznbbeCaPhSbu4A5jLq0Rlf93oFY42Ibe4=
+			azct780flPUId6PmRGF9y/atqhNt4deUdZXbn61PnuE=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-maccatalyst/OneSignalLocation.framework/Versions/A/Resources/Info.plist</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			VlJfFkiXfTP5buG7spu7j689EG+yYYBAi+yC4WY0rBQ=
+			glfmfULfueKo50noTSaGwUPTujCaLPGJjskYpLdT2Gw=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-maccatalyst/OneSignalLocation.framework/Versions/A/Resources/PrivacyInfo.xcprivacy</key>
@@ -214,7 +214,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			F2UcMsNOpKVzWuVznr/x0YxYJ/941ZThoCT87yeP9f8=
+			0MPfdgNj9eZkiSe1cDiamAdBLzr9E/G/JpfW2JOBZ7U=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-maccatalyst/OneSignalLocation.framework/Versions/Current</key>
@@ -233,21 +233,21 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			TyRM6oP/IN3JquwZw5sUtcFm+rRrNOGzWg0WyVzdsRY=
+			8xanmfiEcW3gc4dFvP1DipR/FsXk4glpAHRn8zZJJhY=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-maccatalyst/dSYMs/OneSignalLocation.framework.dSYM/Contents/Resources/Relocations/aarch64/OneSignalLocation.yml</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			II2su4C90IIrVapkcSh7/RTDwv9dcZhy5RghCzelhBg=
+			cqPdDHTx8ZDcvOgvnoo17/Ih0aW8IcwuZkmf6LdFea0=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-maccatalyst/dSYMs/OneSignalLocation.framework.dSYM/Contents/Resources/Relocations/x86_64/OneSignalLocation.yml</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			YMbS/HRktuplOP5Phh/LtX6mDhqbDUkJzjPAQBXIkI8=
+			BLltn5uUjE0Vw/9/CDi2MzbilOpnxyRIcUsRE+Lo/2s=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/OneSignalLocation.framework/Headers/OneSignalLocationManager.h</key>
@@ -261,14 +261,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			7EXj1ooFJljwyHnWVsMDCxbb+BRphy8ymFV3O+0/3pw=
+			Orq5E5eFd7w8aqnChQSwWCYGkB4ACCSwB04ru6UeXRs=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/OneSignalLocation.framework/OneSignalLocation</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Wcf9an8wJTAObfEC9Wn9YOwYbG4O5I4mU/9Owo6bU50=
+			a4omVB8w/y7FwHrDpyHD0YgoU9nU+IU0Zk1SwkYWEdg=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/OneSignalLocation.framework/PrivacyInfo.xcprivacy</key>
@@ -282,7 +282,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			1wkzbo/hjao6F2wcc+oQ5NeBjorxTB1cGK74QFQ7PrY=
+			Hv/yg6WTZ7isA8X5DOsn8g2rmA5ter82RsvLNAw/d/k=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/dSYMs/OneSignalLocation.framework.dSYM/Contents/Info.plist</key>
@@ -296,21 +296,21 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			ZdNbq4ctZh2siAWl8AIzvAfHWAIHsEYpJr1EgW6fSf8=
+			7X12C1ubgNzZdqjyScbEDz/qmUDvxFhKJhRrovZSZBA=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/dSYMs/OneSignalLocation.framework.dSYM/Contents/Resources/Relocations/aarch64/OneSignalLocation.yml</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			JPxzByR5BAxNw+xfOjHZ8hiP2NVs6dDoGc4hiAzpaVE=
+			bB84pXW/vJkN7zxmsC6TrtKkddSPExRaSjMEv6rHoqM=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/dSYMs/OneSignalLocation.framework.dSYM/Contents/Resources/Relocations/x86_64/OneSignalLocation.yml</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Id4w1FqH4j7H/4x1Em7+Nsn47RGQinahtJzWX4H7PCs=
+			7L2zInP9576bqEYbSEYIRkZCjgt/AeS1P0XM6hAd3ZI=
 			</data>
 		</dict>
 	</dict>

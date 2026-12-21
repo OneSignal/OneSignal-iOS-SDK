@@ -32,13 +32,16 @@ struct LogView: View {
     @ObservedObject private var logService = LogService.shared
     @State private var collapsed = false
 
-    private static let headerHeight: CGFloat = 24
+    private static let headerHeight: CGFloat = 28
     private static let bodyHeight: CGFloat = 100
     private static let bottomAnchor = "log_bottom"
 
     var body: some View {
         VStack(spacing: 0) {
             header
+            if !collapsed {
+                OS.Color.logBorder.frame(height: 1)
+            }
             entryList
         }
         .frame(maxWidth: .infinity)
@@ -49,11 +52,18 @@ struct LogView: View {
 
     private var header: some View {
         HStack(spacing: 0) {
-            Text("LOGS (\(logService.entries.count))")
-                .font(.system(size: 11, weight: .bold, design: .monospaced))
-                .tracking(0.5)
-                .foregroundColor(OS.Color.grey500)
-                .frame(maxWidth: .infinity, alignment: .leading)
+            Text("Logs")
+                .font(OS.Font.sans(13, .semibold))
+                .foregroundColor(OS.Color.logText)
+            Text("\(logService.entries.count)")
+                .font(OS.Font.sans(10, .semibold))
+                .monospacedDigit()
+                .foregroundColor(OS.Color.logMuted)
+                .padding(.horizontal, 6)
+                .padding(.vertical, 1)
+                .background(OS.Color.logBadge, in: Capsule())
+                .padding(.leading, 6)
+            Spacer(minLength: 0)
             HeaderButton(
                 systemImage: "trash.fill",
                 iconSize: 14,
@@ -70,8 +80,9 @@ struct LogView: View {
             )
         }
         .padding(.leading, OS.Spacing.pagePadding)
-        .padding(.trailing, 9)
+        .padding(.trailing, 8)
         .frame(height: Self.headerHeight)
+        .background(OS.Color.logHeader)
     }
 
     // Collapsing shrinks the body to zero height instead of removing it so the
@@ -83,11 +94,11 @@ struct LogView: View {
                 VStack(alignment: .leading, spacing: 0) {
                     if logService.entries.isEmpty {
                         Text("No logs yet")
-                            .foregroundColor(OS.Color.grey600)
+                            .foregroundColor(OS.Color.logMuted)
                             .modifier(EntryText())
                     }
                     ForEach(Array(logService.entries.enumerated()), id: \.element.id) { index, entry in
-                        (Text(entry.time).foregroundColor(OS.Color.grey600)
+                        (Text(entry.time).foregroundColor(OS.Color.logMuted).monospacedDigit()
                             + Text(" \(entry.message)").foregroundColor(OS.Color.logText))
                             .modifier(EntryText())
                             .accessibilityIdentifier("log_entry_\(index)")
@@ -95,7 +106,7 @@ struct LogView: View {
                     Color.clear.frame(height: 0).id(Self.bottomAnchor)
                 }
                 .padding(.horizontal, OS.Spacing.pagePadding)
-                .padding(.bottom, 6)
+                .padding(.vertical, 3)
             }
             .frame(height: collapsed ? 0 : Self.bodyHeight)
             .clipped()
@@ -110,11 +121,16 @@ struct LogView: View {
     }
 }
 
+/// 9 app font at a 1.5 line height, single-line entries included.
 private struct EntryText: ViewModifier {
+    private static let size: CGFloat = 9
+    private static let extraLeading = size * 1.5 - OS.Font.uiSans(size).lineHeight
+
     func body(content: Content) -> some View {
         content
-            .font(.system(size: 8, design: .monospaced))
-            .lineSpacing(8 * 0.4)
+            .font(OS.Font.sans(Self.size))
+            .lineSpacing(Self.extraLeading)
+            .padding(.vertical, Self.extraLeading / 2)
             .frame(maxWidth: .infinity, alignment: .leading)
             .fixedSize(horizontal: false, vertical: true)
     }
@@ -128,12 +144,12 @@ private struct HeaderButton: View {
     let action: () -> Void
 
     var body: some View {
-        // The header is only 24pt tall, so widen the touch target instead.
+        // The header is only 28 tall, so widen the touch target instead.
         Button(action: action) {
             Image(systemName: systemImage)
                 .font(.system(size: iconSize))
-                .foregroundColor(OS.Color.grey500)
-                .frame(width: 32, height: 24)
+                .foregroundColor(OS.Color.logMuted)
+                .frame(width: 32, height: 28)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

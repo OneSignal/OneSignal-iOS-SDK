@@ -58,6 +58,7 @@ struct LoginUserDialog: View {
                 OSTextField(
                     placeholder: "JWT Token (optional)",
                     text: $jwtToken,
+                    lines: jwtLines,
                     accessibilityID: "login_user_jwt_input"
                 )
             }
@@ -68,3 +69,6 @@ struct LoginUserDialog: View {
         !externalId.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 }
+
+/// JWTs run to hundreds of characters, so their fields start at 3 lines and grow to 5.
+let jwtLines = 3...5

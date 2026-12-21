@@ -34,7 +34,7 @@ struct AliasesSection: View {
 
     var body: some View {
         SectionCard(
-            title: "ALIASES",
+            title: "Aliases",
             sectionKey: "aliases",
             onInfoTap: { viewModel.showTooltip(for: "aliases") }
         ) {
@@ -45,10 +45,10 @@ struct AliasesSection: View {
             )
 
             ButtonGrid {
-                ActionButton("ADD ALIAS", accessibilityID: "add_alias_button") {
+                ActionButton("Add Alias", accessibilityID: "add_alias_button") {
                     addOpen = true
                 }
-                ActionButton("ADD ALIASES", accessibilityID: "add_multiple_aliases_button") {
+                ActionButton("Add Aliases", style: .secondary, accessibilityID: "add_multiple_aliases_button") {
                     addMultipleOpen = true
                 }
             }

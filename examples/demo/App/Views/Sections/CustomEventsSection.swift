@@ -34,11 +34,11 @@ struct CustomEventsSection: View {
 
     var body: some View {
         SectionCard(
-            title: "CUSTOM EVENTS",
+            title: "Custom Events",
             sectionKey: "custom_events",
             onInfoTap: { viewModel.showTooltip(for: "customEvents") }
         ) {
-            ActionButton("TRACK EVENT", accessibilityID: "track_event_button") {
+            ActionButton("Track Event", accessibilityID: "track_event_button") {
                 open = true
             }
         }

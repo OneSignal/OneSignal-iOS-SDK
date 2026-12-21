@@ -6,7 +6,7 @@ appId: ${APP_ID}
       TARGET: update_user_jwt_button
 - tapOn:
     id: update_user_jwt_button
-# Prefilled with the external id the SDK asked about.
+# Prefilled with the current external ID.
 - tapOn:
     id: update_jwt_external_id_input
 - eraseText
@@ -15,4 +15,4 @@ appId: ${APP_ID}
     id: update_jwt_token_input
 - inputText: ${VALUE}
 - tapOn:
-    id: singlepair_confirm_button
+    id: update_jwt_confirm_button

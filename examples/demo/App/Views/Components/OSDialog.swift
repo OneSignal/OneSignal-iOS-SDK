@@ -29,9 +29,7 @@ import SwiftUI
 
 // MARK: - Dialog container
 
-/// Standard dialog body. Wraps the supplied content in a vertical stack with
-/// 24pt outer padding, places a 24pt-weight-regular title above it, and pins
-/// an action row (Cancel / confirm) to the bottom.
+/// Standard dialog body: a 20 semibold title, the supplied fields, and a Cancel / confirm action row.
 struct OSDialog<Content: View>: View {
     let title: String
     let confirmLabel: String
@@ -63,31 +61,52 @@ struct OSDialog<Content: View>: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        OSDialogChrome(title: title) {
+            content()
+        } actions: {
+            OSDialogActionButton(
+                title: "Cancel",
+                accessibilityID: cancelAccessibilityID,
+                isCancel: true,
+                action: onCancel
+            )
+            OSDialogActionButton(
+                title: confirmLabel,
+                accessibilityID: confirmAccessibilityID,
+                isEnabled: isConfirmEnabled,
+                action: onConfirm
+            )
+        }
+    }
+}
+
+/// Dialog card layout shared by every dialog: 20 padding around the title and content,
+/// 12 between them, and a trailing action row with 12 above and below.
+struct OSDialogChrome<Content: View, Actions: View>: View {
+    let title: String
+    var titleAccessibilityID: String?
+    @ViewBuilder let content: () -> Content
+    @ViewBuilder let actions: () -> Actions
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
             Text(title)
-                .font(.system(size: 24, weight: .regular))
-                .foregroundColor(OS.Color.bodyText)
+                .font(OS.Font.headline)
+                .foregroundColor(OS.Color.ink)
+                .accessibilityIdentifier(titleAccessibilityID ?? "")
 
             content()
+                .padding(.top, 12)
 
             HStack(spacing: 8) {
                 Spacer(minLength: 0)
-                OSDialogActionButton(
-                    title: "Cancel",
-                    accessibilityID: cancelAccessibilityID,
-                    isEnabled: true,
-                    action: onCancel
-                )
-                OSDialogActionButton(
-                    title: confirmLabel,
-                    accessibilityID: confirmAccessibilityID,
-                    isEnabled: isConfirmEnabled,
-                    action: onConfirm
-                )
+                actions()
             }
-            .padding(.top, 8)
+            .padding(.top, 12)
+            .padding(.bottom, 12)
         }
-        .padding(24)
+        .padding(.horizontal, 20)
+        .padding(.top, 20)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(OS.Color.cardBackground)
     }
@@ -95,19 +114,19 @@ struct OSDialog<Content: View>: View {
 
 // MARK: - Dialog action button
 
-/// Text-style action button for dialog footers.
-/// Spec: 14pt, weight medium/500, color osPrimary, 12 horizontal / 8 vertical padding.
+/// Text action for dialog footers: 14 semibold, osPrimary to confirm, osGrey700 to cancel.
 struct OSDialogActionButton: View {
     let title: String
     let accessibilityID: String
-    let isEnabled: Bool
+    var isEnabled: Bool = true
+    var isCancel: Bool = false
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
             Text(title)
-                .font(OS.Font.bodyMedium.weight(.medium))
-                .foregroundColor(isEnabled ? OS.Color.primary : OS.Color.grey500)
+                .font(OS.Font.sans(14, .semibold))
+                .foregroundColor(color)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)
         }
@@ -115,41 +134,53 @@ struct OSDialogActionButton: View {
         .disabled(!isEnabled)
         .accessibilityIdentifier(accessibilityID)
     }
+
+    private var color: Color {
+        if !isEnabled { return OS.Color.grey500 }
+        return isCancel ? OS.Color.grey700 : OS.Color.primary
+    }
 }
 
 // MARK: - Dialog text inputs
 
-/// Bordered text field used inside dialogs. Spec: 8 corner radius,
-/// 12 horizontal / 14 vertical content padding, 1px solid grey700 border,
-/// 2px solid osPrimary on focus.
+/// Bordered dialog input: radius 10, 12 x 10 padding (about 44 tall for one line),
+/// 1 osControlBorder border, 2 osPrimary when focused. Pass `lines` for a multi-line
+/// field that starts at the lower bound and grows to the upper one before it scrolls.
 struct OSTextField: View {
     let placeholder: String
     @Binding var text: String
     var keyboardType: UIKeyboardType = .default
     var autocorrect: Bool = false
     var capitalization: TextInputAutocapitalization = .never
+    var lines: ClosedRange<Int>?
     var accessibilityID: String
 
     @FocusState private var focused: Bool
 
     var body: some View {
-        TextField(placeholder, text: $text)
+        field
             .font(OS.Font.bodyMedium)
-            .foregroundColor(OS.Color.bodyText)
+            .foregroundColor(OS.Color.ink)
             .keyboardType(keyboardType)
             .textInputAutocapitalization(capitalization)
             .autocorrectionDisabled(!autocorrect)
             .padding(.horizontal, 12)
-            .padding(.vertical, 14)
+            .padding(.vertical, 10)
+            .frame(minHeight: 44)
             .focused($focused)
-            .background(
-                RoundedRectangle(cornerRadius: OS.Radius.input)
-                    .strokeBorder(
-                        focused ? OS.Color.primary : OS.Color.grey700,
-                        lineWidth: focused ? 2 : 1
-                    )
-            )
+            .osInputBorder(focused: focused)
             .accessibilityIdentifier(accessibilityID)
+    }
+
+    @ViewBuilder
+    private var field: some View {
+        let prompt = Text(placeholder).foregroundColor(OS.Color.grey500)
+        if let lines {
+            TextField(placeholder, text: $text, prompt: prompt, axis: .vertical)
+                .lineLimit(lines)
+        } else {
+            TextField(placeholder, text: $text, prompt: prompt)
+        }
     }
 }
 
@@ -167,26 +198,32 @@ struct OSTextEditor: View {
             if text.isEmpty {
                 Text(placeholder)
                     .font(OS.Font.bodyMedium)
-                    .foregroundColor(OS.Color.grey600)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 18)
+                    .foregroundColor(OS.Color.grey500)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 10)
                     .allowsHitTesting(false)
             }
 
             TextEditor(text: $text)
                 .font(OS.Font.bodyMedium)
-                .foregroundColor(OS.Color.bodyText)
+                .foregroundColor(OS.Color.ink)
                 .scrollContentBackground(.hidden)
-                .padding(.horizontal, 8)
-                .padding(.vertical, 8)
+                .padding(.horizontal, 7)
+                .padding(.vertical, 2)
                 .focused($focused)
                 .frame(height: height)
                 .accessibilityIdentifier(accessibilityID)
         }
-        .background(
+        .osInputBorder(focused: focused)
+    }
+}
+
+private extension View {
+    func osInputBorder(focused: Bool) -> some View {
+        background(
             RoundedRectangle(cornerRadius: OS.Radius.input)
                 .strokeBorder(
-                    focused ? OS.Color.primary : OS.Color.grey700,
+                    focused ? OS.Color.primary : OS.Color.controlBorder,
                     lineWidth: focused ? 2 : 1
                 )
         )
@@ -197,8 +234,8 @@ struct OSTextEditor: View {
 
 extension View {
     /// Presents `content` as a modal dialog near the top of the screen,
-    /// with a 54% black backdrop, 16pt horizontal / 24pt vertical insets,
-    /// 28pt corner radius and a white card.
+    /// with a 54% black backdrop over the whole display, 16 horizontal / 24 vertical
+    /// insets, 24 corner radius and a white card.
     /// Tapping the backdrop dismisses.
     ///
     /// Uses `.fullScreenCover` rather than `.overlay` so the backdrop and

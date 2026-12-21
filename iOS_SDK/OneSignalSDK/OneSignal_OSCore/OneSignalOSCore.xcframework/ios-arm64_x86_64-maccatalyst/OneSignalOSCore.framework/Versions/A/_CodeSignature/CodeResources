@@ -6,7 +6,7 @@
 	<dict>
 		<key>Resources/Info.plist</key>
 		<data>
-		47vhqPam7AOI2TBY4K7tu5lhDYg=
+		tznWwV8lUl876gWXKn5vgTmOdDo=
 		</data>
 		<key>Resources/PrivacyInfo.xcprivacy</key>
 		<data>
@@ -19,7 +19,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			F4zfCaVSiNKIotUDsPeCARkr0gS8l7gPpLGpf9EskcU=
+			/pkoIe7RiZ4giJ0e5xQR0A5UbiRL3azIU5fM7dkkmLk=
 			</data>
 		</dict>
 		<key>Headers/OneSignalOSCore.h</key>
@@ -33,56 +33,56 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			6ur6oQTrC8JWe+P5wxujbBwam8XOH8XfwYcqpHZM5wo=
+			9VWj8Dn/ljQP3DGMWDC5OcqbAAdB//hRVHXsTpu0oxw=
 			</data>
 		</dict>
 		<key>Modules/OneSignalOSCore.swiftmodule/arm64-apple-ios-macabi.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Y888su4otBsloGxpz3r4OfQ3m+Ape3Vuy3MXSo8hnCU=
+			N+JYu/L/AvFWg175HcsrPoAO5FZakRXWjYt/2rgDeAo=
 			</data>
 		</dict>
 		<key>Modules/OneSignalOSCore.swiftmodule/arm64-apple-ios-macabi.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			4ovLQz4oqrzdmTaU1h7+A7xblvU40Ck5dHRcjqO/YrA=
+			xG4HWvL8n9yijZXJo97dXN9DzRTfZytnR0i+PKGFRnc=
 			</data>
 		</dict>
 		<key>Modules/OneSignalOSCore.swiftmodule/arm64-apple-ios-macabi.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			uAnN0zeSmC9p+5B7tXJNVXk93vDy17oFqVQFYIrVvdU=
+			FNFXwkMQEQnWWHxG+D60WUouheKOHm6LxIEZxZGCtnc=
 			</data>
 		</dict>
 		<key>Modules/OneSignalOSCore.swiftmodule/x86_64-apple-ios-macabi.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			6ur6oQTrC8JWe+P5wxujbBwam8XOH8XfwYcqpHZM5wo=
+			9VWj8Dn/ljQP3DGMWDC5OcqbAAdB//hRVHXsTpu0oxw=
 			</data>
 		</dict>
 		<key>Modules/OneSignalOSCore.swiftmodule/x86_64-apple-ios-macabi.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			YH+w0LXgtm162lHPTwpA81hASjQQtNB4Y6i2BXuuSik=
+			yJti4h30cjXwvIjjsdif7Njv1Kym78xnPedOExWjZ4w=
 			</data>
 		</dict>
 		<key>Modules/OneSignalOSCore.swiftmodule/x86_64-apple-ios-macabi.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			H0fhWwxuTjR7U3qbJTB3VtC+CLjpUB62wb8BTplfqr8=
+			r0hYCOutXefEfIEdV4Xmi13OxxyXd69ok6JPNEEPkwo=
 			</data>
 		</dict>
 		<key>Modules/OneSignalOSCore.swiftmodule/x86_64-apple-ios-macabi.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			p5tUR4DM7/vCLc/5Gprz2V/Y46kKltKDnQE8NOZ0PY4=
+			RroIceynE4UkclPW7pKHXhYNPVs3sMBdB4GH9rVvG4Q=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>
@@ -96,7 +96,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			2+2Acc5/0KJS3OV8D/Ktgp+07hLQT94HE6R04H+JhcY=
+			LnTmWjAmFmvKQ7OV+WNp5uHgVrVmbilOfiQNituYfrA=
 			</data>
 		</dict>
 		<key>Resources/PrivacyInfo.xcprivacy</key>

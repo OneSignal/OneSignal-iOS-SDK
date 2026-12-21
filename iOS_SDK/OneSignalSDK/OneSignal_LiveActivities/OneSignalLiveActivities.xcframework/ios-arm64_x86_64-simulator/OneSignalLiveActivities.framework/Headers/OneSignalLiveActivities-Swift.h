@@ -446,6 +446,8 @@ SWIFT_CLASS_NAMED("OneSignalLiveActivitiesManagerImpl")
 @interface OneSignalLiveActivitiesManagerImpl : NSObject <OSLiveActivities>
 + (Class _Nonnull)liveActivities SWIFT_WARN_UNUSED_RESULT;
 + (void)start;
++ (void)onFocus;
++ (void)onUnfocus;
 + (void)enter:(NSString * _Nonnull)activityId withToken:(NSString * _Nonnull)withToken;
 + (void)exit:(NSString * _Nonnull)activityId;
 + (BOOL)setPushToStartToken:(NSString * _Nonnull)activityType withToken:(NSString * _Nonnull)withToken error:(NSError * _Nullable * _Nullable)error SWIFT_AVAILABILITY(ios,introduced=17.2);
@@ -914,6 +916,8 @@ SWIFT_CLASS_NAMED("OneSignalLiveActivitiesManagerImpl")
 @interface OneSignalLiveActivitiesManagerImpl : NSObject <OSLiveActivities>
 + (Class _Nonnull)liveActivities SWIFT_WARN_UNUSED_RESULT;
 + (void)start;
++ (void)onFocus;
++ (void)onUnfocus;
 + (void)enter:(NSString * _Nonnull)activityId withToken:(NSString * _Nonnull)withToken;
 + (void)exit:(NSString * _Nonnull)activityId;
 + (BOOL)setPushToStartToken:(NSString * _Nonnull)activityType withToken:(NSString * _Nonnull)withToken error:(NSError * _Nullable * _Nullable)error SWIFT_AVAILABILITY(ios,introduced=17.2);

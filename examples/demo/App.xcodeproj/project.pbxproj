@@ -14,6 +14,7 @@
 		0C4F40193331204CC2E05743 /* OneSignalNotifications.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 283B132CEE12D26D1FA1AADF /* OneSignalNotifications.framework */; };
 		0E6E9EEBF2500A4E70022960 /* UserFetchService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FD8258E807E6672642A32E6 /* UserFetchService.swift */; };
 		0E7D0439A19C8BF291A8BEB1 /* EmailsSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1892E9B40F0E8FB23DD64206 /* EmailsSection.swift */; };
+		0FC0852024245ED711818EF2 /* GoogleSansFlex-OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 91A150B66CA62ADE7E2CCF44 /* GoogleSansFlex-OFL.txt */; };
 		12597AC14E1783CC87D6E147 /* OneSignalService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E0F5CBE80CF861238E1A9AA /* OneSignalService.swift */; };
 		14228D0C997F9168643F8154 /* OutcomesSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4078B5F096680AFA83D1CB85 /* OutcomesSection.swift */; };
 		1653658B1F4EE21203BBAA5D /* TriggersSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1155DE423DAA8B5396948C9B /* TriggersSection.swift */; };
@@ -26,6 +27,7 @@
 		232A52A5D5719F863641166C /* OneSignalExtension.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B2F82BD207897EB78739182A /* OneSignalExtension.framework */; };
 		25C963476DF0B01BAABE24D9 /* TooltipService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 939E1F476EE48B9833A3311C /* TooltipService.swift */; };
 		27C72DF35BE082E3E1093F75 /* SendIamSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = C60D09DC8C809877FB4BF465 /* SendIamSection.swift */; };
+		27E0FB4A17A959AF47FD18A8 /* UpdateUserJwtDialog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03BCF3DB2064AE5EEC7FF168 /* UpdateUserJwtDialog.swift */; };
 		2859C7827BE28C7EE4AFDAB4 /* CustomNotificationDialog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D959B1636916DAEE5FE6278 /* CustomNotificationDialog.swift */; };
 		28D491D31B5C07E4D4F48A7D /* SecretsConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4EBF32FC1DBF3C34188E08C /* SecretsConfig.swift */; };
 		2FA8128D2A921DDF02210D8A /* RemoveMultiDialog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A654457BF0A55B54220E669 /* RemoveMultiDialog.swift */; };
@@ -47,6 +49,7 @@
 		674995A7A55C13341317E19B /* OSDialog.swift in Sources */ = {isa = PBXBuildFile; fileRef = D261D46C404E325CBA87A9E0 /* OSDialog.swift */; };
 		68BC99D15FDCB26EB35EBB07 /* OneSignalLocation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FE9834773C437CC373607693 /* OneSignalLocation.framework */; };
 		6E3E040FD8A750248E70E46F /* AppModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EA9D80191548D49F09D30B3 /* AppModels.swift */; };
+		71AAC3A21C15E416361F7D36 /* CardKvRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AE8F87EA770A4B25FC0E74F /* CardKvRow.swift */; };
 		7B02F364CA25825E50B09CDB /* OneSignalOutcomes.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EC2530FFC78AECEAF6A7E1B7 /* OneSignalOutcomes.framework */; };
 		7B94F48C31E0BEA4B8CB20E2 /* SectionCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 497484E7C094D645338BD404 /* SectionCard.swift */; };
 		7C904CE2F4C2A2083324BBEB /* ToastView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F46DFACB9F304B9374F3C570 /* ToastView.swift */; };
@@ -56,6 +59,7 @@
 		80E3E2B5438CFEBE1316FA84 /* OneSignalCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2C1B9BE42E81492B9DB61343 /* OneSignalCore.framework */; };
 		837FCE7A095ED1D7CCFEACF3 /* InAppSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = B76FFAF18177241F4A47FE23 /* InAppSection.swift */; };
 		8A8610C5E55F9CE47175F59C /* OneSignalDemoCrash.m in Sources */ = {isa = PBXBuildFile; fileRef = 8C9A76C77377EFB4D02AB2C2 /* OneSignalDemoCrash.m */; };
+		8D8A67D604516AEEF603B37F /* GoogleSansFlex-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 92D0E75AC677DAFB37D44A7E /* GoogleSansFlex-SemiBold.ttf */; };
 		8E57965CF0E9F1C341E61996 /* OneSignal-Dynamic.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 25848A5B7E93DCA744373200 /* OneSignal-Dynamic.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		8EA2FF24D93691FDC1661913 /* CustomEventsSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B6FF0BC430F5A2B89215967 /* CustomEventsSection.swift */; };
 		902A116B26B8ECAD8EE29C95 /* ToggleRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 911376C90AA43F41478596FE /* ToggleRow.swift */; };
@@ -64,6 +68,7 @@
 		9A7BE456B679D7DE7CA300BC /* ListWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 280B23B41935EAB89C8C6FCB /* ListWidgets.swift */; };
 		9B0D1DD32B99602629BBCB95 /* ActionButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6094499773760C3190F62C9 /* ActionButton.swift */; };
 		9FCE157075859B954814F6B7 /* OneSignalLiveActivities.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = F5EBC48D807036E572D97F0E /* OneSignalLiveActivities.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		A2AC9E9C9D520D0CA959B23B /* GoogleSansFlex-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F8A38E81AA6C95723CA385DD /* GoogleSansFlex-Bold.ttf */; };
 		A2B1975BB925DCA45327D71E /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDB04A33912347325A0155D6 /* App.swift */; };
 		A2E180ADEA246FB6530E5C8C /* TooltipDialog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38067B9DDA25E12809D9A245 /* TooltipDialog.swift */; };
 		A7A5153D68A4967A88B2B433 /* AliasesSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 225DEBDFE699D266D5BDE7ED /* AliasesSection.swift */; };
@@ -71,17 +76,18 @@
 		AB963AA6733C32EFB84DCBC0 /* vine_boom.wav in Resources */ = {isa = PBXBuildFile; fileRef = 1EE449E8308FCB038408D7CF /* vine_boom.wav */; };
 		AD514855D19B2C249269C7D2 /* OneSignalOutcomes.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EC2530FFC78AECEAF6A7E1B7 /* OneSignalOutcomes.framework */; };
 		AF8A33E8CFAF1A8DB1907130 /* OneSignalOSCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1636BCBAB444EAC7BB34CEDE /* OneSignalOSCore.framework */; };
+		B08CB17FE641778DA29CD0ED /* GoogleSansFlex-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 59607BDCF1728F69599FAAF2 /* GoogleSansFlex-Regular.ttf */; };
 		B3AE701075398C6A369DBBE0 /* LocationSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C0EE23773C63B6EC3FB563A /* LocationSection.swift */; };
 		C31F603E294D69E30CE65EA3 /* OneSignalInAppMessages.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 919F0D129D0FA271E24F0BBD /* OneSignalInAppMessages.framework */; };
 		C6E9E2C6716059856A1AC571 /* OneSignalInAppMessages.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 919F0D129D0FA271E24F0BBD /* OneSignalInAppMessages.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		C7A9A815CF43E7216A29908D /* LogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F7899AD7E97A0FABAF6E533 /* LogView.swift */; };
 		CAB90AEC123A57B401881DBC /* OneSignalOSCore.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 1636BCBAB444EAC7BB34CEDE /* OneSignalOSCore.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		CBEFA495F54D341EA9845AD4 /* GoogleSansFlex-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 35C1D615BAD61227CF0987F4 /* GoogleSansFlex-Medium.ttf */; };
 		CE2C54D552E42C2538FB95C4 /* UserSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E2383E8AA63BF04ADA2CF0D /* UserSection.swift */; };
 		D154E0266C8AB372F928D42A /* OneSignalLocation.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = FE9834773C437CC373607693 /* OneSignalLocation.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		D65AC6EC014557264E7A3697 /* OneSignal-Dynamic.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 25848A5B7E93DCA744373200 /* OneSignal-Dynamic.framework */; };
 		DBDA727D6317A3CCC73A1699 /* LiveActivitySection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27856D76807C31B23CD10CFD /* LiveActivitySection.swift */; };
 		E3725231A3FD5F5A88BAA758 /* MultiPairInputDialog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4072202943CA64D2CBC38CB5 /* MultiPairInputDialog.swift */; };
-		E5671E3A84219D49E45F8DCF /* KeyValueRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5984B93007C6B85AFE09045A /* KeyValueRow.swift */; };
 		E72F68A7DB51347AB8B10FA7 /* OneSignalLiveActivities.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F5EBC48D807036E572D97F0E /* OneSignalLiveActivities.framework */; };
 		EA93E372AA3E66073487B89C /* PushSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = A42B5EDA3264E3D00A5CB265 /* PushSection.swift */; };
 		F1DBBD7F18CB70C5DF2FFC32 /* AppSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EB548D4688766660864F581 /* AppSection.swift */; };
@@ -310,6 +316,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		03BCF3DB2064AE5EEC7FF168 /* UpdateUserJwtDialog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateUserJwtDialog.swift; sourceTree = "<group>"; };
 		0542854462194E28D9E4638D /* LiveActivityController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityController.swift; sourceTree = "<group>"; };
 		0864BD4A6F62539B2809338F /* OneSignalWidgetLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneSignalWidgetLiveActivity.swift; sourceTree = "<group>"; };
 		0F1FA3F3D16A857DB6ED045F /* OneSignalViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneSignalViewModel.swift; sourceTree = "<group>"; };
@@ -324,6 +331,7 @@
 		291D83300C20BA3831824AFD /* OneSignalSDK */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = OneSignalSDK; path = ../../iOS_SDK/OneSignalSDK/OneSignal.xcodeproj; sourceTree = "<group>"; };
 		2B360D269E2338137D6FD023 /* LogService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogService.swift; sourceTree = "<group>"; };
 		2D959B1636916DAEE5FE6278 /* CustomNotificationDialog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomNotificationDialog.swift; sourceTree = "<group>"; };
+		35C1D615BAD61227CF0987F4 /* GoogleSansFlex-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "GoogleSansFlex-Medium.ttf"; sourceTree = "<group>"; };
 		35F726E64F9B6817F917227C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		38067B9DDA25E12809D9A245 /* TooltipDialog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TooltipDialog.swift; sourceTree = "<group>"; };
 		38138523A8A81A60A77800CA /* NotificationSender.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationSender.swift; sourceTree = "<group>"; };
@@ -338,10 +346,11 @@
 		497484E7C094D645338BD404 /* SectionCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionCard.swift; sourceTree = "<group>"; };
 		49D88A349FD70A9153DD2C03 /* App.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = App.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		4B6FF0BC430F5A2B89215967 /* CustomEventsSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomEventsSection.swift; sourceTree = "<group>"; };
-		5984B93007C6B85AFE09045A /* KeyValueRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyValueRow.swift; sourceTree = "<group>"; };
+		59607BDCF1728F69599FAAF2 /* GoogleSansFlex-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "GoogleSansFlex-Regular.ttf"; sourceTree = "<group>"; };
 		5C0EE23773C63B6EC3FB563A /* LocationSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationSection.swift; sourceTree = "<group>"; };
 		5E0F5CBE80CF861238E1A9AA /* OneSignalService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneSignalService.swift; sourceTree = "<group>"; };
 		6902EC187E8FAC8926412762 /* SecondaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecondaryView.swift; sourceTree = "<group>"; };
+		6AE8F87EA770A4B25FC0E74F /* CardKvRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardKvRow.swift; sourceTree = "<group>"; };
 		6B00BC406653BC6B08ECCE26 /* Secrets.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Secrets.plist; sourceTree = "<group>"; };
 		6DD14C3CEEDFB9557E589B45 /* OneSignalWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneSignalWidgetBundle.swift; sourceTree = "<group>"; };
 		76989E05CECAD7B8B3C424A7 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -350,6 +359,8 @@
 		8C9A76C77377EFB4D02AB2C2 /* OneSignalDemoCrash.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = OneSignalDemoCrash.m; sourceTree = "<group>"; };
 		8F6CBCD47A3EA4209A6DDB03 /* ToastPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToastPresenter.swift; sourceTree = "<group>"; };
 		911376C90AA43F41478596FE /* ToggleRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToggleRow.swift; sourceTree = "<group>"; };
+		91A150B66CA62ADE7E2CCF44 /* GoogleSansFlex-OFL.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "GoogleSansFlex-OFL.txt"; sourceTree = "<group>"; };
+		92D0E75AC677DAFB37D44A7E /* GoogleSansFlex-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "GoogleSansFlex-SemiBold.ttf"; sourceTree = "<group>"; };
 		939E1F476EE48B9833A3311C /* TooltipService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TooltipService.swift; sourceTree = "<group>"; };
 		9E2383E8AA63BF04ADA2CF0D /* UserSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserSection.swift; sourceTree = "<group>"; };
 		A20B46F63592FC67B655BEB8 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
@@ -370,7 +381,8 @@
 		E194A3F19072CB17A8F1A12E /* SmsSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmsSection.swift; sourceTree = "<group>"; };
 		ECAC7EF0B67920F9FEC4F129 /* TagsSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagsSection.swift; sourceTree = "<group>"; };
 		F46DFACB9F304B9374F3C570 /* ToastView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToastView.swift; sourceTree = "<group>"; };
-		"TEMP_F66E8CF6-A4CF-4CA4-B7D5-3C76B0C73751" /* Build.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Build.xcconfig; sourceTree = "<group>"; };
+		F8A38E81AA6C95723CA385DD /* GoogleSansFlex-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "GoogleSansFlex-Bold.ttf"; sourceTree = "<group>"; };
+		"TEMP_2B2F54B0-EB2E-4B8B-A3C4-B0122A892E7E" /* Build.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Build.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -412,6 +424,18 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		00B4D6834FA4167A8B595CE6 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				F8A38E81AA6C95723CA385DD /* GoogleSansFlex-Bold.ttf */,
+				35C1D615BAD61227CF0987F4 /* GoogleSansFlex-Medium.ttf */,
+				91A150B66CA62ADE7E2CCF44 /* GoogleSansFlex-OFL.txt */,
+				59607BDCF1728F69599FAAF2 /* GoogleSansFlex-Regular.ttf */,
+				92D0E75AC677DAFB37D44A7E /* GoogleSansFlex-SemiBold.ttf */,
+			);
+			path = Fonts;
+			sourceTree = "<group>";
+		};
 		19317E8C50FA7D56330C6BDF /* ViewModels */ = {
 			isa = PBXGroup;
 			children = (
@@ -435,6 +459,7 @@
 		443E9F32F0EC65EEBF466F3B /* App */ = {
 			isa = PBXGroup;
 			children = (
+				00B4D6834FA4167A8B595CE6 /* Fonts */,
 				4B8DD72AD7356663EB6BAE3A /* Models */,
 				72F51C4EC858B862B629616C /* Services */,
 				FDAA070CC64E2A6C66CA3FCC /* Support */,
@@ -516,8 +541,8 @@
 			children = (
 				D6094499773760C3190F62C9 /* ActionButton.swift */,
 				D8D84B9C2B0EFE086A8E48CD /* AddItemDialog.swift */,
+				6AE8F87EA770A4B25FC0E74F /* CardKvRow.swift */,
 				2D959B1636916DAEE5FE6278 /* CustomNotificationDialog.swift */,
-				5984B93007C6B85AFE09045A /* KeyValueRow.swift */,
 				280B23B41935EAB89C8C6FCB /* ListWidgets.swift */,
 				3DD26AED9EA84B0308C1BFE8 /* LoginUserDialog.swift */,
 				1F7899AD7E97A0FABAF6E533 /* LogView.swift */,
@@ -530,6 +555,7 @@
 				911376C90AA43F41478596FE /* ToggleRow.swift */,
 				38067B9DDA25E12809D9A245 /* TooltipDialog.swift */,
 				432444EA41C495988DFAB422 /* TrackEventDialog.swift */,
+				03BCF3DB2064AE5EEC7FF168 /* UpdateUserJwtDialog.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -591,10 +617,10 @@
 			path = Support;
 			sourceTree = "<group>";
 		};
-		"TEMP_2963AA5B-1BB6-4987-8B27-65DF0A8CCD40" /* demo */ = {
+		"TEMP_1CBF7298-D940-44F4-A073-6D8A0757ACB5" /* demo */ = {
 			isa = PBXGroup;
 			children = (
-				"TEMP_F66E8CF6-A4CF-4CA4-B7D5-3C76B0C73751" /* Build.xcconfig */,
+				"TEMP_2B2F54B0-EB2E-4B8B-A3C4-B0122A892E7E" /* Build.xcconfig */,
 			);
 			path = demo;
 			sourceTree = "<group>";
@@ -684,7 +710,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 				};
 			};
@@ -794,6 +820,11 @@
 			buildActionMask = 2147483647;
 			files = (
 				3FB3C8C0634A765EE81D042E /* Assets.xcassets in Resources */,
+				A2AC9E9C9D520D0CA959B23B /* GoogleSansFlex-Bold.ttf in Resources */,
+				CBEFA495F54D341EA9845AD4 /* GoogleSansFlex-Medium.ttf in Resources */,
+				0FC0852024245ED711818EF2 /* GoogleSansFlex-OFL.txt in Resources */,
+				B08CB17FE641778DA29CD0ED /* GoogleSansFlex-Regular.ttf in Resources */,
+				8D8A67D604516AEEF603B37F /* GoogleSansFlex-SemiBold.ttf in Resources */,
 				93104E0838915DD6194805D5 /* Secrets.plist in Resources */,
 				AB963AA6733C32EFB84DCBC0 /* vine_boom.wav in Resources */,
 			);
@@ -851,12 +882,12 @@
 				A2B1975BB925DCA45327D71E /* App.swift in Sources */,
 				6E3E040FD8A750248E70E46F /* AppModels.swift in Sources */,
 				F1DBBD7F18CB70C5DF2FFC32 /* AppSection.swift in Sources */,
+				71AAC3A21C15E416361F7D36 /* CardKvRow.swift in Sources */,
 				5B959D44AB09CB821C00AFBF /* ContentView.swift in Sources */,
 				8EA2FF24D93691FDC1661913 /* CustomEventsSection.swift in Sources */,
 				2859C7827BE28C7EE4AFDAB4 /* CustomNotificationDialog.swift in Sources */,
 				0E7D0439A19C8BF291A8BEB1 /* EmailsSection.swift in Sources */,
 				837FCE7A095ED1D7CCFEACF3 /* InAppSection.swift in Sources */,
-				E5671E3A84219D49E45F8DCF /* KeyValueRow.swift in Sources */,
 				9A7BE456B679D7DE7CA300BC /* ListWidgets.swift in Sources */,
 				7D2BA9022E77B00205453467 /* LiveActivityController.swift in Sources */,
 				DBDA727D6317A3CCC73A1699 /* LiveActivitySection.swift in Sources */,
@@ -890,6 +921,7 @@
 				25C963476DF0B01BAABE24D9 /* TooltipService.swift in Sources */,
 				A8498B9A2AA7DA8CB0856CAC /* TrackEventDialog.swift in Sources */,
 				1653658B1F4EE21203BBAA5D /* TriggersSection.swift in Sources */,
+				27E0FB4A17A959AF47FD18A8 /* UpdateUserJwtDialog.swift in Sources */,
 				0E6E9EEBF2500A4E70022960 /* UserFetchService.swift in Sources */,
 				CE2C54D552E42C2538FB95C4 /* UserSection.swift in Sources */,
 			);
@@ -992,7 +1024,7 @@
 /* Begin XCBuildConfiguration section */
 		0D2EF3911CA89837C30DB0D1 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_F66E8CF6-A4CF-4CA4-B7D5-3C76B0C73751" /* Build.xcconfig */;
+			baseConfigurationReference = "TEMP_2B2F54B0-EB2E-4B8B-A3C4-B0122A892E7E" /* Build.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
@@ -1009,7 +1041,7 @@
 		};
 		4A0C935808978B5A7673E412 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_F66E8CF6-A4CF-4CA4-B7D5-3C76B0C73751" /* Build.xcconfig */;
+			baseConfigurationReference = "TEMP_2B2F54B0-EB2E-4B8B-A3C4-B0122A892E7E" /* Build.xcconfig */;
 			buildSettings = {
 				APS_ENVIRONMENT = development;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -1092,7 +1124,7 @@
 		};
 		D0E56A85F1C385808720F94B /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_F66E8CF6-A4CF-4CA4-B7D5-3C76B0C73751" /* Build.xcconfig */;
+			baseConfigurationReference = "TEMP_2B2F54B0-EB2E-4B8B-A3C4-B0122A892E7E" /* Build.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = OneSignalNotificationServiceExtension/OneSignalNotificationServiceExtension.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
@@ -1114,7 +1146,7 @@
 		};
 		EB1CC3A930E09FEBECF9195D /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_F66E8CF6-A4CF-4CA4-B7D5-3C76B0C73751" /* Build.xcconfig */;
+			baseConfigurationReference = "TEMP_2B2F54B0-EB2E-4B8B-A3C4-B0122A892E7E" /* Build.xcconfig */;
 			buildSettings = {
 				APS_ENVIRONMENT = production;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -1140,7 +1172,7 @@
 		};
 		F305A3E63851EE49DA2D190E /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_F66E8CF6-A4CF-4CA4-B7D5-3C76B0C73751" /* Build.xcconfig */;
+			baseConfigurationReference = "TEMP_2B2F54B0-EB2E-4B8B-A3C4-B0122A892E7E" /* Build.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
@@ -1163,7 +1195,7 @@
 		};
 		F5FD25168D9B32A08A468069 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_F66E8CF6-A4CF-4CA4-B7D5-3C76B0C73751" /* Build.xcconfig */;
+			baseConfigurationReference = "TEMP_2B2F54B0-EB2E-4B8B-A3C4-B0122A892E7E" /* Build.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = OneSignalNotificationServiceExtension/OneSignalNotificationServiceExtension.entitlements;
 				INFOPLIST_FILE = OneSignalNotificationServiceExtension/Info.plist;

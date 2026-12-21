@@ -1094,6 +1094,20 @@
         "name": "OneSignalCore",
         "printedName": "OneSignalCore",
         "declKind": "Import",
+        "moduleName": "OneSignalLiveActivities"
+      },
+      {
+        "kind": "Import",
+        "name": "ActivityKit",
+        "printedName": "ActivityKit",
+        "declKind": "Import",
+        "moduleName": "OneSignalLiveActivities"
+      },
+      {
+        "kind": "Import",
+        "name": "OneSignalCore",
+        "printedName": "OneSignalCore",
+        "declKind": "Import",
         "moduleName": "OneSignalLiveActivities",
         "declAttributes": [
           "RawDocComment"
@@ -2368,6 +2382,52 @@
             "declKind": "Func",
             "usr": "c:@M@OneSignalLiveActivities@objc(cs)OneSignalLiveActivitiesManagerImpl(cm)start",
             "mangledName": "$s23OneSignalLiveActivities0abcD11ManagerImplC5startyyFZ",
+            "moduleName": "OneSignalLiveActivities",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "onFocus",
+            "printedName": "onFocus()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OneSignalLiveActivities@objc(cs)OneSignalLiveActivitiesManagerImpl(cm)onFocus",
+            "mangledName": "$s23OneSignalLiveActivities0abcD11ManagerImplC7onFocusyyFZ",
+            "moduleName": "OneSignalLiveActivities",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "onUnfocus",
+            "printedName": "onUnfocus()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OneSignalLiveActivities@objc(cs)OneSignalLiveActivitiesManagerImpl(cm)onUnfocus",
+            "mangledName": "$s23OneSignalLiveActivities0abcD11ManagerImplC9onUnfocusyyFZ",
             "moduleName": "OneSignalLiveActivities",
             "static": true,
             "declAttributes": [
@@ -4292,6 +4352,65 @@
       },
       {
         "kind": "TypeDecl",
+        "name": "Activity",
+        "printedName": "Activity",
+        "declKind": "Class",
+        "usr": "s:11ActivityKit0A0C",
+        "mangledName": "$s11ActivityKit0A0C",
+        "moduleName": "ActivityKit",
+        "genericSig": "<τ_0_0 where τ_0_0 : ActivityKit.ActivityAttributes>",
+        "sugared_genericSig": "<Attributes where Attributes : ActivityKit.ActivityAttributes>",
+        "intro_iOS": "16.1",
+        "declAttributes": [
+          "Available",
+          "Available",
+          "Available",
+          "Available",
+          "Available"
+        ],
+        "isExternal": true,
+        "hasMissingDesignatedInitializers": true,
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Identifiable",
+            "printedName": "Identifiable",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "ID",
+                "printedName": "ID",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:s12IdentifiableP",
+            "mangledName": "$ss12IdentifiableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
         "name": "OSLiveActivities",
         "printedName": "OSLiveActivities",
         "children": [
@@ -4729,8 +4848,15 @@
     },
     {
       "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalLiveActivities\/Source\/Executors\/OSLiveActivitiesExecutor.swift",
+      "kind": "BooleanLiteral",
+      "offset": 6682,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/OneSignal-iOS-SDK\/OneSignal-iOS-SDK\/iOS_SDK\/OneSignalSDK\/OneSignalLiveActivities\/Source\/Executors\/OSLiveActivitiesExecutor.swift",
       "kind": "IntegerLiteral",
-      "offset": 6392,
+      "offset": 6759,
       "length": 2,
       "value": "30"
     },

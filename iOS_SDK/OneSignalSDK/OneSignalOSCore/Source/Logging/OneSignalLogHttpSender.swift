@@ -26,6 +26,7 @@
  */
 
 import Foundation
+import OneSignalCore
 @_implementationOnly import OneSignalKMP
 
 /// Sends the KMP logger's encoded OTLP requests using the native URL loading system.
@@ -94,6 +95,18 @@ final class OneSignalLogHttpSender: ILogHttpSender {
         request: LogHttpRequest,
         completionHandler: @escaping (LogHttpResponse?, Error?) -> Void
     ) {
+        guard !OSPrivacyConsentController.requiresUserPrivacyConsent() else {
+            completionHandler(
+                LogHttpResponse(
+                    success: false,
+                    statusCode: Self.disabledStatusCode,
+                    message: "Privacy consent is required and not given"
+                ),
+                nil
+            )
+            return
+        }
+
         guard let url = URL(string: request.url) else {
             completionHandler(
                 LogHttpResponse(

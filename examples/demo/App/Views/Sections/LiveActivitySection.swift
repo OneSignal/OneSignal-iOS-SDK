@@ -43,7 +43,7 @@ struct LiveActivitySection: View {
 
     var body: some View {
         SectionCard(
-            title: "LIVE ACTIVITIES",
+            title: "Live Activities",
             sectionKey: "live_activities",
             onInfoTap: { viewModel.showTooltip(for: "liveActivities") }
         ) {
@@ -51,7 +51,7 @@ struct LiveActivitySection: View {
 
             ButtonGrid {
                 ActionButton(
-                    "START ACTIVITY",
+                    "Start Activity",
                     isDisabled: trimmedActivityId.isEmpty,
                     accessibilityID: "start_live_activity_button"
                 ) {
@@ -77,14 +77,14 @@ struct LiveActivitySection: View {
                 }
 
                 ActionButton(
-                    "END ACTIVITY",
-                    style: .outline,
+                    "End Activity",
+                    style: .secondary,
                     isDisabled: trimmedActivityId.isEmpty || !LiveActivityController.hasApiKey,
                     accessibilityID: "end_live_activity_button"
                 ) {
                     viewModel.endLiveActivity(activityId: trimmedActivityId)
                 }
-}
+            }
 
             if !LiveActivityController.hasApiKey {
                 Text("Set ONESIGNAL_API_KEY in Secrets.plist to enable update & end")
@@ -105,7 +105,7 @@ struct LiveActivitySection: View {
     }
 
     private var updateButtonTitle: String {
-        "UPDATE → \(nextStatus.displayName.uppercased())"
+        "Update → \(nextStatus.displayName)"
     }
 
     private var inputCard: some View {
@@ -139,7 +139,7 @@ struct LiveActivitySection: View {
                 .frame(minWidth: OS.Layout.inlineLabelMinWidth, alignment: .leading)
             TextField(placeholder, text: text)
                 .font(OS.Font.bodyMedium)
-                .foregroundColor(OS.Color.bodyText)
+                .foregroundColor(OS.Color.ink)
                 .multilineTextAlignment(.trailing)
                 .autocorrectionDisabled()
                 .textInputAutocapitalization(.never)

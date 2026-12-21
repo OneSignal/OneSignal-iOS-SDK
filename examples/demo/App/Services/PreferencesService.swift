@@ -47,7 +47,6 @@ final class PreferencesService {
         static let iamPaused       = "onesignal.demo.iamPaused"
         static let locationShared  = "onesignal.demo.locationShared"
         static let externalUserId  = "onesignal.demo.externalUserId"
-        static let useIdentityVerification = "onesignal.demo.useIdentityVerification"
         static let sessionJwtToken = "onesignal.demo.sessionJwtToken"
         static let language        = "onesignal.demo.language"
     }
@@ -87,10 +86,7 @@ final class PreferencesService {
         }
     }
 
-    // MARK: - Identity Verification (demo REST fetch)
-
-    func getUseIdentityVerification() -> Bool { defaults.bool(forKey: Key.useIdentityVerification) }
-    func setUseIdentityVerification(_ value: Bool) { defaults.set(value, forKey: Key.useIdentityVerification) }
+    // MARK: - Demo REST fetch JWT
 
     func getSessionJwtToken() -> String? {
         guard let value = defaults.string(forKey: Key.sessionJwtToken), !value.isEmpty else {
