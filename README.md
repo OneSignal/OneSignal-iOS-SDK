@@ -4,7 +4,9 @@
 
 <h1 align="center">OneSignal iOS SDK</h1>
 
-<p align="center">Push notifications, in-app messages, and Live Activities for iOS apps.</p>
+<p align="center">OneSignal is a customer engagement platform for email, push, SMS, and in-app messages.</p>
+
+<p align="center">This SDK adds OneSignal to your iOS app, including support for Live Activities.</p>
 
 #### Installation
 See OneSignal's [iOS Native SDK Setup Guide](https://documentation.onesignal.com/docs/ios-sdk-setup) for documentation.
