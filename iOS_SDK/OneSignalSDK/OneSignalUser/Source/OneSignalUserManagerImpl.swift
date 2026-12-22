@@ -391,7 +391,8 @@ public class OneSignalUserManagerImpl: NSObject, OneSignalUserManager {
         }
         start()
         if OSInputGuard.isMissing(externalId, "login: externalId") { return }
-        OneSignalLog.onesignalLog(.LL_VERBOSE, message: "OneSignal.User login called with externalId: \(externalId)")
+        let tokenTail = token.map { "...\($0.suffix(8))" } ?? "nil"
+        OneSignalLog.onesignalLog(.LL_VERBOSE, message: "OneSignal.User login called with externalId: \(externalId) with token: \(tokenTail)")
 
         // Ungated: a subscription internally disabled by a previous logout has to come back even if
         // Identity Verification has since been turned off.
