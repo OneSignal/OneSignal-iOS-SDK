@@ -146,6 +146,82 @@
 
 @end
 
+@interface OneSignalClient (RetryAfterTests)
+- (void)handleJSONNSURLResponse:(NSURLResponse *)response data:(NSData *)data error:(NSError *)error isAsync:(BOOL)async withRequest:(OneSignalRequest *)request onSuccess:(OSResultSuccessBlock)successBlock onFailure:(OSClientFailureBlock)failureBlock;
+@end
+
+@interface OSRetryAfterRequest : OneSignalRequest
+@property (nonatomic) BOOL honorsRetryAfter;
+@end
+
+@implementation OSRetryAfterRequest
+
+- (BOOL)senderHonorsRetryAfter {
+    return self.honorsRetryAfter;
+}
+
+- (BOOL)missingAppId {
+    return NO;
+}
+
+@end
+
+@interface OneSignalClientRetryAfterTests : XCTestCase
+@end
+
+@implementation OneSignalClientRetryAfterTests {
+    OneSignalClient *_client;
+    OSRecordingURLSession *_session;
+}
+
+- (void)setUp {
+    [super setUp];
+    _session = [OSRecordingURLSession new];
+    _client = [OneSignalClient new];
+    [_client setValue:_session forKey:@"sharedSession"];
+    [_client setValue:_session forKey:@"noCacheSession"];
+}
+
+/// Handled as synchronous, so a client retry starts immediately.
+- (OneSignalClientError *)failureOfRequestThatHonorsRetryAfter:(BOOL)honorsRetryAfter headers:(NSDictionary *)headers {
+    OSRetryAfterRequest *request = [OSRetryAfterRequest new];
+    request.honorsRetryAfter = honorsRetryAfter;
+    request.method = POST;
+    request.path = @"apps/test-app-id/sessions";
+    NSHTTPURLResponse *response = [[NSHTTPURLResponse alloc] initWithURL:request.urlRequest.URL statusCode:503 HTTPVersion:nil headerFields:headers];
+    __block OneSignalClientError *failure;
+    [_client handleJSONNSURLResponse:response data:nil error:nil isAsync:NO withRequest:request onSuccess:^(NSDictionary *result) {
+        XCTFail(@"A 503 succeeded");
+    } onFailure:^(OneSignalClientError *error) {
+        failure = error;
+    }];
+    return failure;
+}
+
+- (void)testRetryAfterIsLeftToASenderThatHonorsIt {
+    OneSignalClientError *failure = [self failureOfRequestThatHonorsRetryAfter:YES headers:@{@"retry-after": @"60"}];
+
+    XCTAssertEqual(_session.startedRequests.count, 0);
+    XCTAssertEqual(failure.code, 503);
+    XCTAssertEqual(failure.responseHeaders.count, 1);
+}
+
+- (void)testClientRetriesWithoutRetryAfter {
+    OneSignalClientError *failure = [self failureOfRequestThatHonorsRetryAfter:YES headers:@{}];
+
+    XCTAssertEqual(_session.startedRequests.count, 1);
+    XCTAssertNil(failure);
+}
+
+- (void)testClientRetriesForASenderThatDoesNotHonorRetryAfter {
+    OneSignalClientError *failure = [self failureOfRequestThatHonorsRetryAfter:NO headers:@{@"Retry-After": @"60"}];
+
+    XCTAssertEqual(_session.startedRequests.count, 1);
+    XCTAssertNil(failure);
+}
+
+@end
+
 @interface OSFakePrivacyConsentStateProvider : NSObject <OSPrivacyConsentStateProvider>
 @property (nonatomic) BOOL required;
 @property (nonatomic, nullable) NSNumber *given;

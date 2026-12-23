@@ -233,7 +233,8 @@
         }
     }
     
-    if ([self willReattemptRequest:(int)statusCode withRequest:request success:successBlock failure:failureBlock asyncRequest:async])
+    BOOL leaveRetryToSender = request.senderHonorsRetryAfter && [HTTPResponse valueForHTTPHeaderField:@"Retry-After"] != nil;
+    if (!leaveRetryToSender && [self willReattemptRequest:(int)statusCode withRequest:request success:successBlock failure:failureBlock asyncRequest:async])
         return;
     
     if (error == nil && (statusCode == 200 || statusCode == 201 || statusCode == 202)) {

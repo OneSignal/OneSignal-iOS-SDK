@@ -354,6 +354,15 @@ final class OSSessionOperationExecutorTests: XCTestCase {
         XCTAssertEqual(client.requests.count, 2)
     }
 
+    func testSessionRequestsLeaveRetryAfterToTheExecutor() {
+        let executor = makeExecutor()
+        createSession(executor)
+        flush(executor, updateDelta(duration: 10))
+
+        XCTAssertEqual(client.requests.count, 2)
+        XCTAssertTrue(client.requests.allSatisfy(\.senderHonorsRetryAfter))
+    }
+
     func testRetryNowEndsTheBackoffEarly() {
         let executor = makeExecutor()
         flush(executor, createDelta())
