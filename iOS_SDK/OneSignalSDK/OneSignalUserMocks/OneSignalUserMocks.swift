@@ -110,5 +110,10 @@ extension OneSignalUserManagerImpl {
 
         _user = nil
         hasCalledStart = false
+
+        // A late response from the previous test can still report its user until `_user` is cleared above.
+        // Left behind, that report would make the next login as the same user look unchanged.
+        OneSignalUserDefaults.initShared().removeValue(forKey: OS_SNAPSHOT_ONESIGNAL_ID)
+        OneSignalUserDefaults.initShared().removeValue(forKey: OS_SNAPSHOT_EXTERNAL_ID)
     }
 }

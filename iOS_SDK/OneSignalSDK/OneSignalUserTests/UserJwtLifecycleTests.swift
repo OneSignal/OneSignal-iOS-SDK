@@ -532,6 +532,8 @@ final class UserJwtLifecycleTests: XCTestCase {
         waitForThePushSubscriptionToReportAgain()
 
         XCTAssertEqual(pushSubscriptionPayload()["notification_types"] as? Int, optedInNotificationTypes)
+        // The client is briefly idle before this login's Create User starts, which teardown can't tell apart.
+        waitForTheLoginToSettle()
     }
 
     /// A device left logged out across a restart has to stay silenced, otherwise the next device-property

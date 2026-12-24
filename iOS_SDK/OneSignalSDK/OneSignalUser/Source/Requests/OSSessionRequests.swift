@@ -87,6 +87,8 @@ final class OSRequestCreateSession: OneSignalRequest, OSSessionRequest {
     /// The sessions API takes no user JWT.
     var sendsUnsigned: Bool { true }
 
+    override var senderHonorsRetryAfter: Bool { true }
+
     override var description: String {
         "<OSRequestCreateSession for session \(localSessionId)>"
     }
@@ -196,6 +198,8 @@ final class OSRequestUpdateSession: OneSignalRequest, OSSessionRequest {
 
     /// The sessions API takes no user JWT.
     var sendsUnsigned: Bool { true }
+
+    override var senderHonorsRetryAfter: Bool { true }
 
     var isEnd: Bool { endTime != nil }
 

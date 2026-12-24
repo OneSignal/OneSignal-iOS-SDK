@@ -354,6 +354,15 @@ final class OSSessionOperationExecutorTests: XCTestCase {
         XCTAssertEqual(client.requests.count, 2)
     }
 
+    func testSessionRequestsLeaveRetryAfterToTheExecutor() {
+        let executor = makeExecutor()
+        createSession(executor)
+        flush(executor, updateDelta(duration: 10))
+
+        XCTAssertEqual(client.requests.count, 2)
+        XCTAssertTrue(client.requests.allSatisfy(\.senderHonorsRetryAfter))
+    }
+
     func testRetryNowEndsTheBackoffEarly() {
         let executor = makeExecutor()
         flush(executor, createDelta())
@@ -391,6 +400,24 @@ final class OSSessionOperationExecutorTests: XCTestCase {
         uptime += OSRequestRetryBackoff.baseDelaySeconds
         flush(executor)
         XCTAssertEqual((client.requests.last as? OSRequestUpdateSession)?.activeDuration, 20)
+    }
+
+    func testReplacingAFailedUpdateAndOneQueuedBehindItStillWaitsOutRetryAfter() {
+        let executor = makeExecutor()
+        createSession(executor)
+        flush(executor, updateDelta(duration: 10))
+        flush(executor, updateDelta(duration: 20))
+        fail(executor, code: 503, headers: ["Retry-After": "120"])
+
+        flush(executor, updateDelta(duration: 30))
+        uptime += 119
+        flush(executor)
+        XCTAssertEqual(client.requests.count, 2, "The replacement skipped the wait")
+
+        uptime += 1
+        flush(executor)
+        XCTAssertEqual(client.requests.count, 3)
+        XCTAssertEqual((client.requests.last as? OSRequestUpdateSession)?.activeDuration, 30)
     }
 
     /// A background flush has until suspension to send, so a checkpoint doesn't wait out a heartbeat's backoff.

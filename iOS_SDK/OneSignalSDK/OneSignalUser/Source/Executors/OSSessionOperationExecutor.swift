@@ -280,7 +280,8 @@ private extension OSSessionOperationExecutor {
         requestQueue.removeAll { request in pending.contains { $0 === request } }
         // Carry a backoff over, or the replacement would skip it. An update admitted by a background flush
         // must send before the app is suspended, so it keeps only the failure count and any `Retry-After`.
-        pending.last.map { retryBackoff.transferWait(from: $0, to: update, endingBackoff: inBackground) }
+        // Only the first can have one, since a session's Requests are sent in order.
+        pending.first.map { retryBackoff.transferWait(from: $0, to: update, endingBackoff: inBackground) }
         return true
     }
 

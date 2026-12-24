@@ -56,6 +56,10 @@
     return self;
 }
 
+- (BOOL)senderHonorsRetryAfter {
+    return false;
+}
+
 -(NSMutableURLRequest *)urlRequest {
     //build URL
     NSString *urlString = [OS_API_SERVER_URL stringByAppendingString:self.path];

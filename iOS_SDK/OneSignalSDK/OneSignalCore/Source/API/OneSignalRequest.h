@@ -48,6 +48,9 @@ typedef void (^OSFailureBlock)(NSError* error);
 @property (nonatomic) int reattemptCount;
 @property (nonatomic) BOOL dataRequest; //false for JSON based requests
 @property (nonatomic) NSDate *timestamp;
+/// Whether the sender waits out `Retry-After` itself. If so, the client reports a 5xx that has the header
+/// right away instead of retrying it on its own schedule. Defaults to false.
+@property (nonatomic, readonly) BOOL senderHonorsRetryAfter;
 -(BOOL)missingAppId; //for requests that don't require an appId parameter, the subclass should override this method and return false
 -(NSMutableURLRequest * _Nonnull )urlRequest;
 
