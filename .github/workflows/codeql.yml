@@ -95,9 +95,10 @@ jobs:
         # For more details on CodeQL's query packs, refer to: https://docs.github.com/en/code-security/code-scanning/automatically-scanning-your-code-for-vulnerabilities-and-errors/configuring-code-scanning#using-queries-in-ql-packs
         # queries: security-extended,security-and-quality
 
+    # macOS System Integrity Protection blocks build tracing without $CODEQL_RUNNER.
     - name: Build
       run: |
-        xcodebuild build \
+        "$CODEQL_RUNNER" xcodebuild build \
           -quiet \
           -scheme OneSignalFramework \
           -project iOS_SDK/OneSignalSDK/OneSignal.xcodeproj \
