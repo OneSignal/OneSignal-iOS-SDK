@@ -150,6 +150,23 @@ final class UserJwtApiTests: XCTestCase {
         XCTAssertFalse(log.entries.contains { $0.contains("signature-a1b2c3d4") }, "\(log.entries)")
     }
 
+    /// Login names the token's last 8 characters too, so the log shows whether the app passed one and which.
+    func testLoginLogsTheCallWithOnlyTheTokensTail() {
+        let token = "eyJhbGciOi.eyJzdWIiOi.signature-a1b2c3d4"
+        let log = CapturingLogListener()
+        OneSignalLog.debug().__add(log)
+        defer { OneSignalLog.debug().__remove(log) }
+
+        OneSignalUserManagerImpl.sharedInstance.login(externalId: "user-a", token: token)
+        OneSignalUserManagerImpl.sharedInstance.login(externalId: "user-a", token: nil)
+
+        XCTAssertEqual(log.entries.filter { $0.contains("login called") }, [
+            "VERBOSE: OneSignal.User login called with externalId: user-a with token: ...a1b2c3d4",
+            "VERBOSE: OneSignal.User login called with externalId: user-a with token: nil"
+        ])
+        XCTAssertFalse(log.entries.contains { $0.contains("signature-a1b2c3d4") }, "\(log.entries)")
+    }
+
     // MARK: - Invalidated listener
 
     func testInvalidatingAJwtParksTheTokenAndNotifiesTheApp() {
