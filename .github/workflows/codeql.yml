@@ -12,10 +12,12 @@
 name: "CodeQL"
 
 on:
-  push:
-    branches: [ "main" ]
+  workflow_dispatch:
   schedule:
     - cron: '35 6 * * 2'
+
+env:
+  KMP_XCFRAMEWORK_PATH: OneSignal-KMP-SDK/kmp/build/XCFrameworks/release/OneSignalKMP.xcframework
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
@@ -48,12 +50,43 @@ jobs:
     steps:
     - name: Checkout repository
       uses: actions/checkout@v7
+      with:
+        submodules: recursive
+
+    # Built before CodeQL starts so the Kotlin build is not traced.
+    - name: Create KMP cache key
+      id: kmp
+      run: |
+        kmp_sha="$(git rev-parse HEAD:OneSignal-KMP-SDK)"
+        xcode_hash="$(xcodebuild -version | shasum -a 256 | awk '{print $1}')"
+        echo "cache-key=kmp-xcframework-${{ runner.os }}-${{ runner.arch }}-${xcode_hash}-${kmp_sha}" >> "$GITHUB_OUTPUT"
+    - name: Cache OneSignalKMP XCFramework
+      id: kmp-cache
+      uses: actions/cache@v6
+      with:
+        path: ${{ env.KMP_XCFRAMEWORK_PATH }}
+        key: ${{ steps.kmp.outputs.cache-key }}
+    - name: Setup JDK 17
+      if: steps.kmp-cache.outputs.cache-hit != 'true'
+      uses: actions/setup-java@v6
+      with:
+        distribution: temurin
+        java-version: "17"
+    - name: Setup Gradle
+      if: steps.kmp-cache.outputs.cache-hit != 'true'
+      uses: gradle/actions/setup-gradle@v6
+    - name: Assemble OneSignalKMP XCFramework
+      if: steps.kmp-cache.outputs.cache-hit != 'true'
+      run: |
+        iOS_SDK/OneSignalSDK/build_kmp_xcframework.sh \
+          :kmp:assembleOneSignalKMPReleaseXCFramework
 
     # Initializes the CodeQL tools for scanning.
     - name: Initialize CodeQL
       uses: github/codeql-action/init@v4
       with:
         languages: ${{ matrix.language }}
+        build-mode: manual
         # If you wish to specify custom queries, you can do so here or in a config file.
         # By default, queries listed here will override any specified in a config file.
         # Prefix the list here with "+" to use these queries and those in the config file.
@@ -61,21 +94,21 @@ jobs:
         # For more details on CodeQL's query packs, refer to: https://docs.github.com/en/code-security/code-scanning/automatically-scanning-your-code-for-vulnerabilities-and-errors/configuring-code-scanning#using-queries-in-ql-packs
         # queries: security-extended,security-and-quality
 
-
-    # Autobuild attempts to build any compiled languages (C/C++, C#, Go, Java, or Swift).
-    # If this step fails, then you should remove it and run the build manually (see below)
-    - name: Autobuild
-      uses: github/codeql-action/autobuild@v4
-
-    # ℹ️ Command-line programs to run using the OS shell.
-    # 📚 See https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idstepsrun
-
-    #   If the Autobuild fails above, remove it and uncomment the following three lines.
-    #   modify them (or add more) to build your code if your project, please refer to the EXAMPLE below for guidance.
-
-    # - run: |
-    #     echo "Run, Build Application using script"
-    #     ./location_of_script_within_repo/buildscript.sh
+    # $CODEQL_RUNNER keeps build tracing working if System Integrity Protection is enabled.
+    - name: Build
+      run: |
+        "$CODEQL_RUNNER" xcodebuild build \
+          -quiet \
+          -scheme OneSignalFramework \
+          -project iOS_SDK/OneSignalSDK/OneSignal.xcodeproj \
+          -configuration Debug \
+          -destination "generic/platform=iOS Simulator" \
+          ARCHS=arm64 \
+          ONLY_ACTIVE_ARCH=YES \
+          CODE_SIGNING_ALLOWED=NO \
+          COMPILATION_CACHE_ENABLE_CACHING=NO \
+          SWIFT_ENABLE_COMPILE_CACHE=NO \
+          SWIFT_USE_INTEGRATED_DRIVER=NO
 
     - name: Perform CodeQL Analysis
       uses: github/codeql-action/analyze@v4
