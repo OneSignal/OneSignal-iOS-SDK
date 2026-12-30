@@ -12,8 +12,7 @@
 name: "CodeQL"
 
 on:
-  push:
-    branches: [ "main" ]
+  workflow_dispatch:
   schedule:
     - cron: '35 6 * * 2'
 
