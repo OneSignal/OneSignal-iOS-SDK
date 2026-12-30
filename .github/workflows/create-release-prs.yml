@@ -93,7 +93,6 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: ${{ needs.prep.outputs.release_branch }}
-          fetch-depth: 0
           submodules: recursive
 
       - name: Setup Git User
